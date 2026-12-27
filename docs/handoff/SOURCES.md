@@ -27,7 +27,7 @@ Office positions, counts and Rajbari text: BRAC's own files. Everything below wa
 
 ## Map and journeys
 
-- Roads, railways, stations, ferries, rivers, lakes and forests: OpenStreetMap, downloaded through the Overpass API on 24 December 2026. Licence ODbL 1.0. The Sundarbans and Kaptai Lake are missing from that download.
+- Roads, railways, stations, ferries, rivers, lakes and forests: OpenStreetMap, downloaded through the Overpass API on 24 December 2026. Licence ODbL 1.0. The outlines of rivers, lakes and forests were downloaded again, complete, on 27 December 2026.
 - Launch routes from Dhaka (Chandpur, Barishal, Bhola, Patuakhali, Barguna, Hatiya): [The Business Standard, 8 March 2025](https://www.tbsnews.net/node/1087601). One source, not checked with BIWTA. Routes from other towns are left out. The course on the map follows ferry lines and river centre lines, so its length is measured, not official.
 - Travel times: our own estimates from average speeds (`SPEED` in `src/lib/travel/plan.ts`), not from a source. They are always shown as a range.
 - Rail journeys follow the tracks. Whether a direct train runs was not checked, and the page says so.

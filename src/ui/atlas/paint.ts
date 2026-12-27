@@ -2,7 +2,7 @@
 // that a moving light never makes the phone redraw the land.
 import { lengths, pointAt } from '../../lib/travel/index.ts';
 import { addLine, clamp, type Box, type Cam } from './geometry.ts';
-import type { MapModel, Point } from './model.ts';
+import type { District, MapModel, Point, Stretch } from './model.ts';
 import { rgb, type MapTheme } from './theme.ts';
 import type { RouteView, Scene } from './types.ts';
 
@@ -205,6 +205,38 @@ const seen = (v: Frame): Box => [
   v.y + v.H / 2 / v.s,
 ];
 
+/**
+ * The colour of rivers and lakes. Towards the Bay it turns into the colour of the sea, so that the
+ * wide mouth of the Meghna has no edge. The circle is centred in the Bay, south of the coast.
+ */
+function waterFill(ctx: Ctx, t: MapTheme, real: number): CanvasGradient {
+  const a = rgb(t.sea).split(',').map(Number);
+  const b = rgb(t.water).split(',').map(Number);
+  const bay = a.map((v, i) => Math.round(v + (b[i]! - v) * 0.42 * real)).join(',');
+  const g = ctx.createRadialGradient(470, 1392, 365, 470, 1392, 500);
+  g.addColorStop(0, `rgb(${bay})`);
+  g.addColorStop(1, `rgb(${rgb(t.water)})`);
+  return g;
+}
+
+/** From here on the finer outlines of the water are worth drawing. */
+const CLOSE = 0.95;
+/** Nothing drawn in here lands on a great river. */
+function onLand(ctx: Ctx, river: Stretch | null, draw: () => void): void {
+  ctx.save();
+  if (river) ctx.clip(river.land, 'evenodd');
+  draw();
+  ctx.restore();
+}
+/** Where a shape meets a great river, its outline follows the bank. */
+function strokeBanks(ctx: Ctx, shape: Path2D, river: Stretch | null): void {
+  if (!river) return;
+  ctx.save();
+  ctx.clip(shape);
+  ctx.stroke(river.banks);
+  ctx.restore();
+}
+
 function fillArea(ctx: Ctx, p: Path2D, colour: string, a: number, px: number, fill: number): void {
   ctx.fillStyle = ctx.strokeStyle = colour;
   ctx.globalAlpha = a * fill;
@@ -270,9 +302,19 @@ function paintWays(
 const SHORE = [
   229, 1156, 134, 1179, 29, 1168, -97, 1190, -201, 1258, -222, 1392, -411, 1571, -1041, 2080, -9000,
   6000, -9000, 9000, 9000, 9000, 1330, 2409, 1309, 1860, 1141, 1616, 1047, 1504, 984, 1437, 917,
-  1361, 885, 1240, 845, 1110, 800, 1000, 765, 885, 676, 745, 560, 690, 440, 830, 370, 920, 270,
-  1000,
+  1361, 878, 1250, 845, 1110, 800, 1000, 765, 885, 690, 860, 620, 760, 560, 690, 440, 830, 370, 920,
+  270, 1000,
 ];
+/**
+ * 0 to 1: how far the neighbours are land. The country alone is an island of lights; on the real map
+ * and around a chosen district, India and Myanmar are quiet land and only the Bay is water.
+ */
+function landAround(v: Frame, s: Shade): number {
+  // Map units across the screen: about 1,000 and more show the whole country, 500 the longest district.
+  const across = Math.min(v.W, v.H) / v.s;
+  const chosen = s.focus.reduce((a, b) => a + b, 0) * clamp((900 - across) / 250, 0, 1);
+  return clamp(Math.max((v.ground - BASE) / (1 - BASE), chosen), 0, 1);
+}
 let BAY: Path2D | null = null;
 function bayPath(): Path2D {
   const p = new Path2D();
@@ -302,7 +344,7 @@ function paintGround(
   if (base > 0.5 && m.forest) {
     ctx.fillStyle = t.forest;
     ctx.globalAlpha = base;
-    m.forest.each(box, (p) => ctx.fill(p));
+    m.forest.each(box, (p) => ctx.fill(p, 'evenodd'));
   }
   // Lit districts sit a step brighter than the land around them.
   ctx.fillStyle = t.focus;
@@ -312,20 +354,20 @@ function paintGround(
     ctx.fill(d.path);
   });
   if (sc.focus !== undefined) paintFocusGround(ctx, m, s, sc, t, lands);
+  const wet = Math.max(sc.water ?? 0, clamp(base * 1.6, 0, 1));
+  const colour = waterFill(ctx, t, landAround(v, s));
   if (base > 0.02) {
-    ctx.globalAlpha = Math.max(sc.water ?? 0, clamp(base * 1.6, 0, 1));
-    ctx.fillStyle = t.water;
-    if (m.near && v.s > 0.95) m.near.each(box, (p) => ctx.fill(p));
-    else if (m.far) ctx.fill(m.far);
-    // The great rivers keep their width; the others stay hairlines until the map is close.
-    ctx.strokeStyle = t.water;
+    ctx.globalAlpha = wet;
+    ctx.fillStyle = ctx.strokeStyle = colour;
+    if (m.near && v.s > CLOSE) m.near.each(box, (p) => ctx.fill(p, 'evenodd'));
+    else if (m.far) ctx.fill(m.far, 'evenodd');
+    // The smaller rivers are hairlines.
     m.rivers.forEach(({ w, path }) => {
       if (w * v.s < 0.18) return;
-      ctx.lineWidth = Math.max(w, (w >= 4 ? 1.8 : 0.8) * px);
+      ctx.lineWidth = Math.max(w, 0.8 * px);
       ctx.stroke(path);
     });
   }
-  if (base > 0.3) paintWays(ctx, v, m, t, px, base, box, sc.net);
   ctx.globalAlpha = 1;
   ctx.strokeStyle = sc.borders ? t.borderOn : t.border;
   ctx.lineWidth = px;
@@ -336,6 +378,15 @@ function paintGround(
     ctx.strokeStyle = t.borderOn;
     ctx.stroke(d.path);
   });
+  // The great rivers come after the borders, which end at their banks.
+  const great = (v.s > CLOSE && m.greatNear) || m.great;
+  if (base > 0.02 && great) {
+    ctx.globalAlpha = wet;
+    ctx.fillStyle = colour;
+    ctx.fill(great.path, 'evenodd');
+  }
+  if (base > 0.3) paintWays(ctx, v, m, t, px, base, box, sc.net);
+  ctx.globalAlpha = 1;
 }
 /** The chosen district's own ground, under its rivers. */
 function paintFocusGround(
@@ -369,8 +420,7 @@ export function paintLand(ctx: Ctx, v: Frame, m: MapModel, s: Shade, sc: Scene, 
   ctx.globalAlpha = 1;
   ctx.fillStyle = t.sea;
   ctx.fillRect(0, 0, v.W * v.dpr, v.H * v.dpr);
-  const base = v.ground;
-  const real = clamp((base - BASE) / (1 - BASE), 0, 1);
+  const real = landAround(v, s);
   if (real > 0) {
     ctx.globalAlpha = real;
     ctx.fillStyle = t.abroad;
@@ -378,7 +428,6 @@ export function paintLand(ctx: Ctx, v: Frame, m: MapModel, s: Shade, sc: Scene, 
   }
   const px = toMap(ctx, v);
   if (real > 0) {
-    // On the real map the country isn't an island: quiet land all round, water only in the Bay.
     const bay = (BAY ??= bayPath());
     ctx.fillStyle = t.sea;
     ctx.fill(bay);
@@ -392,67 +441,82 @@ export function paintLand(ctx: Ctx, v: Frame, m: MapModel, s: Shade, sc: Scene, 
   const focus = fi === undefined ? 0 : s.focus[fi]!;
   const shape = fi === undefined ? null : (det?.outline ?? m.districts[fi]!.path);
   ctx.lineJoin = ctx.lineCap = 'round';
+  const river = fi === undefined ? null : m.riverAt(m.districts[fi]!, v.s > CLOSE);
   if (v.shot) {
     paintShot(ctx, v, m, t, v.shot);
     if (shape && focus > 0.01) {
       ctx.globalAlpha = focus;
       ctx.fillStyle = t.focus;
-      ctx.fill(shape);
+      onLand(ctx, river, () => ctx.fill(shape));
     }
   } else paintGround(ctx, v, m, s, sc, t, px, det ? [det.rest, det.near, det.outline] : [m.all]);
   ctx.globalAlpha = 1;
 
+  const area = (d: District, colour: string, a: number, fill: number) => {
+    const at = m.riverAt(d, v.s > CLOSE);
+    onLand(ctx, at, () => fillArea(ctx, d.path, colour, a, px, fill));
+    ctx.globalAlpha = a * 0.9;
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = 1.3 * px;
+    strokeBanks(ctx, d.path, at);
+  };
   m.districts.forEach((d, i) => {
-    if (s.warm[i]! > 0.01) fillArea(ctx, d.path, t.warm, s.warm[i]!, px, 0.26);
+    if (s.warm[i]! > 0.01) area(d, t.warm, s.warm[i]!, 0.26);
   });
   const mark = (ids: readonly string[] | undefined, colour: string) =>
     ids?.forEach((id) => {
       const d = m.district(id);
-      if (d) fillArea(ctx, d.path, colour, 1, px, 0.34);
+      if (d) area(d, colour, 1, 0.34);
     });
   mark(sc.right, t.right);
   mark(sc.wrong, t.wrong);
 
   if (shape && focus > 0.01 && fi !== undefined) {
-    const im = m.photos.get(sc.focus!);
-    if (im?.complete && im.naturalWidth && v.photo > 0.01) {
-      const b = det?.box ?? m.districts[fi]!.box;
-      const w = b[2] - b[0];
-      const h = b[3] - b[1];
-      const k = Math.max(w / im.naturalWidth, h / im.naturalHeight);
-      ctx.save();
-      ctx.clip(shape);
-      ctx.globalAlpha = focus * v.photo;
-      ctx.drawImage(
-        im,
-        b[0] + (w - im.naturalWidth * k) / 2,
-        b[1] + (h - im.naturalHeight * k) / 2,
-        im.naturalWidth * k,
-        im.naturalHeight * k,
-      );
-      // Evening rises from the ground: a soft front climbs the picture.
-      const front = b[3] - h * 1.45 * v.dusk;
-      const veil = ctx.createLinearGradient(0, front, 0, front + h * 0.45);
-      veil.addColorStop(0, `rgba(${rgb(t.sea)},0)`);
-      veil.addColorStop(1, t.veil);
-      ctx.fillStyle = veil;
-      ctx.fillRect(b[0], b[1], w, h);
-      ctx.restore();
-    }
-    ctx.globalAlpha = focus;
-    if (det) {
-      const on = new Set(sc.upazilas);
-      ctx.strokeStyle = t.upazila;
-      ctx.lineWidth = px;
-      det.upazilas.forEach((u) => ctx.stroke(u.path));
-      det.upazilas.forEach((u) => {
-        if (on.has(u.id)) fillArea(ctx, u.path, t.warm, focus, px, 0.24);
-      });
+    onLand(ctx, river, () => {
+      const im = m.photos.get(sc.focus!);
+      if (im?.complete && im.naturalWidth && v.photo > 0.01) {
+        const b = det?.box ?? m.districts[fi]!.box;
+        const w = b[2] - b[0];
+        const h = b[3] - b[1];
+        const k = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+        ctx.save();
+        ctx.clip(shape);
+        ctx.globalAlpha = focus * v.photo;
+        ctx.drawImage(
+          im,
+          b[0] + (w - im.naturalWidth * k) / 2,
+          b[1] + (h - im.naturalHeight * k) / 2,
+          im.naturalWidth * k,
+          im.naturalHeight * k,
+        );
+        // Evening rises from the ground: a soft front climbs the picture.
+        const front = b[3] - h * 1.45 * v.dusk;
+        const veil = ctx.createLinearGradient(0, front, 0, front + h * 0.45);
+        veil.addColorStop(0, `rgba(${rgb(t.sea)},0)`);
+        veil.addColorStop(1, t.veil);
+        ctx.fillStyle = veil;
+        ctx.fillRect(b[0], b[1], w, h);
+        ctx.restore();
+      }
       ctx.globalAlpha = focus;
-    }
+      if (det) {
+        const on = new Set(sc.upazilas);
+        ctx.strokeStyle = t.upazila;
+        ctx.lineWidth = px;
+        det.upazilas.forEach((u) => ctx.stroke(u.path));
+        det.upazilas.forEach((u) => {
+          if (on.has(u.id)) fillArea(ctx, u.path, t.warm, focus, px, 0.24);
+        });
+        ctx.globalAlpha = focus;
+      }
+      ctx.strokeStyle = t.warm;
+      ctx.lineWidth = 1.6 * px;
+      ctx.stroke(shape);
+    });
+    ctx.globalAlpha = focus;
     ctx.strokeStyle = t.warm;
     ctx.lineWidth = 1.6 * px;
-    ctx.stroke(shape);
+    strokeBanks(ctx, shape, river);
   }
   ctx.globalAlpha = 1;
   if (sc.route && !v.shot) paintPoints(ctx, v, m, s, sc, t, null, 'back');
@@ -873,7 +937,10 @@ export function paintLights(
     sc.route.districts?.forEach(({ id, at }) => {
       const d = m.district(id);
       const a = clamp((v.trip - at) * 14, 0, 1);
-      if (d && a > 0) fillArea(ctx, d.path, t.warm, a * 0.6, px, 0.13);
+      if (!d || a <= 0) return;
+      onLand(ctx, m.riverAt(d, v.s > CLOSE), () =>
+        fillArea(ctx, d.path, t.warm, a * 0.6, px, 0.13),
+      );
     });
     ctx.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
     paintRoute(ctx, v, sc.route, t, ox, oy);
@@ -898,7 +965,9 @@ export function paintLights(
     ctx.strokeStyle = t.text;
     ctx.lineWidth = 1.4 * px;
     ctx.globalAlpha = 0.75;
-    ctx.stroke(under.path);
+    const river = m.riverAt(under, v.s > CLOSE);
+    onLand(ctx, river, () => ctx.stroke(under.path));
+    strokeBanks(ctx, under.path, river);
     ctx.globalAlpha = 1;
     ctx.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
   }

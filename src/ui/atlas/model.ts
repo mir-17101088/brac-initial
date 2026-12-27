@@ -6,6 +6,7 @@ import {
   boxOf,
   EMPTY,
   inside,
+  ringIn,
   rings,
   segmentGap,
   sketch,
@@ -42,18 +43,73 @@ export interface Detail {
 }
 export interface WaterFile {
   q: number;
-  /** Outlines of wide water: lakes, tidal rivers. */
-  water: string[];
-  /** The rivers as lines, with their typical width in map units, widest first. */
+  /** The great rivers as one shape without seams: areas with their islands as holes. */
+  great: string[][];
+  /** Lakes and other broad water. */
+  water: string[][];
+  /** Smaller rivers as lines, with their typical width in map units, widest first. */
   rivers: { w: number; g: string[] }[];
   /** `a` is the angle along the river, in radians. */
   names: { s: string; x: number; y: number; a: number; w: number }[];
 }
 export interface BaseFile {
   q: number;
-  near: string[];
-  nearHoles: string[];
-  forest: string[];
+  great: string[][];
+  near: string[][];
+  forest: string[][];
+}
+/** The great rivers. The land ends at their banks: colours, pictures and borders stop there. */
+export interface Great {
+  shapes: Ring[][];
+  path: Path2D;
+  /** The stretch around each district that was asked for. */
+  parts: Map<string, Stretch>;
+}
+/** The great rivers in and around one district: short enough to cut along in every frame. */
+export interface Stretch {
+  /** Everything but these rivers (clip with 'evenodd'). */
+  land: Path2D;
+  /** The banks and the larger islands. Outlined too, hundreds of sandbanks would be a scribble. */
+  banks: Path2D;
+}
+/** In square map units, about 6 square kilometres. */
+const ISLAND = 25;
+
+const shapesOf = (shapes: readonly (readonly string[])[], q: number): Ring[][] =>
+  shapes.map((shape) =>
+    shape.map((g) => {
+      const l = decodeLine(g, q);
+      const r: Ring = [];
+      for (let i = 0; i < l.length; i += 2) r.push([l[i]!, l[i + 1]!]);
+      return r;
+    }),
+  );
+const areaOf = (r: Ring) =>
+  Math.abs(
+    r.reduce((s, p, i) => {
+      const o = r[(i + 1) % r.length]!;
+      return s + p[0] * o[1] - o[0] * p[1];
+    }, 0) / 2,
+  );
+function greatOf(file: readonly (readonly string[])[], q: number): Great {
+  const shapes = shapesOf(file, q);
+  return { shapes, path: trace(new Path2D(), shapes.flat()), parts: new Map() };
+}
+function stretch(great: Great, [x0, y0, x1, y1]: Box): Stretch {
+  // The margin keeps the cut ends of the rivers well outside the district.
+  const box: Box = [x0 - 6, y0 - 6, x1 + 6, y1 + 6];
+  const land = new Path2D();
+  const banks = new Path2D();
+  land.rect(-9000, -9000, 20000, 20000);
+  great.shapes.forEach((shape) =>
+    shape.forEach((ring, i) => {
+      const r = ringIn(ring, box);
+      if (r.length < 3) return;
+      trace(land, [r]);
+      if (!i || areaOf(ring) > ISLAND) trace(banks, [r]);
+    }),
+  );
+  return { land, banks };
 }
 
 /** Colour ramp for the glow over dense areas: value, r, g, b, alpha. */
@@ -79,6 +135,9 @@ export class MapModel {
   readonly photos = new Map<string, HTMLImageElement>();
   haze: HTMLCanvasElement;
   far: Path2D | null = null;
+  /** The great rivers for the whole country, and finer for close by. */
+  great: Great | null = null;
+  greatNear: Great | null = null;
   rivers: { w: number; path: Path2D }[] = [];
   riverNames: WaterFile['names'] = [];
   near: Tiles | null = null;
@@ -151,14 +210,8 @@ export class MapModel {
   }
 
   setWater(f: WaterFile): void {
-    const p = new Path2D();
-    for (const g of f.water) {
-      const l = decodeLine(g, f.q);
-      const r: Ring = [];
-      for (let i = 0; i < l.length; i += 2) r.push([l[i]!, l[i + 1]!]);
-      trace(p, [r]);
-    }
-    this.far = p;
+    this.far = trace(new Path2D(), shapesOf(f.water, f.q).flat());
+    this.great = greatOf(f.great, f.q);
     this.rivers = f.rivers.map(({ w, g }) => {
       const path = new Path2D();
       g.forEach((l) => addLine(path, decodeLine(l, f.q)));
@@ -168,6 +221,7 @@ export class MapModel {
   }
   setBase(f: BaseFile): void {
     this.near = new Tiles(f.near, f.q, true);
+    this.greatNear = greatOf(f.great, f.q);
     this.forest = new Tiles(f.forest, f.q, true, 300);
   }
   setNetwork(n: Network): void {
@@ -228,6 +282,14 @@ export class MapModel {
       return d ? union(s, d) : s;
     }, EMPTY);
     return b[0] > b[2] ? this.box : b;
+  }
+  /** The great rivers around a district, `close` in their finer outline. */
+  riverAt(d: District, close: boolean): Stretch | null {
+    const great = (close && this.greatNear) || this.great;
+    if (!great) return null;
+    let part = great.parts.get(d.id);
+    if (!part) great.parts.set(d.id, (part = stretch(great, d.box)));
+    return part;
   }
   /** The district at a place, or the one whose outline is nearest within `reach` map units. */
   districtAt(

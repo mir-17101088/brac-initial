@@ -19,7 +19,7 @@ import { remember } from '../../lib/recent.ts';
 import { usePageChrome, useReturning } from '../../lib/shell/index.ts';
 import { useSwipe } from '../../lib/use-swipe.ts';
 import { useWide } from '../../lib/use-wide.ts';
-import { useAtlas, useStage } from '../../ui/atlas/AtlasProvider.tsx';
+import { useAtlas, useLayers, useStage } from '../../ui/atlas/AtlasProvider.tsx';
 import { Stamp } from '../../ui/atlas/Stamp.tsx';
 import type { Scene } from '../../ui/atlas/types.ts';
 import { useDistrictOnMap } from '../../ui/atlas/use-district.ts';
@@ -83,6 +83,13 @@ function District({ d, group, asked }: { d: AtlasDistrict; group: GroupId; asked
   const been = !!visits.seen?.has(d.id);
   const own = visits.home === d.id;
   const [stamped, setStamped] = useState(false);
+  // The fine river banks wait until the map has landed here: reading them takes a slow phone a while.
+  const [landed, setLanded] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLanded(true), 2600);
+    return () => window.clearTimeout(timer);
+  }, []);
+  useLayers(...(landed ? (['base'] as const) : []));
   const { lit, engine } = useAtlas();
   const guide = useQuery({ ...atlasQueries.guide(api, d.id), enabled: d.has_guide });
   const shape = useQuery(atlasQueries.shape(api, d.id));

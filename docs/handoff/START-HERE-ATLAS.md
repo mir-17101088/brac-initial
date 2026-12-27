@@ -66,7 +66,7 @@ After changing the contract run `pnpm api:gen`. To check your own server against
 
 ## Rebuilding data
 
-- Roads, railways, rivers: `node data-pipeline/travel/fetch.mjs` (OpenStreetMap, about 55 MB), then `node data-pipeline/travel/build.ts`; `check.ts` prints real pairs to compare. Launch routes and speeds are set by hand in `build.ts` and `src/lib/travel/plan.ts`.
+- Roads, railways, rivers: `node data-pipeline/travel/fetch.mjs` (OpenStreetMap, about 115 MB), then `node data-pipeline/travel/build.ts` for the roads, railways and launches and `node data-pipeline/travel/water.ts` for rivers, lakes and forests; `check.ts` prints real pairs to compare. Launch routes and speeds are set by hand in `build.ts` and `src/lib/travel/plan.ts`.
 - Offices and district text: `node data-pipeline/atlas/from-design.mjs` turns BRAC's workbook (as prepared in `../design-options-v3/shared`) into the demo's answers. In the real app they come from your database. Two rules in that script belong in your import too: Bangla area names (`area-names.mjs`, one spelling per place), and an approximate position outside its own district counts as unknown.
 
 ## Licences
@@ -84,6 +84,6 @@ The names and points on the weekly list, the five visits already marked, the sig
 - No service worker yet: the app keeps working when the line drops, but doesn't open from nothing without internet.
 - "Yesterday's district" and "this week's answers" need new fields in the contract.
 - Distances are measured on the mapped lines and times use average speeds, always shown as a range. Launch times, train times and fares are not in the app.
-- **The Sundarbans and Kaptai Lake are missing from the map**, and the great rivers are drawn from their centre lines with typical widths. The first download left out the outlines of large areas; `fetch.mjs` now asks for them. The new download waits for Mir's yes. After that: `node data-pipeline/travel/fetch.mjs forest water`, then `node data-pipeline/travel/build.ts`, then look at the south-west and at Rangamati.
+- District borders and river banks come from different sources and years. Official borders often run through the water, so on the map a district's colour, picture and outline stop at the banks of the great rivers (`Stretch` in `src/ui/atlas/model.ts`). Rivers move: a sandbank can be out of date.
 - 62 districts have no text from BRAC yet; their pages show what the office list can tell.
 - Six daily clues exist, so the game repeats after six days. BRAC needs to write more (`mocks/fixtures/atlas/clues.json` shows the form).

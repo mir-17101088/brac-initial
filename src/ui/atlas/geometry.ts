@@ -55,6 +55,31 @@ export const union = (a: Box, b: Box): Box => [
   Math.max(a[3], b[3]),
 ];
 
+/** The part of a ring inside a box (Sutherland and Hodgman). Empty when nothing is. */
+export function ringIn(r: Ring, box: Box): Ring {
+  let out = r;
+  for (const [axis, end] of [
+    [0, 0],
+    [1, 1],
+    [0, 2],
+    [1, 3],
+  ] as const) {
+    const limit = box[end];
+    const ok = (p: Ring[number]) => (end < 2 ? p[axis] >= limit : p[axis] <= limit);
+    const next: Ring = [];
+    out.forEach((b, i) => {
+      const a = out[(i || out.length) - 1]!;
+      if (ok(a) !== ok(b)) {
+        const f = (limit - a[axis]) / (b[axis] - a[axis]);
+        next.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+      }
+      if (ok(b)) next.push(b);
+    });
+    out = next;
+  }
+  return out;
+}
+
 export function inside(r: Ring, x: number, y: number): boolean {
   let c = false;
   for (let i = 0, j = r.length - 1; i < r.length; j = i++)
@@ -132,9 +157,21 @@ export function addLine(p: Path2D, line: Float32Array, close = false): void {
 /** Lines or areas cut into squares of the map, so that only what is on screen is drawn. */
 export class Tiles {
   private readonly cells = new Map<string, { path: Path2D; box: Box }>();
-  constructor(lines: readonly (string | Float32Array)[], q: number, close: boolean, size = 150) {
-    for (const g of lines) {
-      const l = typeof g === 'string' ? decodeLine(g, q) : g;
+  /** An item is one line, or an area with its holes (then `close`, and fill with 'evenodd'). */
+  constructor(
+    items: readonly (string | Float32Array | readonly string[])[],
+    q: number,
+    close: boolean,
+    size = 150,
+  ) {
+    for (const g of items) {
+      const [l, ...holes] =
+        typeof g === 'string'
+          ? [decodeLine(g, q)]
+          : g instanceof Float32Array
+            ? [g]
+            : g.map((r) => decodeLine(r, q));
+      if (!l) continue;
       let b = EMPTY;
       for (let i = 0; i < l.length; i += 2)
         b = [
@@ -146,6 +183,7 @@ export class Tiles {
       const key = `${Math.floor((b[0] + b[2]) / 2 / size)},${Math.floor((b[1] + b[3]) / 2 / size)}`;
       const cell = this.cells.get(key) ?? { path: new Path2D(), box: EMPTY };
       addLine(cell.path, l, close);
+      holes.forEach((h) => addLine(cell.path, h, close));
       cell.box = union(cell.box, b);
       this.cells.set(key, cell);
     }

@@ -1,10 +1,10 @@
 // Builds the public map files from the OpenStreetMap extracts (fetch.mjs):
 //   public/geo/travel.json   roads, railways, launch routes, stations, district towns (routing + drawing)
-//   public/geo/water.json    the big rivers, for the country view
-//   public/geo/base.json     all wider rivers, lakes and forests, loaded when the map is close
+// Rivers, lakes and forests are built by water.ts.
 // Run: node data-pipeline/travel/build.ts      Data © OpenStreetMap contributors, ODbL 1.0.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { area, encode, km, project, simplify, Q, type P, type Projection } from './geom.ts';
+import { gzipSync } from 'node:zlib';
+import { encode, km, project, simplify, Q, type P, type Projection } from './geom.ts';
 import {
   bridge,
   buildGraph,
@@ -369,154 +369,12 @@ const travel = {
     })),
   },
 };
-writeFileSync('public/geo/travel.json', JSON.stringify(travel));
-
-/* ---------- water and forest for drawing ---------- */
-const join = (parts: P[][]): P[][] => {
-  // Multipolygon outlines arrive in pieces: chain them end to end into closed rings.
-  const k = (p: P) => `${p[0].toFixed(4)},${p[1].toFixed(4)}`;
-  const open = parts.filter((p) => p.length > 1);
-  const rings: P[][] = [];
-  while (open.length) {
-    let ring = open.pop()!;
-    for (let moved = true; moved && k(ring[0]!) !== k(ring[ring.length - 1]!);) {
-      moved = false;
-      for (let i = 0; i < open.length; i++) {
-        const o = open[i]!;
-        const end = k(ring[ring.length - 1]!);
-        if (k(o[0]!) === end) ring = ring.concat(o.slice(1));
-        else if (k(o[o.length - 1]!) === end) ring = ring.concat(o.slice(0, -1).reverse());
-        else continue;
-        open.splice(i, 1);
-        moved = true;
-        break;
-      }
-    }
-    rings.push(ring);
-  }
-  return rings;
-};
-const rings = (els: Osm[]) =>
-  els.flatMap((e) =>
-    e.type === 'way'
-      ? [e.geometry.map(at)]
-      : join(
-          (e.members ?? [])
-            .filter((m) => m.type === 'way' && m.role !== 'inner' && m.geometry)
-            .map((m) => m.geometry!.map(at)),
-        ),
-  );
-const holes = (els: Osm[]) =>
-  els.flatMap((e) =>
-    e.type === 'relation'
-      ? join(
-          (e.members ?? [])
-            .filter((m) => m.type === 'way' && m.role === 'inner' && m.geometry)
-            .map((m) => m.geometry!.map(at)),
-        )
-      : [],
-  );
-const level = (rs: P[][], tol: number, min: number) =>
-  rs
-    .filter((r) => area(r) > min)
-    .map((r) => encode(simplify(r, tol)))
-    .filter((s) => s.length > 10);
-const waterEls = osm('water');
-const W = rings(waterEls);
-const H = holes(waterEls);
-const F = rings(osm('forest'));
-
-/* The great rivers as lines with a width. Their outlines are relations, which `out tags geom` in
-   fetch.mjs returns without members, so they are drawn from their centre lines instead. The widths
-   (in map units, one is 0.49 km) are rounded, typical values for each stretch, not a survey. */
-const JAMUNA = 232252697;
-const LOWER_PADMA = 82854640;
-const LOWER_MEGHNA = 630320743;
-const WIDTH: Record<number, number> = {
-  [JAMUNA]: 8,
-  232252698: 7,
-  [LOWER_PADMA]: 7,
-  383266789: 5,
-  [LOWER_MEGHNA]: 9,
-  908091551: 10,
-  288284424: 4.5,
-  648635415: 5,
-};
-/** Name in OpenStreetMap, width where the line above gives none, and the name on the map. */
-const RIVERS: [match: RegExp, width: number, name?: string, on?: number][] = [
-  [/^Padma/, 4, 'পদ্মা', LOWER_PADMA],
-  [/^Jamuna River/, 2, 'যমুনা', JAMUNA],
-  [/^Meghna River/, 2, 'মেঘনা', LOWER_MEGHNA],
-  [/^Brahmaputra$/, 4, 'ব্রহ্মপুত্র', 232252698],
-  [/^Teesta/, 1.6, 'তিস্তা', 630325518],
-  [/^Surma/, 1, 'সুরমা', 45425042],
-  [/^Kushiyara/, 1, 'কুশিয়ারা', 45425290],
-  [/^Karnaphuli/, 1.6, 'কর্ণফুলী', 30668856],
-  [/^Arial Kha/, 1.4, 'আড়িয়াল খাঁ', 716026823],
-  [/^(Gorai-Madhumati|Madhumoti)/, 1, 'মধুমতী', 288288169],
-  [/^Sangu/, 0.8, 'সাঙ্গু', 126408661],
-  [/^(Bishkhali|Burishwar|Kirtankhola|Tetulia|Shibsa|Pasur)/, 1.6],
-  [
-    /^(Dhaleshwari|Buriganga|Dharla|Brahmaputra River|Old Brahmaputra|Bhairab|Atrai|Karatoya|Matamuhuri|Feni River)/,
-    0.6,
-  ],
-];
-const byWidth = new Map<number, P[][]>();
-const riverNames: { s: string; x: number; y: number; a: number; w: number }[] = [];
-for (const w of osm('rivers')) {
-  const tag = w.tags['name:en'] ?? w.tags.name ?? '';
-  const known = RIVERS.find(([m]) => m.test(tag));
-  if (!known || !w.geometry) continue;
-  const line = w.geometry.map(at);
-  const width = WIDTH[w.id] ?? known[1];
-  byWidth.set(width, [...(byWidth.get(width) ?? []), line]);
-  if (known[3] !== w.id || !known[2]) continue;
-  // The name sits half way along, turned with the river but never upside down.
-  const m = line[Math.floor(line.length / 2)]!;
-  const near = line.filter((q) => Math.hypot(q[0] - m[0], q[1] - m[1]) < 16);
-  const [p0, p1] = [near[0]!, near[near.length - 1]!];
-  let a = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
-  if (Math.abs(a) > Math.PI / 2) a -= Math.sign(a) * Math.PI;
-  riverNames.push({
-    s: known[2],
-    x: Math.round((p0[0] + p1[0]) / 2),
-    y: Math.round((p0[1] + p1[1]) / 2),
-    a: Math.round(a * 100) / 100,
-    w: width,
-  });
-}
-const rivers = Array.from(byWidth, ([w, lines]) => ({
-  w,
-  g: lines.map((l) => encode(simplify(l, 0.25))),
-})).sort((x, y) => y.w - x.w);
-const far = {
-  v: 1,
-  q: Q,
-  source: travel.source,
-  water: level(W, 0.6, 7),
-  rivers,
-  names: riverNames,
-};
-writeFileSync('public/geo/water.json', JSON.stringify(far));
-const base = {
-  v: 1,
-  q: Q,
-  source: travel.source,
-  near: level(W, 0.12, 0.35),
-  nearHoles: level(H, 0.12, 0.5),
-  forest: level(F, 0.7, 12),
-};
-writeFileSync('public/geo/base.json', JSON.stringify(base));
-void import('node:zlib').then(({ gzipSync }) => {
-  for (const f of ['travel', 'base', 'water']) {
-    const b = readFileSync(`public/geo/${f}.json`);
-    log(
-      f,
-      (b.length / 1024).toFixed(0),
-      'KB,',
-      (gzipSync(b).length / 1024).toFixed(0),
-      'KB gzipped',
-    );
-  }
-  log('water rings', far.water.length, base.near.length, 'forest', base.forest.length);
-});
+const text = JSON.stringify(travel);
+log(
+  'travel',
+  (text.length / 1024).toFixed(0),
+  'KB,',
+  (gzipSync(text).length / 1024).toFixed(0),
+  'KB gzipped',
+);
+writeFileSync('public/geo/travel.json', text);
