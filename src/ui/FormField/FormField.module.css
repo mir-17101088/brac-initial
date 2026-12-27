@@ -1,0 +1,260 @@
+/* FormField set (DESIGN-SPEC §4.35, §4.39, Jatra §10.6). Label 18/1.5/600 + marker; help meta
+   4px below; control 8px below. Inputs: surface-raised + 1px rule; hover and focus ink edge
+   (the ring sits on the global .field box); error 2px ink (padding -1 keeps the size);
+   disabled dashed ink-muted. Errors are ink + the alert mark, never red. No colour
+   transitions (§10.5). */
+.wrap {
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+  color: var(--color-ink);
+}
+
+.marker {
+  margin-left: var(--space-1);
+}
+
+.hint {
+  margin-top: var(--space-0-5);
+}
+
+.box {
+  position: relative;
+  margin-top: var(--space-1);
+}
+
+.control {
+  display: block;
+  width: 100%;
+  min-height: var(--size-input);
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: var(--type-body-size);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+@media (hover: hover) {
+  .control:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+.control:focus {
+  border-color: var(--color-ink);
+}
+
+.invalid,
+.invalid:hover,
+.invalid:focus {
+  padding: 11px 15px;
+  border: 2px solid var(--color-ink);
+}
+
+.control:disabled,
+.control:disabled:hover {
+  padding: 12px 16px;
+  border: 1px dashed var(--color-ink-muted);
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: default;
+}
+
+.isDisabled .label {
+  color: var(--color-ink-muted);
+}
+
+.textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.select {
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- prefixed and unprefixed */
+  -webkit-appearance: none;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  appearance: none;
+  padding-right: 48px;
+  cursor: pointer;
+}
+
+.select.invalid {
+  padding-right: 47px;
+}
+
+.chev {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  color: var(--color-ink);
+}
+
+.isDisabled .chev {
+  color: var(--color-ink-muted);
+}
+
+.counter {
+  margin-top: var(--space-0-5);
+  text-align: right;
+}
+
+.near {
+  color: var(--color-ink);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-lh);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* The mark sits on the first line's centre (20px box, 15px x 1.55 line). */
+.error > span:first-child {
+  margin-top: 1px;
+}
+
+/* ---- CheckboxField (ConsentCheckbox look, §4.39) ---------------------------------------- */
+.check {
+  min-width: 0;
+}
+
+.checkRow {
+  min-height: var(--size-link-hit);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  padding: 8px 0;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.checkInput {
+  pointer-events: none;
+}
+
+.checkBox {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border: 1.5px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-on-ink);
+}
+
+.checkMark {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .checkRow:hover .checkBox {
+    border-width: 2px;
+  }
+}
+
+.checkInvalid {
+  border-width: 2px;
+}
+
+.checkInput:checked ~ .checkBox {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.checkInput:checked ~ .checkBox .checkMark {
+  visibility: visible;
+}
+
+.checkInput:disabled ~ .checkBox,
+.checkRow:hover .checkInput:disabled ~ .checkBox {
+  border: 1px dashed var(--color-ink-muted);
+  background: transparent;
+}
+
+.checkInput:disabled ~ .checkLabel {
+  color: var(--color-ink-muted);
+}
+
+.checkLabel {
+  min-width: 0;
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+}
+
+/* Help and error line up with the label text (24px box + 12px gap). */
+.checkHint,
+.checkError {
+  padding-left: 36px;
+}
+
+.checkHint {
+  margin-top: -4px;
+}
+
+.checkError {
+  margin-top: var(--space-0-5);
+}
+
+/* ---- ReadOnlyList (§4.35 read-only identity) ------------------------------------------- */
+.roNote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.roList {
+  margin-top: var(--space-1);
+}
+
+.roRow {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-rule-light);
+}
+
+.roValue {
+  font-size: var(--type-body-size);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* ---- ErrorSummary (§4.35) -------------------------------------------------------------- */
+.summary {
+  padding: 16px 24px;
+  border: 2px solid var(--color-ink);
+  color: var(--color-ink);
+}
+
+.summaryTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font-size: var(--type-subheading-size);
+  line-height: var(--type-subheading-lh);
+  font-weight: var(--type-subheading-wt);
+}
+
+.summaryList {
+  margin-top: var(--space-1);
+}

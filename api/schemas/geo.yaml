@@ -1,0 +1,228 @@
+# Map geometry and the search index (CR-2). Built by data-pipeline/geo and
+# data-pipeline/search-index; the backend serves the files as they are and replaces them when
+# the boundaries or the office list change. They carry office names and positions, so they sit
+# behind SSO on the API origin like every other payload (ARCHITECTURE §12 Q2, recommended a).
+# Geometry is pre-projected to SVG user units: the client draws the paths as they are and
+# places a lat/lon (an office, the user) with `projection`: x = k * X + tx, y = k * Y + ty,
+# where X, Y is Web Mercator on the unit square.
+
+GeoPath:
+  description: SVG path data in the file's view_box units (M, l and z commands today).
+  type: string
+  minLength: 1
+  maxLength: 100000
+  pattern: '^[MmLlHhVvCcSsQqTtAaZz0-9 ,.eE+-]+$'
+GeoXY:
+  description: A point [x, y] in view_box units.
+  type: array
+  minItems: 2
+  maxItems: 2
+  items: { type: number }
+Projection:
+  type: object
+  additionalProperties: false
+  required: [type, k, tx, ty]
+  properties:
+    type: { type: string, const: web-mercator-unit }
+    k: { type: number, exclusiveMinimum: 0 }
+    tx: { type: number }
+    ty: { type: number }
+ViewBox:
+  description: '[min-x, min-y, width, height] for the <svg viewBox>.'
+  type: array
+  minItems: 4
+  maxItems: 4
+  items: { type: number }
+FileVersion:
+  description: File format version; a new version is a breaking change.
+  type: integer
+  const: 1
+Tolerance:
+  description: Simplification interval used for this file, in metres (the finest that fits 30 KB gz).
+  type: number
+  minimum: 0
+
+GeoNational:
+  description: >-
+    The 64 district outlines (≤ ~25 KB gz), with label points and the counts for the branch
+    circles. Never holds office points.
+  type: object
+  additionalProperties: false
+  required: [v, level, tolerance_m, projection, view_box, districts]
+  properties:
+    v: { $ref: '#/FileVersion' }
+    level: { type: string, const: national }
+    tolerance_m: { $ref: '#/Tolerance' }
+    projection: { $ref: '#/Projection' }
+    view_box: { $ref: '#/ViewBox' }
+    districts:
+      type: array
+      minItems: 1
+      maxItems: 64
+      items:
+        type: object
+        additionalProperties: false
+        required: [id, division_id, d, label, office_count, branch_count]
+        properties:
+          id: { $ref: './common.yaml#/DistrictId' }
+          division_id: { $ref: './common.yaml#/DivisionId' }
+          d: { $ref: '#/GeoPath' }
+          label: { $ref: '#/GeoXY' }
+          office_count:
+            description: Branches and CSPs (the KML count).
+            type: integer
+            minimum: 0
+          branch_count: { type: integer, minimum: 0 }
+
+GeoDistrict:
+  description: >-
+    One district's map (≤ 30 KB gz): its outline, the upazila polygons with label points,
+    the neighbouring districts inside the view (context, drawn muted) and the office points.
+    Office details come from /districts/{district_id}/offices, matched by `id`.
+  type: object
+  additionalProperties: false
+  required:
+    [v, level, district_id, tolerance_m, projection, view_box, outline, upazilas, context, offices]
+  properties:
+    v: { $ref: '#/FileVersion' }
+    level: { type: string, const: district }
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    tolerance_m: { $ref: '#/Tolerance' }
+    projection: { $ref: '#/Projection' }
+    view_box: { $ref: '#/ViewBox' }
+    outline: { $ref: '#/GeoPath' }
+    upazilas:
+      type: array
+      maxItems: 80
+      items:
+        type: object
+        additionalProperties: false
+        required: [id, d, label]
+        properties:
+          id: { $ref: './common.yaml#/UpazilaId' }
+          d: { $ref: '#/GeoPath' }
+          label: { $ref: '#/GeoXY' }
+    context:
+      type: array
+      maxItems: 20
+      items:
+        type: object
+        additionalProperties: false
+        required: [id, d, label]
+        properties:
+          id: { $ref: './common.yaml#/DistrictId' }
+          d: { $ref: '#/GeoPath' }
+          label: { $ref: '#/GeoXY' }
+    offices:
+      type: array
+      maxItems: 400
+      items:
+        type: object
+        additionalProperties: false
+        required: [id, x, y, c]
+        properties:
+          id: { $ref: './common.yaml#/OfficeId' }
+          x: { type: number }
+          y: { type: number }
+          c:
+            description: Office.category, for the pin shape.
+            type: [string, 'null']
+            enum: [dabi_progoti, dabi, progoti, csp, null]
+
+GeoUpazilaDetail:
+  description: >-
+    Finer upazila polygons on the same grid as GeoDistrict (same projection and view_box,
+    one decimal place), loaded when the user zooms into an upazila.
+  type: object
+  additionalProperties: false
+  required: [v, level, district_id, tolerance_m, projection, view_box, upazilas]
+  properties:
+    v: { $ref: '#/FileVersion' }
+    level: { type: string, const: upazila }
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    tolerance_m: { $ref: '#/Tolerance' }
+    projection: { $ref: '#/Projection' }
+    view_box: { $ref: '#/ViewBox' }
+    upazilas:
+      type: array
+      maxItems: 80
+      items:
+        type: object
+        additionalProperties: false
+        required: [id, d]
+        properties:
+          id: { $ref: './common.yaml#/UpazilaId' }
+          d: { $ref: '#/GeoPath' }
+
+# ---- Search index ---------------------------------------------------------------------------
+SearchKeys:
+  description: >-
+    Pre-normalised match keys (normaliser search-key-v1) of the Bangla and English names and
+    every old or KML spelling. The client normalises the query the same way.
+  type: array
+  maxItems: 12
+  items: { type: string, minLength: 1, maxLength: 80 }
+SearchIndex:
+  description: >-
+    Every district, upazila and office for the search tab (~60 KB gz), so search works
+    offline with a linear match. Rows are positional arrays to keep ~4,000 rows small;
+    `columns` names them. `name_bn` is null where BRAC has not supplied it (CR-1). Office
+    keys are derived on the client from the names and the code.
+  type: object
+  additionalProperties: false
+  required: [v, normaliser, columns, districts, upazilas, offices]
+  properties:
+    v: { $ref: '#/FileVersion' }
+    normaliser: { type: string, const: search-key-v1 }
+    columns:
+      type: object
+      additionalProperties: false
+      required: [districts, upazilas, offices]
+      properties:
+        districts:
+          type: array
+          items: { type: string }
+          const: [id, slug, name_bn, name_en, office_count, keys]
+        upazilas:
+          type: array
+          items: { type: string }
+          const: [id, slug, name_bn, name_en, office_count, keys]
+        offices:
+          type: array
+          items: { type: string }
+          const: [office_id, code, name_bn, name_en, upazila_id]
+    districts:
+      type: array
+      maxItems: 64
+      items: { $ref: '#/SearchAreaRow' }
+    upazilas:
+      type: array
+      maxItems: 700
+      items: { $ref: '#/SearchAreaRow' }
+    offices:
+      type: array
+      maxItems: 6000
+      items: { $ref: '#/SearchOfficeRow' }
+SearchAreaRow:
+  description: '[id, slug, name_bn, name_en, office_count, keys] (a district or an upazila).'
+  type: array
+  minItems: 6
+  maxItems: 6
+  prefixItems:
+    - { type: string, pattern: '^[0-9]{2}([0-9]{6})?$' }
+    - { $ref: './common.yaml#/Slug' }
+    - { type: [string, 'null'], minLength: 1, maxLength: 40 }
+    - { type: string, minLength: 1, maxLength: 40 }
+    - { type: integer, minimum: 0 }
+    - { $ref: '#/SearchKeys' }
+SearchOfficeRow:
+  description: '[office_id, code, name_bn, name_en, upazila_id].'
+  type: array
+  minItems: 5
+  maxItems: 5
+  prefixItems:
+    - { $ref: './common.yaml#/OfficeId' }
+    - { type: [string, 'null'], pattern: '^[0-9A-Za-z]{1,6}$' }
+    - { type: [string, 'null'], minLength: 1, maxLength: 40 }
+    - { type: [string, 'null'], minLength: 1, maxLength: 40 }
+    - { $ref: './common.yaml#/UpazilaId' }

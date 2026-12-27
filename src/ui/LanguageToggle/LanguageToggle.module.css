@@ -1,0 +1,36 @@
+/* LanguageToggle (DESIGN-SPEC §4.6; work-g8 langtog): 15/1/600, gap 8; the other language
+   is ink-muted with a 44px hit area, hover ink + underline. */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
+.sep {
+  color: var(--color-ink-muted);
+}
+
+.other {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink-muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.other:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.deep,
+.deep .sep,
+.deep .other {
+  color: var(--color-on-deep);
+}

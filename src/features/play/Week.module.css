@@ -1,0 +1,63 @@
+.week > :global(.small) {
+  margin-top: 4px;
+}
+
+.mine,
+.join {
+  margin: 20px 0 24px;
+}
+
+.mine {
+  padding: 6px 14px 12px;
+  color: var(--text);
+  background: var(--sel-bg);
+  border: 1px solid var(--sel);
+  border-radius: var(--r);
+}
+
+.mine p {
+  font-size: 15px;
+}
+
+.join p {
+  margin-bottom: 14px;
+}
+
+.line {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.rank {
+  flex: none;
+  min-width: 30px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 20px;
+  font-stretch: 84%;
+}
+
+.name {
+  flex: 1;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.rows li {
+  border-bottom: 1px solid var(--line);
+}
+
+.rows .me .rank,
+.rows .me .name,
+.mine .rank {
+  color: var(--sel);
+}
+
+.rows {
+  margin-bottom: 16px;
+}

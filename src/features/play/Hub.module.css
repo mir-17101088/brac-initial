@@ -1,0 +1,114 @@
+.hub > * + * {
+  margin-top: 28px;
+}
+
+.rule {
+  margin-bottom: 12px;
+}
+
+.hub section > a {
+  margin-top: 14px;
+}
+
+/* ---- Where I stand ---- */
+.rank {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 76px;
+  padding: 12px 0;
+  color: var(--text);
+  border: solid var(--line);
+  border-width: 1px 0;
+}
+
+.place {
+  flex: none;
+  min-width: 48px;
+  color: var(--sel);
+  font-weight: 600;
+  font-size: 34px;
+  font-stretch: 80%;
+  line-height: 48px;
+  text-align: center;
+}
+
+.none {
+  display: flex;
+  justify-content: center;
+  color: var(--soft);
+}
+
+.rank span:nth-child(2) {
+  flex: 1;
+}
+
+.rank b {
+  display: block;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.rank small,
+.game small {
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---- The short games: text over the sea, the board on the right ---- */
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 148px;
+  margin-top: 12px;
+  padding: 16px 44% 16px 16px;
+  overflow: hidden;
+  background: var(--map-sea);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  transition: border-color var(--t-fade);
+}
+
+.game > * {
+  position: relative;
+}
+
+.hub .picture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 42%, #000 64%);
+  mask-image: linear-gradient(90deg, transparent 42%, #000 64%);
+}
+
+.game p {
+  margin: 2px 0 8px;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.game:active {
+  border-color: var(--edge);
+}
+
+.rank + :global(.small) {
+  margin-top: 10px;
+}
+
+@media (hover: hover) {
+  .game:hover {
+    border-color: var(--edge);
+  }
+}
+
+@media (max-width: 340px) {
+  .game {
+    padding-right: 38%;
+  }
+}

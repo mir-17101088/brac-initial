@@ -1,0 +1,47 @@
+/* Route bar (DESIGN-SPEC §10.4 Decision 9): 4px track, clip layer scaleX(p), segment layer
+   scaleX(1/p), both from the left edge. No text inside, so clipping is safe. The track is
+   surface-muted (#F0F0F1 / #34352A: no route-track token). */
+.track {
+  display: block;
+  position: relative;
+  height: var(--size-route);
+  overflow: hidden;
+  background: var(--color-surface-muted);
+}
+
+.clip {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+
+.inner {
+  display: flex;
+  height: 100%;
+  transform-origin: 0 0;
+}
+
+.segment {
+  flex: 1 1 0;
+}
+
+.sDistrict {
+  background: var(--chapter-district);
+}
+
+.sBrac {
+  background: var(--chapter-brac);
+}
+
+.sContext {
+  background: var(--chapter-context);
+}
+
+.sVisit {
+  background: var(--chapter-visit);
+}
+
+.sYou {
+  background: var(--chapter-you);
+}

@@ -1,0 +1,37 @@
+# Client error reports. Route templates only, never full URLs; no PII (lib/log scrubs it).
+# The user agent is a Chrome 87 Android phone, the fleet's floor browser.
+
+client-error-batch:
+  summary: A failed chunk load and the API error that followed
+  value:
+    reports:
+      - occurred_at: '2026-10-21T09:41:07+06:00'
+        kind: chunk_load
+        message: Failed to fetch dynamically imported module
+        stack: null
+        route: /district/:slug
+        app_version: 0.1.0
+        user_agent: >-
+          Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko)
+          Chrome/87.0.4280.141 Mobile Safari/537.36
+        online: true
+        save_data: true
+        effective_type: 3g
+        request_id: null
+        status: null
+        code: null
+      - occurred_at: '2026-10-21T09:41:19+06:00'
+        kind: api
+        message: GET /districts/{district_id}/chapters/brac failed after retries
+        stack: null
+        route: /district/:slug
+        app_version: 0.1.0
+        user_agent: >-
+          Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko)
+          Chrome/87.0.4280.141 Mobile Safari/537.36
+        online: true
+        save_data: true
+        effective_type: 3g
+        request_id: 2a3b4c5d-6e7f-4809-9a2b-3c4d5e6f7081
+        status: 503
+        code: service_unavailable

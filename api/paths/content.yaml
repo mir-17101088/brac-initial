@@ -1,0 +1,190 @@
+stories:
+  get:
+    tags: [content]
+    operationId: listStories
+    summary: Published stories, newest first
+    description: Pages of 12 behind an "আরও দেখুন" button (never infinite scroll).
+    parameters:
+      - $ref: '../openapi.yaml#/components/parameters/DistrictIdFilter'
+      - name: type
+        in: query
+        style: form
+        explode: true
+        required: false
+        description: Repeat for several types.
+        schema:
+          type: array
+          maxItems: 5
+          items: { $ref: '../schemas/content.yaml#/StoryType' }
+      - $ref: '../openapi.yaml#/components/parameters/Limit'
+      - $ref: '../openapi.yaml#/components/parameters/Cursor'
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/content.yaml#/StoryPage' }
+            examples:
+              rajbari: { $ref: '../examples/content.yaml#/story-page' }
+              empty: { $ref: '../examples/content.yaml#/story-page-empty' }
+      '400': { $ref: '../openapi.yaml#/components/responses/BadRequest' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+story:
+  parameters:
+    - name: story_id
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.yaml#/Id' }
+  get:
+    tags: [content]
+    operationId: getStory
+    summary: Story detail (photo, video, social post, blog or staff perspective)
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/content.yaml#/Story' }
+            examples:
+              photo: { $ref: '../examples/content.yaml#/story-photo' }
+              video: { $ref: '../examples/content.yaml#/story-video' }
+              social-post: { $ref: '../examples/content.yaml#/story-social' }
+              blog: { $ref: '../examples/content.yaml#/story-blog' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+awards:
+  get:
+    tags: [content]
+    operationId: listAwards
+    summary: Award winners, year descending then name
+    parameters:
+      - $ref: '../openapi.yaml#/components/parameters/DistrictIdFilter'
+      - name: year
+        in: query
+        required: false
+        schema: { type: integer, minimum: 2000, maximum: 2100 }
+      - $ref: '../openapi.yaml#/components/parameters/Limit'
+      - $ref: '../openapi.yaml#/components/parameters/Cursor'
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/content.yaml#/AwardPage' }
+            examples:
+              page: { $ref: '../examples/content.yaml#/award-page' }
+      '400': { $ref: '../openapi.yaml#/components/responses/BadRequest' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+award:
+  parameters:
+    - name: award_id
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.yaml#/Id' }
+  get:
+    tags: [content]
+    operationId: getAward
+    summary: Award winner biography
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/content.yaml#/AwardWinner' }
+            examples:
+              winner: { $ref: '../examples/content.yaml#/award-winner' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+documents:
+  get:
+    tags: [content]
+    operationId: listDocuments
+    summary: Reports, year descending, then district before division before national
+    description: >-
+      With district_id: the district's reports plus its division's and national ones.
+      Restricted documents the user can't download are left out.
+    parameters:
+      - $ref: '../openapi.yaml#/components/parameters/DistrictIdFilter'
+      - name: scope
+        in: query
+        style: form
+        explode: true
+        required: false
+        schema:
+          type: array
+          maxItems: 3
+          items: { type: string, enum: [district, division, national] }
+      - name: year
+        in: query
+        required: false
+        schema: { type: integer, minimum: 1972, maximum: 2100 }
+      - $ref: '../openapi.yaml#/components/parameters/Limit'
+      - $ref: '../openapi.yaml#/components/parameters/Cursor'
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/content.yaml#/DocumentPage' }
+            examples:
+              rajbari: { $ref: '../examples/content.yaml#/document-page' }
+      '400': { $ref: '../openapi.yaml#/components/responses/BadRequest' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+document-download:
+  parameters:
+    - name: document_id
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.yaml#/Id' }
+  get:
+    tags: [content]
+    operationId: getDocumentDownload
+    summary: A short-lived download URL (restricted documents)
+    description: >-
+      Needs doc.download:{tier}. Never cached by the client or the service worker. The
+      file is served with Content-Disposition: attachment and X-Content-Type-Options: nosniff.
+    responses:
+      '200':
+        description: OK
+        headers:
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/content.yaml#/DocumentDownload' }
+            examples:
+              download: { $ref: '../examples/content.yaml#/document-download' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }

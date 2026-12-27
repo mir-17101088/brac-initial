@@ -1,0 +1,30 @@
+/* Dialog base (ARCHITECTURE §8): the native <dialog> is a transparent full-viewport layer in
+   the top layer; the children draw the panel. No scrim (§4.24, §4.3: brand has no tints). A
+   tap on this layer (outside the panel) is an outside tap. */
+.dialog {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-text);
+}
+
+.dialog:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}

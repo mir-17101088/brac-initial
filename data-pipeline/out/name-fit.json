@@ -1,0 +1,3042 @@
+{
+  "v": 1,
+  "font": {
+    "file": "public/fonts/brac-anek-display-bn.woff2",
+    "family": "Anek Bangla Medium",
+    "upem": 2000
+  },
+  "font_en": {
+    "file": "public/fonts/brac-anek-display-latin.woff2",
+    "family": "Anek Bangla Medium",
+    "upem": 2000
+  },
+  "role": {
+    "wght": 700,
+    "size": {
+      "compact": 56,
+      "mobile": 68,
+      "tablet": 88,
+      "desktop": 100
+    },
+    "measure": {
+      "compact": 264,
+      "mobile": 318,
+      "tablet": 480,
+      "desktop": 472
+    },
+    "wdth": {
+      "min": 75,
+      "max": 100
+    }
+  },
+  "districts": [
+    {
+      "id": "01",
+      "name": {
+        "bn": "বাগেরহাট",
+        "en": "Bagerhat"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 226.2,
+          "mobile": 274.7,
+          "tablet": 355.4,
+          "desktop": 403.9
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 228.5,
+          "mobile": 277.5,
+          "tablet": 359.1,
+          "desktop": 408.1
+        }
+      }
+    },
+    {
+      "id": "03",
+      "name": {
+        "bn": "বান্দরবান",
+        "en": "Bandarban"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 226.4,
+          "mobile": 274.9,
+          "tablet": 355.8,
+          "desktop": 404.3
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 97,
+          "mobile": 96,
+          "tablet": 100,
+          "desktop": 97
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 262.8,
+          "mobile": 315.3,
+          "tablet": 427.1,
+          "desktop": 469.2
+        }
+      }
+    },
+    {
+      "id": "04",
+      "name": {
+        "bn": "বরগুনা",
+        "en": "Barguna"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 165.2,
+          "mobile": 200.6,
+          "tablet": 259.6,
+          "desktop": 295
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 208.6,
+          "mobile": 253.3,
+          "tablet": 327.8,
+          "desktop": 372.5
+        }
+      }
+    },
+    {
+      "id": "06",
+      "name": {
+        "bn": "বরিশাল",
+        "en": "Barishal"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 188.2,
+          "mobile": 228.6,
+          "tablet": 295.8,
+          "desktop": 336.2
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 202,
+          "mobile": 245.2,
+          "tablet": 317.4,
+          "desktop": 360.7
+        }
+      }
+    },
+    {
+      "id": "09",
+      "name": {
+        "bn": "ভোলা",
+        "en": "Bhola"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 135.7,
+          "mobile": 164.8,
+          "tablet": 213.3,
+          "desktop": 242.4
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 140.3,
+          "mobile": 170.4,
+          "tablet": 220.5,
+          "desktop": 250.6
+        }
+      }
+    },
+    {
+      "id": "10",
+      "name": {
+        "bn": "বগুড়া",
+        "en": "Bogura"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 136.6,
+          "mobile": 165.9,
+          "tablet": 214.7,
+          "desktop": 244
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 177.4,
+          "mobile": 215.5,
+          "tablet": 278.8,
+          "desktop": 316.8
+        }
+      }
+    },
+    {
+      "id": "12",
+      "name": {
+        "bn": "ব্রাহ্মণবাড়িয়া",
+        "en": "Brahmanbaria"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 85,
+          "mobile": 84,
+          "tablet": 98,
+          "desktop": 85
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 263.5,
+          "mobile": 316.3,
+          "tablet": 477.3,
+          "desktop": 470.6
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 77,
+          "mobile": 76,
+          "tablet": 87,
+          "desktop": 77
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 263.6,
+          "mobile": 315.5,
+          "tablet": 475.6,
+          "desktop": 470.8
+        }
+      }
+    },
+    {
+      "id": "13",
+      "name": {
+        "bn": "চাঁদপুর",
+        "en": "Chandpur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 159.3,
+          "mobile": 193.4,
+          "tablet": 250.3,
+          "desktop": 284.4
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 239.3,
+          "mobile": 290.6,
+          "tablet": 376.1,
+          "desktop": 427.4
+        }
+      }
+    },
+    {
+      "id": "15",
+      "name": {
+        "bn": "চট্টগ্রাম",
+        "en": "Chattogram"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 161.2,
+          "mobile": 195.7,
+          "tablet": 253.3,
+          "desktop": 287.8
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 91,
+          "mobile": 91,
+          "tablet": 100,
+          "desktop": 91
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261,
+          "mobile": 316.9,
+          "tablet": 457.7,
+          "desktop": 466.1
+        }
+      }
+    },
+    {
+      "id": "18",
+      "name": {
+        "bn": "চুয়াডাঙ্গা",
+        "en": "Chuadanga"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 206.7,
+          "mobile": 251,
+          "tablet": 324.8,
+          "desktop": 369.1
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 96,
+          "mobile": 96,
+          "tablet": 100,
+          "desktop": 96
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.2,
+          "mobile": 317.2,
+          "tablet": 430,
+          "desktop": 466.5
+        }
+      }
+    },
+    {
+      "id": "19",
+      "name": {
+        "bn": "কুমিল্লা",
+        "en": "Cumilla"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 158.3,
+          "mobile": 192.2,
+          "tablet": 248.7,
+          "desktop": 282.7
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 181,
+          "mobile": 219.7,
+          "tablet": 284.4,
+          "desktop": 323.2
+        }
+      }
+    },
+    {
+      "id": "22",
+      "name": {
+        "bn": "কক্সবাজার",
+        "en": "Cox's Bazar"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 254.8,
+          "mobile": 309.4,
+          "tablet": 400.4,
+          "desktop": 455
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 96,
+          "mobile": 95,
+          "tablet": 100,
+          "desktop": 96
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 262.8,
+          "mobile": 315.3,
+          "tablet": 433.6,
+          "desktop": 469.3
+        }
+      }
+    },
+    {
+      "id": "26",
+      "name": {
+        "bn": "ঢাকা",
+        "en": "Dhaka"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 113.9,
+          "mobile": 138.3,
+          "tablet": 178.9,
+          "desktop": 203.4
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 155.3,
+          "mobile": 188.5,
+          "tablet": 244,
+          "desktop": 277.3
+        }
+      }
+    },
+    {
+      "id": "27",
+      "name": {
+        "bn": "দিনাজপুর",
+        "en": "Dinajpur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 229,
+          "mobile": 278,
+          "tablet": 359.8,
+          "desktop": 408.8
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 210.8,
+          "mobile": 255.9,
+          "tablet": 331.2,
+          "desktop": 376.4
+        }
+      }
+    },
+    {
+      "id": "29",
+      "name": {
+        "bn": "ফরিদপুর",
+        "en": "Faridpur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 211.5,
+          "mobile": 256.8,
+          "tablet": 332.3,
+          "desktop": 377.6
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 211.8,
+          "mobile": 257.2,
+          "tablet": 332.9,
+          "desktop": 378.3
+        }
+      }
+    },
+    {
+      "id": "30",
+      "name": {
+        "bn": "ফেনী",
+        "en": "Feni"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 122.8,
+          "mobile": 149.1,
+          "tablet": 192.9,
+          "desktop": 219.3
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 104.7,
+          "mobile": 127.1,
+          "tablet": 164.5,
+          "desktop": 187
+        }
+      }
+    },
+    {
+      "id": "32",
+      "name": {
+        "bn": "গাইবান্ধা",
+        "en": "Gaibandha"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 202.5,
+          "mobile": 245.9,
+          "tablet": 318.2,
+          "desktop": 361.6
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 99,
+          "mobile": 99,
+          "tablet": 100,
+          "desktop": 99
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.7,
+          "mobile": 317.8,
+          "tablet": 415.8,
+          "desktop": 467.3
+        }
+      }
+    },
+    {
+      "id": "33",
+      "name": {
+        "bn": "গাজীপুর",
+        "en": "Gazipur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 195.7,
+          "mobile": 237.7,
+          "tablet": 307.6,
+          "desktop": 349.5
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 190.9,
+          "mobile": 231.8,
+          "tablet": 300,
+          "desktop": 340.9
+        }
+      }
+    },
+    {
+      "id": "35",
+      "name": {
+        "bn": "গোপালগঞ্জ",
+        "en": "Gopalganj"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.6,
+          "mobile": 317.7,
+          "tablet": 411.1,
+          "desktop": 467.2
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 246.3,
+          "mobile": 299.1,
+          "tablet": 387,
+          "desktop": 439.8
+        }
+      }
+    },
+    {
+      "id": "36",
+      "name": {
+        "bn": "হবিগঞ্জ",
+        "en": "Habiganj"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 173.4,
+          "mobile": 210.6,
+          "tablet": 272.5,
+          "desktop": 309.7
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 217.1,
+          "mobile": 263.7,
+          "tablet": 341.2,
+          "desktop": 387.8
+        }
+      }
+    },
+    {
+      "id": "38",
+      "name": {
+        "bn": "জয়পুরহাট",
+        "en": "Joypurhat"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 246.1,
+          "mobile": 298.8,
+          "tablet": 386.7,
+          "desktop": 439.4
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 251.6,
+          "mobile": 305.5,
+          "tablet": 395.3,
+          "desktop": 449.3
+        }
+      }
+    },
+    {
+      "id": "39",
+      "name": {
+        "bn": "জামালপুর",
+        "en": "Jamalpur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 236.8,
+          "mobile": 287.5,
+          "tablet": 372.1,
+          "desktop": 422.9
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 229.7,
+          "mobile": 278.9,
+          "tablet": 360.9,
+          "desktop": 410.1
+        }
+      }
+    },
+    {
+      "id": "41",
+      "name": {
+        "bn": "যশোর",
+        "en": "Jashore"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 150.4,
+          "mobile": 182.6,
+          "tablet": 236.3,
+          "desktop": 268.6
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 192.3,
+          "mobile": 233.5,
+          "tablet": 302.2,
+          "desktop": 343.5
+        }
+      }
+    },
+    {
+      "id": "42",
+      "name": {
+        "bn": "ঝালকাঠি",
+        "en": "Jhalokati"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 222.5,
+          "mobile": 270.1,
+          "tablet": 349.6,
+          "desktop": 397.3
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 225.4,
+          "mobile": 273.7,
+          "tablet": 354.2,
+          "desktop": 402.5
+        }
+      }
+    },
+    {
+      "id": "44",
+      "name": {
+        "bn": "ঝিনাইদহ",
+        "en": "Jhenaidah"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 218.2,
+          "mobile": 264.9,
+          "tablet": 342.8,
+          "desktop": 389.6
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 253.2,
+          "mobile": 307.5,
+          "tablet": 397.9,
+          "desktop": 452.2
+        }
+      }
+    },
+    {
+      "id": "46",
+      "name": {
+        "bn": "খাগড়াছড়ি",
+        "en": "Khagrachhari"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 246.1,
+          "mobile": 298.9,
+          "tablet": 386.8,
+          "desktop": 439.5
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 81,
+          "mobile": 81,
+          "tablet": 93,
+          "desktop": 81
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.5,
+          "mobile": 317.5,
+          "tablet": 479.2,
+          "desktop": 466.9
+        }
+      }
+    },
+    {
+      "id": "47",
+      "name": {
+        "bn": "খুলনা",
+        "en": "Khulna"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 133.6,
+          "mobile": 162.2,
+          "tablet": 209.9,
+          "desktop": 238.5
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 172.8,
+          "mobile": 209.9,
+          "tablet": 271.6,
+          "desktop": 308.7
+        }
+      }
+    },
+    {
+      "id": "48",
+      "name": {
+        "bn": "কিশোরগঞ্জ",
+        "en": "Kishoreganj"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 99,
+          "mobile": 98,
+          "tablet": 100,
+          "desktop": 99
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 263.8,
+          "mobile": 316.9,
+          "tablet": 418.8,
+          "desktop": 471
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 90,
+          "mobile": 90,
+          "tablet": 100,
+          "desktop": 90
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.6,
+          "mobile": 317.7,
+          "tablet": 460.9,
+          "desktop": 467.2
+        }
+      }
+    },
+    {
+      "id": "49",
+      "name": {
+        "bn": "কুড়িগ্রাম",
+        "en": "Kurigram"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 198.1,
+          "mobile": 240.5,
+          "tablet": 311.3,
+          "desktop": 353.7
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 229,
+          "mobile": 278.1,
+          "tablet": 359.9,
+          "desktop": 409
+        }
+      }
+    },
+    {
+      "id": "50",
+      "name": {
+        "bn": "কুষ্টিয়া",
+        "en": "Kushtia"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 152.7,
+          "mobile": 185.4,
+          "tablet": 239.9,
+          "desktop": 272.6
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 188.2,
+          "mobile": 228.5,
+          "tablet": 295.7,
+          "desktop": 336.1
+        }
+      }
+    },
+    {
+      "id": "51",
+      "name": {
+        "bn": "লক্ষ্মীপুর",
+        "en": "Lakshmipur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 202.4,
+          "mobile": 245.8,
+          "tablet": 318,
+          "desktop": 361.4
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 91,
+          "mobile": 90,
+          "tablet": 100,
+          "desktop": 91
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 264,
+          "mobile": 316.6,
+          "tablet": 461.3,
+          "desktop": 471.4
+        }
+      }
+    },
+    {
+      "id": "52",
+      "name": {
+        "bn": "লালমনিরহাট",
+        "en": "Lalmonirhat"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 85,
+          "mobile": 85,
+          "tablet": 99,
+          "desktop": 85
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.5,
+          "mobile": 317.5,
+          "tablet": 479.4,
+          "desktop": 466.9
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 88,
+          "mobile": 87,
+          "tablet": 100,
+          "desktop": 88
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 262.4,
+          "mobile": 314.7,
+          "tablet": 475.2,
+          "desktop": 468.7
+        }
+      }
+    },
+    {
+      "id": "54",
+      "name": {
+        "bn": "মাদারীপুর",
+        "en": "Madaripur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 228.1,
+          "mobile": 277,
+          "tablet": 358.4,
+          "desktop": 407.3
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 257.3,
+          "mobile": 312.4,
+          "tablet": 404.3,
+          "desktop": 459.4
+        }
+      }
+    },
+    {
+      "id": "55",
+      "name": {
+        "bn": "মাগুরা",
+        "en": "Magura"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 147.1,
+          "mobile": 178.6,
+          "tablet": 231.1,
+          "desktop": 262.7
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 186.3,
+          "mobile": 226.3,
+          "tablet": 292.8,
+          "desktop": 332.8
+        }
+      }
+    },
+    {
+      "id": "56",
+      "name": {
+        "bn": "মানিকগঞ্জ",
+        "en": "Manikganj"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 241.4,
+          "mobile": 293.2,
+          "tablet": 379.4,
+          "desktop": 431.2
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 254.5,
+          "mobile": 309.1,
+          "tablet": 400,
+          "desktop": 454.6
+        }
+      }
+    },
+    {
+      "id": "57",
+      "name": {
+        "bn": "মেহেরপুর",
+        "en": "Meherpur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 215.8,
+          "mobile": 262.1,
+          "tablet": 339.2,
+          "desktop": 385.4
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 243.3,
+          "mobile": 295.4,
+          "tablet": 382.3,
+          "desktop": 434.5
+        }
+      }
+    },
+    {
+      "id": "58",
+      "name": {
+        "bn": "মৌলভীবাজার",
+        "en": "Moulvibazar"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 79,
+          "mobile": 79,
+          "tablet": 93,
+          "desktop": 80
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 260.9,
+          "mobile": 316.8,
+          "tablet": 478.4,
+          "desktop": 471.5
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 87,
+          "mobile": 86,
+          "tablet": 100,
+          "desktop": 87
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 262,
+          "mobile": 314.2,
+          "tablet": 477.2,
+          "desktop": 467.8
+        }
+      }
+    },
+    {
+      "id": "59",
+      "name": {
+        "bn": "মুন্সিগঞ্জ",
+        "en": "Munshiganj"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 191.5,
+          "mobile": 232.6,
+          "tablet": 301,
+          "desktop": 342.1
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 92,
+          "mobile": 92,
+          "tablet": 100,
+          "desktop": 93
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.2,
+          "mobile": 317.2,
+          "tablet": 448.1,
+          "desktop": 471.7
+        }
+      }
+    },
+    {
+      "id": "61",
+      "name": {
+        "bn": "ময়মনসিংহ",
+        "en": "Mymensingh"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 99,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.9,
+          "mobile": 314.7,
+          "tablet": 411.5,
+          "desktop": 467.7
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 84,
+          "mobile": 83,
+          "tablet": 96,
+          "desktop": 84
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 262.1,
+          "mobile": 314.1,
+          "tablet": 475.9,
+          "desktop": 468.1
+        }
+      }
+    },
+    {
+      "id": "64",
+      "name": {
+        "bn": "নওগাঁ",
+        "en": "Naogaon"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 125.8,
+          "mobile": 152.8,
+          "tablet": 197.7,
+          "desktop": 224.7
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 217.5,
+          "mobile": 264.1,
+          "tablet": 341.8,
+          "desktop": 388.4
+        }
+      }
+    },
+    {
+      "id": "65",
+      "name": {
+        "bn": "নড়াইল",
+        "en": "Narail"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 168.9,
+          "mobile": 205.1,
+          "tablet": 265.4,
+          "desktop": 301.6
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 145.8,
+          "mobile": 177,
+          "tablet": 229.1,
+          "desktop": 260.3
+        }
+      }
+    },
+    {
+      "id": "67",
+      "name": {
+        "bn": "নারায়ণগঞ্জ",
+        "en": "Narayanganj"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 99,
+          "mobile": 98,
+          "tablet": 100,
+          "desktop": 99
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 263.1,
+          "mobile": 316.1,
+          "tablet": 417.6,
+          "desktop": 469.8
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 86,
+          "mobile": 85,
+          "tablet": 98,
+          "desktop": 86
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 263.8,
+          "mobile": 316.1,
+          "tablet": 477.8,
+          "desktop": 471
+        }
+      }
+    },
+    {
+      "id": "68",
+      "name": {
+        "bn": "নরসিংদী",
+        "en": "Narsingdi"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 205.4,
+          "mobile": 249.4,
+          "tablet": 322.8,
+          "desktop": 366.8
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 236.3,
+          "mobile": 287,
+          "tablet": 371.4,
+          "desktop": 422
+        }
+      }
+    },
+    {
+      "id": "69",
+      "name": {
+        "bn": "নাটোর",
+        "en": "Natore"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 155.3,
+          "mobile": 188.6,
+          "tablet": 244,
+          "desktop": 277.3
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 170.2,
+          "mobile": 206.7,
+          "tablet": 267.5,
+          "desktop": 304
+        }
+      }
+    },
+    {
+      "id": "70",
+      "name": {
+        "bn": "চাঁপাইনবাবগঞ্জ",
+        "en": "Chapainababganj"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 76,
+          "mobile": 76,
+          "tablet": 88,
+          "desktop": 76
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.4,
+          "mobile": 317.4,
+          "tablet": 478.2,
+          "desktop": 466.8
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 75,
+          "mobile": 75,
+          "tablet": 75,
+          "desktop": 75
+        },
+        "size": {
+          "compact": 47,
+          "mobile": 57,
+          "tablet": 86,
+          "desktop": 85
+        },
+        "width": {
+          "compact": 259.5,
+          "mobile": 314.7,
+          "tablet": 474.8,
+          "desktop": 469.3
+        }
+      }
+    },
+    {
+      "id": "72",
+      "name": {
+        "bn": "নেত্রকোনা",
+        "en": "Netrakona"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 229.5,
+          "mobile": 278.6,
+          "tablet": 360.6,
+          "desktop": 409.8
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 260.6,
+          "mobile": 316.4,
+          "tablet": 409.5,
+          "desktop": 465.3
+        }
+      }
+    },
+    {
+      "id": "73",
+      "name": {
+        "bn": "নীলফামারী",
+        "en": "Nilphamari"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 99,
+          "mobile": 98,
+          "tablet": 100,
+          "desktop": 99
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.9,
+          "mobile": 314.7,
+          "tablet": 415.6,
+          "desktop": 467.7
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 97,
+          "mobile": 96,
+          "tablet": 100,
+          "desktop": 97
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 263.5,
+          "mobile": 316.4,
+          "tablet": 427.4,
+          "desktop": 470.5
+        }
+      }
+    },
+    {
+      "id": "75",
+      "name": {
+        "bn": "নোয়াখালী",
+        "en": "Noakhali"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 238,
+          "mobile": 289,
+          "tablet": 374,
+          "desktop": 425
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 216.9,
+          "mobile": 263.4,
+          "tablet": 340.9,
+          "desktop": 387.4
+        }
+      }
+    },
+    {
+      "id": "76",
+      "name": {
+        "bn": "পাবনা",
+        "en": "Pabna"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 139.9,
+          "mobile": 169.9,
+          "tablet": 219.8,
+          "desktop": 249.8
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 154.7,
+          "mobile": 187.9,
+          "tablet": 243.1,
+          "desktop": 276.3
+        }
+      }
+    },
+    {
+      "id": "77",
+      "name": {
+        "bn": "পঞ্চগড়",
+        "en": "Panchagarh"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 171.6,
+          "mobile": 208.4,
+          "tablet": 269.6,
+          "desktop": 306.4
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 91,
+          "mobile": 90,
+          "tablet": 100,
+          "desktop": 91
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 262.9,
+          "mobile": 315.4,
+          "tablet": 459.2,
+          "desktop": 469.5
+        }
+      }
+    },
+    {
+      "id": "78",
+      "name": {
+        "bn": "পটুয়াখালী",
+        "en": "Patuakhali"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 240,
+          "mobile": 291.4,
+          "tablet": 377.1,
+          "desktop": 428.6
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 99,
+          "mobile": 98,
+          "tablet": 100,
+          "desktop": 99
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 262.8,
+          "mobile": 315.7,
+          "tablet": 417.5,
+          "desktop": 469.3
+        }
+      }
+    },
+    {
+      "id": "79",
+      "name": {
+        "bn": "পিরোজপুর",
+        "en": "Pirojpur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 248.9,
+          "mobile": 302.3,
+          "tablet": 391.2,
+          "desktop": 444.5
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 200.1,
+          "mobile": 243,
+          "tablet": 314.5,
+          "desktop": 357.4
+        }
+      }
+    },
+    {
+      "id": "81",
+      "name": {
+        "bn": "রাজশাহী",
+        "en": "Rajshahi"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 211,
+          "mobile": 256.2,
+          "tablet": 331.5,
+          "desktop": 376.8
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 211.5,
+          "mobile": 256.8,
+          "tablet": 332.4,
+          "desktop": 377.7
+        }
+      }
+    },
+    {
+      "id": "82",
+      "name": {
+        "bn": "রাজবাড়ী",
+        "en": "Rajbari"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 210.9,
+          "mobile": 256.1,
+          "tablet": 331.4,
+          "desktop": 376.6
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 175.8,
+          "mobile": 213.5,
+          "tablet": 276.2,
+          "desktop": 313.9
+        }
+      }
+    },
+    {
+      "id": "84",
+      "name": {
+        "bn": "রাংগামাটি",
+        "en": "Rangamati"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 238,
+          "mobile": 289,
+          "tablet": 374,
+          "desktop": 425
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 98,
+          "mobile": 98,
+          "tablet": 100,
+          "desktop": 98
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 261.8,
+          "mobile": 317.9,
+          "tablet": 420.8,
+          "desktop": 467.6
+        }
+      }
+    },
+    {
+      "id": "85",
+      "name": {
+        "bn": "রংপুর",
+        "en": "Rangpur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 137.9,
+          "mobile": 167.5,
+          "tablet": 216.7,
+          "desktop": 246.3
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 210.5,
+          "mobile": 255.6,
+          "tablet": 330.7,
+          "desktop": 375.9
+        }
+      }
+    },
+    {
+      "id": "86",
+      "name": {
+        "bn": "শরীয়তপুর",
+        "en": "Shariatpur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 246.4,
+          "mobile": 299.2,
+          "tablet": 387.2,
+          "desktop": 440.1
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 99,
+          "mobile": 98,
+          "tablet": 100,
+          "desktop": 99
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 262.5,
+          "mobile": 315.2,
+          "tablet": 417.3,
+          "desktop": 468.8
+        }
+      }
+    },
+    {
+      "id": "87",
+      "name": {
+        "bn": "সাতক্ষীরা",
+        "en": "Satkhira"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 221,
+          "mobile": 268.3,
+          "tablet": 347.2,
+          "desktop": 394.6
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 209.9,
+          "mobile": 254.8,
+          "tablet": 329.8,
+          "desktop": 374.8
+        }
+      }
+    },
+    {
+      "id": "88",
+      "name": {
+        "bn": "সিরাজগঞ্জ",
+        "en": "Sirajganj"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 245.8,
+          "mobile": 298.4,
+          "tablet": 386.2,
+          "desktop": 438.9
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 215.5,
+          "mobile": 261.7,
+          "tablet": 338.7,
+          "desktop": 384.9
+        }
+      }
+    },
+    {
+      "id": "89",
+      "name": {
+        "bn": "শেরপুর",
+        "en": "Sherpur"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 171,
+          "mobile": 207.6,
+          "tablet": 268.7,
+          "desktop": 305.3
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 199.5,
+          "mobile": 242.2,
+          "tablet": 313.5,
+          "desktop": 356.2
+        }
+      }
+    },
+    {
+      "id": "90",
+      "name": {
+        "bn": "সুনামগঞ্জ",
+        "en": "Sunamganj"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 214.7,
+          "mobile": 260.7,
+          "tablet": 337.4,
+          "desktop": 383.5
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 96,
+          "mobile": 95,
+          "tablet": 100,
+          "desktop": 96
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 263.7,
+          "mobile": 316.6,
+          "tablet": 433.8,
+          "desktop": 471
+        }
+      }
+    },
+    {
+      "id": "91",
+      "name": {
+        "bn": "সিলেট",
+        "en": "Sylhet"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 149.3,
+          "mobile": 181.3,
+          "tablet": 234.7,
+          "desktop": 266.7
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 157.2,
+          "mobile": 190.9,
+          "tablet": 247.1,
+          "desktop": 280.8
+        }
+      }
+    },
+    {
+      "id": "93",
+      "name": {
+        "bn": "টাঙ্গাইল",
+        "en": "Tangail"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 188.4,
+          "mobile": 228.8,
+          "tablet": 296,
+          "desktop": 336.4
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 176.9,
+          "mobile": 214.8,
+          "tablet": 278,
+          "desktop": 315.9
+        }
+      }
+    },
+    {
+      "id": "94",
+      "name": {
+        "bn": "ঠাকুরগাঁও",
+        "en": "Thakurgaon"
+      },
+      "bn": {
+        "wdth": {
+          "compact": 100,
+          "mobile": 100,
+          "tablet": 100,
+          "desktop": 100
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 224.4,
+          "mobile": 272.5,
+          "tablet": 352.7,
+          "desktop": 400.8
+        }
+      },
+      "en": {
+        "wdth": {
+          "compact": 89,
+          "mobile": 89,
+          "tablet": 100,
+          "desktop": 90
+        },
+        "size": {
+          "compact": null,
+          "mobile": null,
+          "tablet": null,
+          "desktop": null
+        },
+        "width": {
+          "compact": 260.8,
+          "mobile": 316.6,
+          "tablet": 466.6,
+          "desktop": 471.8
+        }
+      }
+    }
+  ]
+}

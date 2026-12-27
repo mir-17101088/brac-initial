@@ -1,0 +1,49 @@
+/* DistrictTile (DESIGN-SPEC §4.20, Jatra §10.6): 1px rule edge (2px ink when current; ink
+   is white in dark), 12px padding, gap 8, mark 44 ink. The 2px current edge takes 1px from
+   the padding so the content never shifts. */
+.tile {
+  min-height: 112px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-1-5);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.name {
+  font-size: var(--type-chip-size);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.count {
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-lh);
+  font-weight: var(--type-label-wt);
+  color: var(--color-ink-muted);
+}
+
+.current {
+  padding: 11px;
+  border: 2px solid var(--color-ink);
+}
+
+.rail {
+  width: 108px;
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    border-color: var(--color-ink);
+  }
+
+  .tile:hover .name {
+    text-decoration: underline;
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    text-underline-offset: 4px;
+  }
+}

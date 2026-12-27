@@ -1,0 +1,1055 @@
+{
+  "v": 1,
+  "generated_by": "data-pipeline/fixtures/build.ts",
+  "sources": {
+    "csv": "2026-09-26T16:25:00+06:00",
+    "csvMonth": "2026-09",
+    "kml": "2026-09-23T19:38:00+06:00",
+    "kmlMonth": "2026-09"
+  },
+  "fixtures": [
+    {
+      "path": "/admin-areas",
+      "file": "admin-areas.json",
+      "schema": "AdminAreas"
+    },
+    {
+      "path": "/home",
+      "file": "home.json",
+      "schema": "Home"
+    },
+    {
+      "path": "/districts/01",
+      "file": "districts/01.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/03",
+      "file": "districts/03.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/04",
+      "file": "districts/04.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/06",
+      "file": "districts/06.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/09",
+      "file": "districts/09.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/10",
+      "file": "districts/10.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/12",
+      "file": "districts/12.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/13",
+      "file": "districts/13.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/15",
+      "file": "districts/15.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/18",
+      "file": "districts/18.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/19",
+      "file": "districts/19.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/22",
+      "file": "districts/22.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/26",
+      "file": "districts/26.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/27",
+      "file": "districts/27.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/29",
+      "file": "districts/29.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/30",
+      "file": "districts/30.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/32",
+      "file": "districts/32.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/33",
+      "file": "districts/33.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/35",
+      "file": "districts/35.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/36",
+      "file": "districts/36.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/38",
+      "file": "districts/38.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/39",
+      "file": "districts/39.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/41",
+      "file": "districts/41.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/42",
+      "file": "districts/42.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/44",
+      "file": "districts/44.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/46",
+      "file": "districts/46.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/47",
+      "file": "districts/47.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/48",
+      "file": "districts/48.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/49",
+      "file": "districts/49.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/50",
+      "file": "districts/50.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/51",
+      "file": "districts/51.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/52",
+      "file": "districts/52.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/54",
+      "file": "districts/54.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/55",
+      "file": "districts/55.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/56",
+      "file": "districts/56.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/57",
+      "file": "districts/57.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/58",
+      "file": "districts/58.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/59",
+      "file": "districts/59.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/61",
+      "file": "districts/61.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/64",
+      "file": "districts/64.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/65",
+      "file": "districts/65.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/67",
+      "file": "districts/67.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/68",
+      "file": "districts/68.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/69",
+      "file": "districts/69.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/70",
+      "file": "districts/70.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/72",
+      "file": "districts/72.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/73",
+      "file": "districts/73.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/75",
+      "file": "districts/75.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/76",
+      "file": "districts/76.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/77",
+      "file": "districts/77.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/78",
+      "file": "districts/78.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/79",
+      "file": "districts/79.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/81",
+      "file": "districts/81.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/82",
+      "file": "districts/82.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/84",
+      "file": "districts/84.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/85",
+      "file": "districts/85.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/86",
+      "file": "districts/86.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/87",
+      "file": "districts/87.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/88",
+      "file": "districts/88.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/89",
+      "file": "districts/89.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/90",
+      "file": "districts/90.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/91",
+      "file": "districts/91.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/93",
+      "file": "districts/93.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/94",
+      "file": "districts/94.json",
+      "schema": "DistrictCore"
+    },
+    {
+      "path": "/districts/82/chapters/district",
+      "file": "districts/82/chapters/district.json",
+      "schema": "ChapterDistrict"
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "schema": "ChapterBrac"
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "schema": "ChapterContext"
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "schema": "ChapterVisit"
+    },
+    {
+      "path": "/districts/82/offices",
+      "file": "districts/82/offices.json",
+      "schema": "OfficeList"
+    },
+    {
+      "path": "/districts/26/offices",
+      "file": "districts/26/offices.json",
+      "schema": "OfficeList"
+    },
+    {
+      "path": "/stories?district_id=82",
+      "file": "stories/district-82.json",
+      "schema": "StoryPage"
+    },
+    {
+      "path": "/awards?district_id=82",
+      "file": "awards/district-82.json",
+      "schema": "AwardPage"
+    },
+    {
+      "path": "/awards/awd_82_2026_1",
+      "file": "awards/awd_82_2026_1.json",
+      "schema": "AwardWinner"
+    },
+    {
+      "path": "/documents?district_id=82",
+      "file": "documents/district-82.json",
+      "schema": "DocumentPage"
+    },
+    {
+      "path": "/geo/national",
+      "file": "geo/national.json",
+      "schema": "GeoNational"
+    },
+    {
+      "path": "/geo/districts/01",
+      "file": "geo/districts/01.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/03",
+      "file": "geo/districts/03.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/04",
+      "file": "geo/districts/04.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/06",
+      "file": "geo/districts/06.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/09",
+      "file": "geo/districts/09.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/10",
+      "file": "geo/districts/10.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/12",
+      "file": "geo/districts/12.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/13",
+      "file": "geo/districts/13.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/15",
+      "file": "geo/districts/15.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/18",
+      "file": "geo/districts/18.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/19",
+      "file": "geo/districts/19.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/22",
+      "file": "geo/districts/22.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/26",
+      "file": "geo/districts/26.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/27",
+      "file": "geo/districts/27.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/29",
+      "file": "geo/districts/29.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/30",
+      "file": "geo/districts/30.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/32",
+      "file": "geo/districts/32.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/33",
+      "file": "geo/districts/33.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/35",
+      "file": "geo/districts/35.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/36",
+      "file": "geo/districts/36.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/38",
+      "file": "geo/districts/38.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/39",
+      "file": "geo/districts/39.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/41",
+      "file": "geo/districts/41.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/42",
+      "file": "geo/districts/42.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/44",
+      "file": "geo/districts/44.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/46",
+      "file": "geo/districts/46.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/47",
+      "file": "geo/districts/47.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/48",
+      "file": "geo/districts/48.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/49",
+      "file": "geo/districts/49.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/50",
+      "file": "geo/districts/50.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/51",
+      "file": "geo/districts/51.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/52",
+      "file": "geo/districts/52.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/54",
+      "file": "geo/districts/54.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/55",
+      "file": "geo/districts/55.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/56",
+      "file": "geo/districts/56.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/57",
+      "file": "geo/districts/57.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/58",
+      "file": "geo/districts/58.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/59",
+      "file": "geo/districts/59.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/61",
+      "file": "geo/districts/61.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/64",
+      "file": "geo/districts/64.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/65",
+      "file": "geo/districts/65.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/67",
+      "file": "geo/districts/67.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/68",
+      "file": "geo/districts/68.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/69",
+      "file": "geo/districts/69.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/70",
+      "file": "geo/districts/70.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/72",
+      "file": "geo/districts/72.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/73",
+      "file": "geo/districts/73.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/75",
+      "file": "geo/districts/75.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/76",
+      "file": "geo/districts/76.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/77",
+      "file": "geo/districts/77.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/78",
+      "file": "geo/districts/78.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/79",
+      "file": "geo/districts/79.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/81",
+      "file": "geo/districts/81.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/82",
+      "file": "geo/districts/82.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/84",
+      "file": "geo/districts/84.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/85",
+      "file": "geo/districts/85.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/86",
+      "file": "geo/districts/86.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/87",
+      "file": "geo/districts/87.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/88",
+      "file": "geo/districts/88.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/89",
+      "file": "geo/districts/89.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/90",
+      "file": "geo/districts/90.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/91",
+      "file": "geo/districts/91.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/93",
+      "file": "geo/districts/93.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/94",
+      "file": "geo/districts/94.json",
+      "schema": "GeoDistrict"
+    },
+    {
+      "path": "/geo/districts/82/upazilas",
+      "file": "geo/districts/82/upazilas.json",
+      "schema": "GeoUpazilaDetail"
+    },
+    {
+      "path": "/geo/districts/26/upazilas",
+      "file": "geo/districts/26/upazilas.json",
+      "schema": "GeoUpazilaDetail"
+    },
+    {
+      "path": "/search-index",
+      "file": "search-index.json",
+      "schema": "SearchIndex"
+    }
+  ],
+  "placeholders": [
+    {
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/documents/latest/0/file",
+      "value": "url, bytes, access",
+      "why": "CSV row 5 names \"রাজবাড়ী বার্ষিক প্রতিবেদন ২০২৪\" but supplies no PDF: url is a mock path, bytes 1, access public until BRAC sends the file and its tier"
+    },
+    {
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/documents/latest/1/file",
+      "value": "url, bytes, access",
+      "why": "CSV row 5 names \"ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৪\" but supplies no PDF: url is a mock path, bytes 1, access public until BRAC sends the file and its tier"
+    },
+    {
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/documents/latest/2/file",
+      "value": "url, bytes, access",
+      "why": "CSV row 5 names \"ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৩\" but supplies no PDF: url is a mock path, bytes 1, access public until BRAC sends the file and its tier"
+    },
+    {
+      "file": "districts/82/chapters/district.json",
+      "pointer": "/intro/gov_portal_url",
+      "value": "https://www.rajbari.gov.bd",
+      "why": "CSV row 2 says \"(Hyperlink to Govt site)\" without the URL; this is the national portal pattern, BRAC to confirm"
+    }
+  ],
+  "derived": [
+    {
+      "section": 4,
+      "field": "office ofc_0463.name.bn",
+      "value": "রাজবাড়ী সদর",
+      "how": "the CSV office whose address matches this KML address"
+    },
+    {
+      "section": 2,
+      "field": "intro.rivers",
+      "value": [
+        {
+          "bn": "পদ্মা",
+          "en": null
+        },
+        {
+          "bn": "গড়াই",
+          "en": null
+        },
+        {
+          "bn": "চন্দনা",
+          "en": null
+        },
+        {
+          "bn": "চত্রা",
+          "en": null
+        },
+        {
+          "bn": "হড়াই",
+          "en": null
+        },
+        {
+          "bn": "কুমার",
+          "en": null
+        }
+      ],
+      "how": "split from the river list before \"—এই ছয়টি প্রধান নদীর\""
+    },
+    {
+      "section": 5,
+      "field": "programmes[0].sub_programmes",
+      "value": [
+        {
+          "bn": "দাবী",
+          "en": null
+        },
+        {
+          "bn": "প্রগতি",
+          "en": null
+        },
+        {
+          "bn": "BCUP",
+          "en": null
+        }
+      ],
+      "how": "split \"দাবী • প্রগতি • BCUP\" at \"•\""
+    },
+    {
+      "section": 5,
+      "field": "programmes[1].sub_programmes",
+      "value": [
+        {
+          "bn": "যক্ষ্মা নিয়ন্ত্রণ",
+          "en": null
+        }
+      ],
+      "how": "split \"যক্ষ্মা নিয়ন্ত্রণ\" at \"•\""
+    },
+    {
+      "section": 6,
+      "field": "posting",
+      "value": {
+        "upazila": "সারিয়াকান্দি",
+        "district": "বগুড়া"
+      },
+      "how": "looked up in the admin master"
+    },
+    {
+      "section": 3,
+      "field": "মোট ব্র্যাককর্মী",
+      "value": {
+        "value": 550,
+        "qualifier": "plus"
+      },
+      "how": "read from \"৫৫০+\""
+    },
+    {
+      "section": 3,
+      "field": "চলমান কর্মসূচি",
+      "value": {
+        "value": 12,
+        "qualifier": "exact"
+      },
+      "how": "read from \"১২টি\""
+    },
+    {
+      "section": 3,
+      "field": "মোট অংশগ্রহণকারী",
+      "value": {
+        "value": 350000,
+        "qualifier": "approx"
+      },
+      "how": "read from \"৩.৫ লাখ\""
+    },
+    {
+      "section": 5,
+      "field": "programmes[0].areas_covered",
+      "value": [
+        "30820007",
+        "30820029",
+        "30820047",
+        "30820073",
+        "30820076"
+      ],
+      "how": "upazilas with a Dabi, Progoti or BCUP office in the KML"
+    },
+    {
+      "section": 7,
+      "field": "hazards[0]",
+      "value": {
+        "type": "river_erosion",
+        "level": 4
+      },
+      "how": "type from \"নদীভাঙন\", level from \"অত্যধিক ঝুঁকিপূর্ণ\""
+    },
+    {
+      "section": 7,
+      "field": "hazards[0].affected_upazila_ids",
+      "value": [
+        "30820029",
+        "30820073"
+      ],
+      "how": "upazilas named in the narrative"
+    },
+    {
+      "section": 7,
+      "field": "hazards[1]",
+      "value": {
+        "type": "flood",
+        "level": 3
+      },
+      "how": "type from \"মৌসুমি বন্যা\", level from \"উচ্চ ঝুঁকি\""
+    },
+    {
+      "section": 7,
+      "field": "hazards[2]",
+      "value": {
+        "type": "nor_wester_storm",
+        "level": 2
+      },
+      "how": "type from \"কালবৈশাখী ও আকস্মিক ঝড়\", level from \"মাঝারি ঝুঁকি\""
+    },
+    {
+      "section": 7,
+      "field": "hazards[3]",
+      "value": {
+        "type": "cold_wave",
+        "level": 2
+      },
+      "how": "type from \"শীতকালীন শৈত্যপ্রবাহ\", level from \"মাঝারি\""
+    },
+    {
+      "section": 8,
+      "field": "institutions[0].category",
+      "value": "higher_education",
+      "how": "from \"উচ্চ শিক্ষা • জাতীয় বিশ্ববিদ্যালয়\""
+    },
+    {
+      "section": 8,
+      "field": "institutions[1].category",
+      "value": "secondary_education",
+      "how": "from \"মাধ্যমিক ও উচ্চ মাধ্যমিক\""
+    },
+    {
+      "section": 8,
+      "field": "institutions[2].category",
+      "value": "technical",
+      "how": "from \"কারিগরি ও দক্ষতা উন্নয়ন\""
+    },
+    {
+      "section": 10,
+      "field": "active_count",
+      "value": {
+        "value": 45,
+        "qualifier": "approx"
+      },
+      "how": "read from \"প্রায় ৪৫টি\""
+    },
+    {
+      "section": 10,
+      "field": "organisations",
+      "value": [
+        "আশা",
+        "বাংলাদেশ গ্রামীণ ব্যাংক",
+        "টিএমএসএস",
+        "টিআইবিএসডিসি",
+        "জাগরণী চক্র",
+        "সাজেদা ফাউন্ডেশন",
+        "মুক্তি মহিলা সমিতি"
+      ],
+      "how": "split the list at commas"
+    },
+    {
+      "section": 11,
+      "field": "routes.rail.operators",
+      "value": [
+        "সুন্দরবন এক্সপ্রেস",
+        "বেনাপোল এক্সপ্রেস",
+        "মধুমতী এক্সপ্রেস"
+      ],
+      "how": "split \"সুন্দরবন, বেনাপোল ও মধুমতী এক্সপ্রেস\", the shared \"এক্সপ্রেস\" added to each"
+    },
+    {
+      "section": 11,
+      "field": "routes.road.stops",
+      "value": [
+        "গাবতলী→bus",
+        "পাটুরিয়া→ferry",
+        "দৌলতদিয়া→bus",
+        "রাজবাড়ী→"
+      ],
+      "how": "stops from \"X থেকে A-B হয়ে\", the A-B leg as the ferry crossing (confirm with BRAC), destination = the district"
+    },
+    {
+      "section": 11,
+      "field": "routes.road.operators",
+      "value": [
+        "গোল্ডেন লাইন",
+        "রাবেয়া"
+      ],
+      "how": "the bus companies in brackets"
+    },
+    {
+      "section": 11,
+      "field": "accommodation",
+      "value": [
+        "রাজবাড়ী কনভেনশন সেন্টার ও গেস্টহাউস: private",
+        "জেলা সার্কিট হাউস: government",
+        "জেলা পরিষদ ডাকবাংলো: government"
+      ],
+      "how": "ownership from বেসরকারিভাবে / সরকারিভাবে"
+    },
+    {
+      "section": 11,
+      "field": "contacts.সদর হাসপাতাল",
+      "value": "+8802000000003",
+      "how": "E.164 from \"০২০০০০০০০০৩\""
+    },
+    {
+      "section": 11,
+      "field": "contacts.সদর থানা",
+      "value": "+8801000000001",
+      "how": "E.164 from \"০১০০০-০০০০০১\""
+    },
+    {
+      "section": 11,
+      "field": "contacts.ফায়ার সার্ভিস",
+      "value": "+8801000000002",
+      "how": "E.164 from \"০১০০০-০০০০০২\""
+    },
+    {
+      "section": 12,
+      "field": "places[0].caption",
+      "value": "বিষাদসিন্ধু রচয়িতার সমাধি এবং সমৃদ্ধ লাইব্রেরি ও জাদুঘর।",
+      "how": "the bracketed text, with the full stop moved inside"
+    },
+    {
+      "section": 12,
+      "field": "places[0].upazila_id",
+      "value": "30820007",
+      "how": "from \"পদমদী, বালিয়াকান্দি\""
+    },
+    {
+      "section": 12,
+      "field": "places[1].locality",
+      "value": "রাজবাড়ী শহর",
+      "how": "the town or upazila the line names"
+    },
+    {
+      "section": 12,
+      "field": "places[1].upazila_id",
+      "value": "30820076",
+      "how": "from \"রাজবাড়ী শহর\""
+    },
+    {
+      "section": 12,
+      "field": "places[2].locality",
+      "value": "কালুখালী",
+      "how": "the town or upazila the line names"
+    },
+    {
+      "section": 12,
+      "field": "places[2].upazila_id",
+      "value": "30820047",
+      "how": "from \"কালুখালী\""
+    }
+  ]
+}

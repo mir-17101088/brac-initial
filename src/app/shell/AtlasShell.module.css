@@ -1,0 +1,580 @@
+/* ---- The page: slides over the map ---- */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: calc(var(--vh, 1vh) * 100 - var(--stage, 40vh) + 18px);
+  margin-top: calc(var(--stage, 40vh) - 18px);
+  padding: 20px var(--side) calc(var(--bar) + 40px + env(safe-area-inset-bottom));
+  background: var(--raise);
+  border-top: 1px solid var(--line);
+  border-radius: var(--r-panel) var(--r-panel) 0 0;
+  box-shadow: var(--shade);
+}
+
+.page > * {
+  max-width: 640px;
+  margin-right: auto;
+  margin-left: auto;
+  animation: page 0.26s var(--out);
+}
+
+/* Opacity only: while something moves by transform, whatever hangs above it on the map (the
+   headline on home, the map credit, a stamp) is placed against it and jumps when it ends. */
+@keyframes page {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The bar grows back when this comes into view (use-dock.ts). */
+.page > .last {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 96px;
+  animation: none;
+  pointer-events: none;
+}
+
+/* The panel is as high as ui/atlas/usePeek.ts measured: 14px and the bar below its last line. */
+:global([data-stage='full']) .page {
+  padding-bottom: calc(var(--bar) + 14px + env(safe-area-inset-bottom));
+  transition: margin-top 0.32s var(--out);
+}
+
+/* The page has put its own bar and question over the map (60 seconds): nothing left to scroll. */
+:global([data-stage='full']) .bare {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  visibility: hidden;
+}
+
+:global([data-stage='off']) .page {
+  min-height: calc(var(--vh, 1vh) * 100);
+  margin-top: 0;
+  padding-top: calc(var(--head) + 12px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---- Header ---- */
+.mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 8px;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: var(--head);
+  padding: 0 8px;
+  color: var(--text);
+  border-bottom: 1px solid transparent;
+  pointer-events: none;
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+.solid,
+:global([data-stage='off']) .header {
+  background: var(--raise);
+  border-color: var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 8px;
+}
+
+.back,
+.visits,
+.theme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.visits {
+  gap: 5px;
+  width: auto;
+  min-width: 44px;
+  padding: 0 10px 0 8px;
+  font-weight: 600;
+  font-size: 14px;
+  font-stretch: 90%;
+  font-variant-numeric: tabular-nums;
+}
+
+.visits b {
+  display: inline-block;
+  font-weight: 600;
+}
+
+.more {
+  animation: more 0.24s var(--out) 0.3s;
+}
+
+@keyframes more {
+  from {
+    transform: scale(1.15);
+  }
+}
+
+.solid .back,
+.solid .visits,
+.solid .theme,
+:global([data-stage='off']) .back,
+:global([data-stage='off']) .visits,
+:global([data-stage='off']) .theme {
+  border-color: transparent;
+}
+
+.header .back:active,
+.header .visits:active,
+.header .theme:active {
+  background: var(--tint);
+}
+
+.theme svg {
+  animation: turn 0.2s var(--out);
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(-60deg);
+  }
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  padding: 0 6px;
+  overflow: hidden;
+  font-weight: 600;
+  font-size: 17px;
+  font-stretch: 90%;
+  line-height: 28px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow:
+    0 0 6px var(--map-sea),
+    0 0 2px var(--map-sea);
+  animation: page 0.2s var(--out);
+}
+
+.solid .title,
+:global([data-stage='off']) .title {
+  text-shadow: none;
+}
+
+.end {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.find,
+.logo.wide,
+.theme.wide {
+  display: none;
+}
+
+/* ---- The five places: a plate that floats over the page ---- */
+.dock {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: calc(var(--bar) + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+/* The keyboard is open (use-dock.ts). */
+.dock[data-away] {
+  visibility: hidden;
+}
+
+/* Lines of text end softly behind the bar instead of showing around it. */
+.fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(84px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--raise) 30%, transparent);
+}
+
+/* A map panel ends above the bar, so nothing of the line below it may show. */
+:global([data-stage='full']) .fade {
+  height: calc(90px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--raise) 94%, transparent);
+}
+
+.dock nav {
+  position: absolute;
+  right: 12px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  left: 12px;
+  display: flex;
+  max-width: 420px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 6px;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Two plates with the same corners. Getting short is only the high one fading out, so no size,
+   clip or radius is animated. */
+.low,
+.high {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 44px;
+  background: var(--dock);
+  border: 1px solid var(--dock-line);
+  border-radius: 22px;
+}
+
+.high {
+  height: 60px;
+  transition: opacity 0.2s;
+}
+
+/* The mark: a box one place wide that slides, with the coloured plate inside it. */
+.spot {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  width: calc((100% - 12px) / 5);
+  transition:
+    transform 0.26s var(--out),
+    opacity 0.2s;
+}
+
+.spot i {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 48px;
+  height: 32px;
+  margin-left: -24px;
+  background: var(--dock-on);
+  border-radius: 16px;
+  transition: transform 0.2s var(--out);
+}
+
+.spot.none {
+  opacity: 0;
+}
+
+.dock a {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  color: var(--soft);
+  font-weight: 500;
+  font-size: 13px;
+  font-stretch: 84%;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.dock a:focus {
+  outline-offset: -4px;
+}
+
+.dock a.wide {
+  display: none;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  margin-top: 4px;
+  transition: transform 0.2s var(--out);
+}
+
+.icon > * {
+  transition: transform var(--t-press);
+}
+
+.dock a:active .icon > * {
+  transform: translateY(1px);
+}
+
+.label {
+  transition: opacity 0.12s;
+}
+
+.dock [aria-current='page'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.dock [aria-current='page'] .icon > svg {
+  color: var(--sel);
+}
+
+@media (max-width: 1023.98px) {
+  .dock[data-short] .high,
+  .dock[data-short] .label {
+    opacity: 0;
+  }
+
+  .dock[data-short] .icon,
+  .dock[data-short] .spot i {
+    transform: translateY(17px);
+  }
+}
+
+@media (max-width: 340px) {
+  .dock nav {
+    right: 8px;
+    left: 8px;
+  }
+}
+
+/* ---- Small notices ---- */
+.offline {
+  position: fixed;
+  top: var(--head);
+  right: 0;
+  left: 0;
+  z-index: 4;
+  padding: 7px var(--side);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 21px;
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+}
+
+.note {
+  position: fixed;
+  top: calc(var(--stage, 40vh) - 74px);
+  right: 12px;
+  z-index: 0;
+  padding: 8px 12px;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 21px;
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: 2px;
+  background: var(--sel);
+  transform-origin: left;
+  animation: load 4s var(--out) 0.25s both;
+}
+
+@keyframes load {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
+.skip {
+  position: absolute;
+  top: -80px;
+  left: 8px;
+  z-index: 5;
+  padding: 12px 16px;
+  color: var(--text);
+  font-weight: 600;
+  background: var(--raise);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+/* ---- Computer: one line on top, the page on the left, the map on the right ---- */
+@media (min-width: 1024px) {
+  .header {
+    gap: 8px;
+    height: 64px;
+    padding: 0 20px;
+    background: var(--raise);
+    border-color: var(--line);
+  }
+
+  .logo.wide,
+  .theme.wide,
+  .dock a.wide {
+    display: flex;
+  }
+
+  .visits,
+  .dock a.narrow,
+  .fade,
+  .low,
+  .high,
+  .spot {
+    display: none;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .header .back {
+    position: absolute;
+    top: 76px;
+    left: calc(clamp(440px, 36vw, 600px) + 12px);
+    border-color: var(--line);
+  }
+
+  .find {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 280px;
+    height: 44px;
+    padding: 0 14px;
+    color: var(--soft);
+    font-size: 15px;
+    background: var(--inset);
+    border: 1px solid var(--edge);
+    border-radius: var(--r);
+  }
+
+  .find[aria-current='page'] {
+    border-color: var(--sel);
+  }
+
+  .header .theme {
+    border-color: transparent;
+  }
+
+  .dock {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 128px;
+    height: 64px;
+  }
+
+  .dock nav {
+    position: static;
+    gap: 4px;
+    max-width: none;
+    height: 64px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dock a {
+    flex: none;
+    flex-direction: row;
+    gap: 8px;
+    padding: 0 14px;
+    font-size: 16px;
+    font-stretch: 90%;
+  }
+
+  .icon {
+    margin: 0;
+  }
+
+  .icon > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .dock [aria-current='page']::after {
+    position: absolute;
+    right: 14px;
+    bottom: 0;
+    left: 14px;
+    height: 2px;
+    background: var(--sel);
+    content: '';
+  }
+
+  .page,
+  :global([data-stage='off']) .page {
+    width: clamp(440px, 36vw, 600px);
+    min-height: calc(var(--vh, 1vh) * 100 - 64px);
+    margin-top: 64px;
+    padding: 28px 32px 48px;
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  :global([data-stage='full']) .page {
+    width: 400px;
+    min-height: 0;
+    margin: 88px 0 24px 24px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    transition: none;
+  }
+
+  :global([data-stage='full']) .bare {
+    padding: 0;
+    border: 0;
+  }
+
+  :global([data-stage='full']) .header .back {
+    left: 436px;
+    top: 88px;
+  }
+
+  .offline {
+    top: 64px;
+  }
+
+  .note {
+    top: auto;
+    right: 88px;
+    bottom: 24px;
+  }
+}

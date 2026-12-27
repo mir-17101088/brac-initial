@@ -1,0 +1,116 @@
+/* Footer (DESIGN-SPEC §4.42; work-designlead j5). The top edge is transparent in light and
+   the deep edge (= --risk-divider's dark value) in dark, where surface-deep meets the page
+   ground at low contrast (logged: no --deep-edge token in tokens.css). */
+.footer {
+  padding: 40px var(--gutter);
+  background: var(--color-surface-deep);
+  color: var(--color-on-deep);
+  border-top: 1px solid transparent;
+}
+
+:global(:root[data-theme='dark']) .footer {
+  border-top-color: var(--risk-divider);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  :global(:root:not([data-theme='light'])) .footer {
+    border-top-color: var(--risk-divider);
+  }
+}
+
+.logo {
+  width: 90px;
+  height: 30px;
+}
+
+.nav {
+  margin-top: 24px;
+}
+
+.head,
+.wide,
+.toggle {
+  display: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-on-deep);
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.bottom {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--risk-divider);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 1024px) {
+  .footer {
+    padding: 64px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .logo {
+    grid-column: span 4;
+    width: 96px;
+    height: 32px;
+  }
+
+  /* Eight columns holding four: each is exactly span 2 of the twelve. */
+  .nav {
+    grid-column: span 8;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 24px;
+    margin-top: 0;
+  }
+
+  .head {
+    display: block;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .list {
+    margin-top: 8px;
+  }
+
+  .wide {
+    display: list-item;
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .toggle {
+    display: flex;
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "items": [
+    {
+      "id": "doc_82_2024_district",
+      "title": {
+        "bn": "রাজবাড়ী বার্ষিক প্রতিবেদন ২০২৪",
+        "en": null
+      },
+      "scope": "district",
+      "year": 2024,
+      "language": "bn",
+      "file": {
+        "url": "/mock-media/docs/doc_82_2024_district.pdf",
+        "mime": "application/pdf",
+        "bytes": 1,
+        "pages": null
+      },
+      "access": "public",
+      "district_id": "82",
+      "division_id": "30"
+    },
+    {
+      "id": "doc_82_2024_division",
+      "title": {
+        "bn": "ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৪",
+        "en": null
+      },
+      "scope": "division",
+      "year": 2024,
+      "language": "bn",
+      "file": {
+        "url": "/mock-media/docs/doc_82_2024_division.pdf",
+        "mime": "application/pdf",
+        "bytes": 1,
+        "pages": null
+      },
+      "access": "public",
+      "district_id": null,
+      "division_id": "30"
+    },
+    {
+      "id": "doc_82_2023_division",
+      "title": {
+        "bn": "ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৩",
+        "en": null
+      },
+      "scope": "division",
+      "year": 2023,
+      "language": "bn",
+      "file": {
+        "url": "/mock-media/docs/doc_82_2023_division.pdf",
+        "mime": "application/pdf",
+        "bytes": 1,
+        "pages": null
+      },
+      "access": "public",
+      "district_id": null,
+      "division_id": "30"
+    }
+  ],
+  "next_cursor": null,
+  "total": 3
+}

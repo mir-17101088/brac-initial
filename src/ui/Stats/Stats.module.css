@@ -1,0 +1,63 @@
+/* StatTriplet and StatRow (DESIGN-SPEC §4.49, Jatra §10.6). Figures use the `figure` role
+   (30/34/36/44, 700, dark 660, wdth 90) in the display face; BRAC figures magenta
+   (#EC008C both themes; large bold text, R1). Figures never wrap. */
+.figure {
+  font-family: var(--font-display);
+  font-size: var(--type-figure-size);
+  line-height: var(--type-figure-lh);
+  font-weight: var(--type-figure-wt);
+  font-stretch: var(--type-figure-wdth);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.figure:lang(en) {
+  letter-spacing: var(--type-headline-track-en);
+}
+
+.brac {
+  color: var(--color-magenta);
+}
+
+/* ---- Triplet: three columns; a column never shrinks below its figure (min-width auto),
+   so a wide "~৩,০২৯" at 320px takes room from its neighbours instead of overlapping. ---- */
+.triplet {
+  display: flex;
+  gap: var(--space-1-5);
+}
+
+.cell {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.label {
+  margin-top: var(--space-0-5);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-lh);
+  font-weight: var(--type-label-wt);
+  color: var(--color-ink-muted);
+}
+
+/* ---- Rows ---------------------------------------------------------------------------- */
+.rows {
+  border-top: 1px solid var(--color-rule-light);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-rule-light);
+}
+
+.term {
+  min-width: 0;
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+}

@@ -1,0 +1,28 @@
+client-errors:
+  post:
+    tags: [telemetry]
+    operationId: reportClientErrors
+    summary: Report client errors (PII-scrubbed)
+    description: >-
+      Accepted without a session too, so sign-in failures can be reported. Rate-limit per IP.
+      The client batches up to 10 reports and drops them silently on any failure.
+    security:
+      - {}
+      - bearerAuth: []
+      - cookieAuth: []
+    parameters:
+      - $ref: '../openapi.yaml#/components/parameters/IdempotencyKey'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/client-errors.yaml#/ClientErrorBatch' }
+          examples:
+            chunk-load: { $ref: '../examples/client-errors.yaml#/client-error-batch' }
+    responses:
+      '202': { description: Accepted. }
+      '400': { $ref: '../openapi.yaml#/components/responses/BadRequest' }
+      '413': { $ref: '../openapi.yaml#/components/responses/PayloadTooLarge' }
+      '422': { $ref: '../openapi.yaml#/components/responses/ValidationFailed' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }

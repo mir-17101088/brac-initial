@@ -1,0 +1,29 @@
+/* OfflineBanner (DESIGN-SPEC §4.32). The slot sticks under the header (z just below it);
+   empty, it takes no space. */
+.slot {
+  position: sticky;
+  top: var(--size-header);
+  z-index: 19;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px var(--gutter);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  transition: opacity var(--dur-header-swap) var(--ease-exit);
+}
+
+.out {
+  opacity: 0;
+}
+
+.text {
+  min-width: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  font-weight: 500;
+}

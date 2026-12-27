@@ -1,0 +1,190 @@
+/* Icon buttons (DESIGN-SPEC §4.9 icon table, Jatra §10.6). Tokens only; transform-only motion. */
+.ib {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--color-ink);
+  background: transparent;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.ghost {
+  width: var(--size-icon-header);
+  height: var(--size-icon-header);
+}
+
+.content,
+.call {
+  width: var(--size-icon-content);
+  height: var(--size-icon-content);
+}
+
+.map {
+  width: var(--size-map);
+  height: var(--size-map);
+}
+
+.content {
+  border: 1.5px solid var(--color-ink);
+}
+
+.call {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+/* Map overlay: the global .glass-ctl gives the gated glass / solid fallback + 1px rule edge;
+   back and search over the map stay solid with a 1.5px ink edge (§10.6 4.25). */
+.solid {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-ink);
+}
+
+.ghost:active,
+.solid:active {
+  background: var(--color-surface-muted);
+}
+
+.content:active {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.call:active {
+  background: var(--color-ink-hover);
+}
+
+.map:active {
+  border-color: var(--color-ink);
+  background: var(--color-surface-muted);
+}
+
+@media (hover: hover) {
+  .ghost:hover {
+    background: var(--color-surface-muted);
+  }
+
+  .content:hover {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+
+  .call:hover {
+    background: var(--color-ink-hover);
+  }
+
+  .map:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+/* On a chapter field: that field's numeral-box pair (theme-independent). */
+.fDistrict {
+  --fb-bg: var(--chapter-district-box);
+  --fb-fg: var(--chapter-district-numeral);
+  --fb-edge: var(--chapter-district-text);
+}
+
+.fBrac {
+  --fb-bg: var(--chapter-brac-box);
+  --fb-fg: var(--chapter-brac-numeral);
+  --fb-edge: var(--chapter-brac-text);
+}
+
+.fContext {
+  --fb-bg: var(--chapter-context-box);
+  --fb-fg: var(--chapter-context-numeral);
+  --fb-edge: var(--chapter-context-text);
+}
+
+.fVisit {
+  --fb-bg: var(--chapter-visit-box);
+  --fb-fg: var(--chapter-visit-numeral);
+  --fb-edge: var(--chapter-visit-text);
+}
+
+.fYou {
+  --fb-bg: var(--chapter-you-box);
+  --fb-fg: var(--chapter-you-numeral);
+  --fb-edge: var(--chapter-you-text);
+}
+
+.fDeep {
+  --fb-bg: var(--color-on-deep);
+  --fb-fg: var(--color-surface-deep);
+  --fb-edge: var(--color-on-deep);
+}
+
+.onField.call,
+.onField.call:active,
+.onField.content:active {
+  background: var(--fb-bg);
+  color: var(--fb-fg);
+}
+
+.onField.content {
+  color: var(--fb-edge);
+  border-color: var(--fb-edge);
+}
+
+/* On a field there is no theme-independent hover grey: content inverts, the call tile lets
+   the field through slightly (opacity, no hex). */
+@media (hover: hover) {
+  .onField.content:hover {
+    background: var(--fb-bg);
+    color: var(--fb-fg);
+  }
+
+  .onField.call:hover {
+    background: var(--fb-bg);
+    opacity: 0.86;
+  }
+}
+
+/* Toggle on (located, layers open): ink fill, on-ink glyph. Doubled class beats the glass. */
+.ib.ib[aria-pressed='true'] {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  border: 1px solid var(--color-ink);
+}
+
+/* Disabled (aria-disabled, focusable): dashed ink-muted edge, no hover or press. */
+.ib.ib[aria-disabled='true'],
+.ib.ib[aria-disabled='true']:hover,
+.ib.ib[aria-disabled='true']:active {
+  background: transparent;
+  color: var(--color-ink-muted);
+  border: 1px dashed var(--color-ink-muted);
+  cursor: default;
+}
+
+.map.map[aria-disabled='true'],
+.map.map[aria-disabled='true']:hover,
+.map.map[aria-disabled='true']:active {
+  background: var(--color-surface);
+}
+
+/* Busy (locating): the glyph pulses opacity 1 <-> .4, static under reduced motion and Lite. */
+.busy svg {
+  animation: pulse var(--dur-skeleton) var(--ease-pulse) infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+
+:global(html.rm) .busy svg,
+:global(html.lite) .busy svg {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .busy svg {
+    animation: none;
+  }
+}

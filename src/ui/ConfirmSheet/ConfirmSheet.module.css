@@ -1,0 +1,18 @@
+/* ConfirmSheet / SessionExpiredSheet (DESIGN-SPEC §4.24): body 18/1.6, actions stacked full
+   width, gap 8, primary first. The sheet gives the 24 padding. */
+.body {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-lh);
+  font-weight: var(--type-body-wt);
+}
+
+.body > p {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+}

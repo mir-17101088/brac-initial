@@ -1,0 +1,43 @@
+/* SectionHeader (DESIGN-SPEC §4.8, Jatra §10.6): title role, optional meta sub-line 8px
+   below, 16px to the content (24px before a photo). Sub-section h4: subheading role, 40px
+   above. On a field the heading takes the field text colour. */
+.header {
+  margin-bottom: var(--space-2);
+  min-width: 0;
+}
+
+.beforePhoto {
+  margin-bottom: var(--space-3);
+}
+
+.sub {
+  margin-top: var(--space-4);
+}
+
+.title {
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-lh);
+  font-weight: var(--type-title-wt);
+  color: var(--color-ink);
+}
+
+.subTitle {
+  font-size: var(--type-subheading-size);
+  line-height: var(--type-subheading-lh);
+  font-weight: var(--type-subheading-wt);
+  color: var(--color-ink);
+}
+
+.line {
+  margin-top: var(--space-1);
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-lh);
+  font-weight: var(--type-meta-wt);
+  color: var(--color-ink-muted);
+}
+
+.onField .title,
+.onField .subTitle,
+.onField .line {
+  color: inherit;
+}

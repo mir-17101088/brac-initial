@@ -1,0 +1,133 @@
+/* Atlas design tokens (docs/design-review/05-MERGE-SPEC.md, section C). Night is the default.
+   Two colours carry meaning: magenta is a BRAC light or the one main button; amber is yours or
+   selected. The --map-* values are read by src/ui/atlas/theme.ts. */
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 80% 100%;
+  font-display: swap;
+  src: url('/fonts/anek-bangla.woff2') format('woff2');
+}
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0d070d;
+  --raise: #1f131f;
+  --inset: #150c15;
+  --tint: #33202f;
+  --sel-bg: #3d2437;
+  --line: #3a2738;
+  --edge: #8f7289;
+  --text: #fbf1f6;
+  --body: #dccbd6;
+  --soft: #b9a4b1;
+  --act: #d2007c;
+  --on-act: #ffffff;
+  --link: #ff8ccb;
+  --sel: #ffc35c;
+  --on-sel: #1f131f;
+  --err: #ffa3a3;
+  --focus: #fbf1f6;
+  --logo: #fbf1f6;
+  --dock: #33202f;
+  --dock-line: #5a4354;
+  --dock-on: #573650; /* behind the chosen place */
+  --shade: 0 -8px 24px rgba(0, 0, 0, 0.4);
+  --map-day: 0;
+  --map-sea: #0d070d;
+  --map-abroad: #110b12;
+  --map-land: #1b111b;
+  --map-focus: #281828;
+  --map-coast: #4a3045;
+  --map-border: #3b2a39;
+  --map-border-on: #7a5f74;
+  --map-upazila: #55404f;
+  --map-water: #2f4a78;
+  --map-forest: #17281c;
+  --map-road: #6a5462;
+  --map-road-main: #94798c;
+  --map-rail: #a892a4;
+  --map-rail-gap: #1b111b;
+  --map-ferry: #6c97cf;
+  --map-light: #ff4fb0;
+  --map-warm: #ffc35c;
+  --map-right: #ffc35c;
+  --map-wrong: #8f7289;
+  --map-text: #f1e4ec;
+  --map-soft: #b9a4b1;
+  --map-halo: rgba(13, 7, 13, 0.88);
+  --map-veil: rgba(13, 7, 13, 0.52);
+  --map-route: #ffc35c;
+  --map-route-edge: #0d070d;
+  --map-on-route: #1f131f;
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --ground: #e9ecf1;
+  --raise: #fdfcfe;
+  --inset: #f1eff4;
+  --tint: #f6e7f0;
+  --sel-bg: #ffefd2;
+  --line: #ddd6dc;
+  --edge: #857080;
+  --text: #2a1427;
+  --body: #46303f;
+  --soft: #69525f;
+  --act: #c80074;
+  --on-act: #ffffff;
+  --link: #a3005f;
+  --sel: #9a5200;
+  --on-sel: #ffffff;
+  --err: #b3182b;
+  --focus: #2a1427;
+  --logo: #ec008c;
+  --dock: #fdfcfe;
+  --dock-line: #c9bec7;
+  --dock-on: #ffefd2;
+  --shade: 0 -8px 24px rgba(42, 20, 39, 0.12);
+  --map-day: 1;
+  --map-sea: #dce3ec;
+  --map-abroad: #e7e6ec;
+  --map-land: #f8f6fa;
+  --map-focus: #ffffff;
+  --map-coast: #a9b7c6;
+  --map-border: #d3cad1;
+  --map-border-on: #8f7c8a;
+  --map-upazila: #b5a7b1;
+  --map-water: #a3c6e6;
+  --map-forest: #d3e8cd;
+  --map-road: #c9bac4;
+  --map-road-main: #a8939f;
+  --map-rail: #5e4b59;
+  --map-rail-gap: #f8f6fa;
+  --map-ferry: #3a72a8;
+  --map-light: #c80074;
+  --map-warm: #9a5200;
+  --map-right: #9a5200;
+  --map-wrong: #857080;
+  --map-text: #2a1427;
+  --map-soft: #69525f;
+  --map-halo: rgba(255, 255, 255, 0.92);
+  --map-veil: rgba(253, 252, 254, 0.5);
+  --map-route: #9a5200;
+  --map-route-edge: #ffffff;
+  --map-on-route: #ffffff;
+}
+:root {
+  --r: 10px;
+  --r-panel: 18px;
+  --bar: 76px; /* the floating bar: 8 above, 60, 8 below */
+  --head: 56px;
+  --side: 16px;
+  --t-press: 0.12s;
+  --t-fade: 0.2s;
+  --t-panel: 0.32s;
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --glide: cubic-bezier(0.6, 0, 0.2, 1);
+}
+@media (max-width: 340px) {
+  :root {
+    --side: 12px;
+  }
+}

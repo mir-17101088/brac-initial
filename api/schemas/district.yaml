@@ -1,0 +1,573 @@
+# District core and the four chapter payloads (04 §2D, CSV rows 1–12).
+# Chapter ids: district (১ জেলা পরিচিতি), brac (২ ব্র্যাক এই জেলায়), context (৩ প্রেক্ষাপট),
+# visit (৪ যাওয়ার আগে). Chapter ৫ (আপনার অংশ) is per user: /me/footprint, /stories, contribute.
+# A section that is null has not been supplied yet (its empty rule applies); [] means none.
+
+ChapterId:
+  type: string
+  enum: [district, brac, context, visit]
+
+DistrictCore:
+  description: >-
+    Header and hero. Loads first; chapters load as the user scrolls. Every one of the 64
+    districts has one. A district BRAC has not sent content for yet is "content coming"
+    (CR-5): `tagline` and `hero_image` null and every chapter `has_content: false`; the client
+    then renders the content-coming state (docs/handoff/API-CONTRACT.md §11) from the same
+    template, and never requests its chapters.
+  type: object
+  additionalProperties: false
+  required:
+    - id
+    - slug
+    - aliases
+    - name
+    - name_fit
+    - division_id
+    - tagline
+    - hero_image
+    - stats
+    - mark_path
+    - neighbours
+    - chapters
+    - updated_at
+  properties:
+    id: { $ref: './common.yaml#/DistrictId' }
+    slug: { $ref: './common.yaml#/Slug' }
+    aliases:
+      type: array
+      uniqueItems: true
+      maxItems: 8
+      items: { $ref: './common.yaml#/Slug' }
+    name:
+      description: Longest are ব্রাহ্মণবাড়িয়া (16) and চাঁপাইনবাবগঞ্জ (14).
+      allOf: [{ $ref: './common.yaml#/LText16' }]
+    name_fit:
+      description: >-
+        How the hero name fits one line (DESIGN-SPEC §10.4, CR-3): every name sits at one
+        size per breakpoint and is fitted by the font's wdth axis alone. Computed at build
+        time by data-pipeline/name-fit (HarfBuzz, the production font); `en` is null only
+        when the district has no English name.
+      type: object
+      additionalProperties: false
+      required: [bn, en]
+      properties:
+        bn: { $ref: '#/NameFit' }
+        en:
+          anyOf: [{ $ref: '#/NameFit' }, { type: 'null' }]
+    division_id: { $ref: './common.yaml#/DivisionId' }
+    tagline:
+      description: >-
+        CSV 1. Two lines at 320px. Null until BRAC sends the district's content (CR-5,
+        content coming).
+      anyOf: [{ $ref: './common.yaml#/LText60' }, { type: 'null' }]
+    hero_image:
+      description: >-
+        3:4 mobile crop; desktop about 1.1:1 at 58% width; both from focal. Null → the
+        district mark on a teal field.
+      anyOf: [{ $ref: './common.yaml#/Image' }, { type: 'null' }]
+    stats:
+      description: Derived. area_km2 = sum of upazila.json Area values, rounded.
+      type: object
+      additionalProperties: false
+      required: [upazila_count, branch_count, area_km2]
+      properties:
+        upazila_count: { type: integer, minimum: 0 }
+        branch_count: { type: integer, minimum: 0 }
+        area_km2: { type: integer, minimum: 0 }
+    mark_path:
+      description: SVG path data in a 64×64 viewBox, derived at build time.
+      type: string
+      minLength: 1
+      maxLength: 20000
+      pattern: '^[MmLlHhVvCcSsQqTtAaZz0-9 ,.eE+-]+$'
+    neighbours:
+      description: Adjacent districts, clockwise from north (derived from polygon adjacency).
+      type: array
+      uniqueItems: true
+      maxItems: 12
+      items: { $ref: './common.yaml#/DistrictId' }
+    chapters:
+      description: >-
+        Manifest so the chapter bar can drop empty chapters (and renumber) before the
+        chapters load. Always the four chapters, in order.
+      type: array
+      minItems: 4
+      maxItems: 4
+      items:
+        type: object
+        additionalProperties: false
+        required: [id, has_content, updated_at]
+        properties:
+          id: { $ref: '#/ChapterId' }
+          has_content: { type: boolean }
+          updated_at: { $ref: './common.yaml#/DateTime' }
+    updated_at:
+      description: Shown at the foot of the district page.
+      allOf: [{ $ref: './common.yaml#/DateTime' }]
+
+NameFit:
+  description: >-
+    Per breakpoint range (compact 320–359, mobile 360–599, tablet 600–1023, desktop ≥ 1024):
+    the wdth to set (`font-stretch` %, 75–100) and, only when wdth 75 still overflows, a
+    smaller font size in px (null = the display-xl size).
+  type: object
+  additionalProperties: false
+  required: [wdth, size]
+  properties:
+    wdth:
+      type: object
+      additionalProperties: false
+      required: [compact, mobile, tablet, desktop]
+      properties:
+        compact: { $ref: '#/Wdth' }
+        mobile: { $ref: '#/Wdth' }
+        tablet: { $ref: '#/Wdth' }
+        desktop: { $ref: '#/Wdth' }
+    size:
+      type: object
+      additionalProperties: false
+      required: [compact, mobile, tablet, desktop]
+      properties:
+        compact: { $ref: '#/FitSize' }
+        mobile: { $ref: '#/FitSize' }
+        tablet: { $ref: '#/FitSize' }
+        desktop: { $ref: '#/FitSize' }
+Wdth:
+  type: integer
+  minimum: 75
+  maximum: 100
+FitSize:
+  type: [integer, 'null']
+  minimum: 24
+  maximum: 100
+
+# ---- Chapter 1: district (CSV 2) -------------------------------------------------------------
+ChapterDistrict:
+  type: object
+  additionalProperties: false
+  required: [district_id, chapter, updated_at, intro]
+  properties:
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    chapter: { type: string, const: district }
+    updated_at: { $ref: './common.yaml#/DateTime' }
+    intro:
+      type: object
+      additionalProperties: false
+      required: [body, gov_portal_url, facts, rivers, major_crops]
+      properties:
+        body:
+          description: CSV 2. Shown in full, never cut off.
+          allOf: [{ $ref: './common.yaml#/LText450' }]
+        gov_portal_url:
+          description: '"সরকারি জেলা তথ্য বাতায়ন ↗"'
+          allOf: [{ $ref: './common.yaml#/HttpsUrl' }]
+        facts:
+          description: Structured fact cards (the CSV has prose only). [] hides the grid.
+          type: array
+          maxItems: 4
+          items: { $ref: '#/Fact' }
+        rivers:
+          anyOf:
+            - type: array
+              maxItems: 12
+              items: { $ref: './common.yaml#/LText20' }
+            - type: 'null'
+        major_crops:
+          description: Null shows the "আসছে" placeholder.
+          anyOf:
+            - type: array
+              maxItems: 12
+              items: { $ref: './common.yaml#/LText20' }
+            - type: 'null'
+Fact:
+  type: object
+  additionalProperties: false
+  required: [value, label, detail]
+  properties:
+    value: { $ref: './common.yaml#/LText7' }
+    label: { $ref: './common.yaml#/LText16' }
+    detail: { $ref: './common.yaml#/LText60' }
+
+# ---- Chapter 2: brac (CSV 3, 5, 6) -------------------------------------------------------------
+ChapterBrac:
+  type: object
+  additionalProperties: false
+  required: [district_id, chapter, updated_at, glance, programmes, documents, awards]
+  properties:
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    chapter: { type: string, const: brac }
+    updated_at: { $ref: './common.yaml#/DateTime' }
+    glance:
+      description: CSV 3. Null hides the section.
+      anyOf: [{ $ref: '#/BracGlance' }, { type: 'null' }]
+    programmes:
+      description: CSV 5. Bounded list returned whole, in `order`. [] → section empty state.
+      anyOf:
+        - type: array
+          maxItems: 30
+          items: { $ref: '#/Programme' }
+        - type: 'null'
+    documents:
+      description: The latest 3 reports for the district (district before division); the rest via GET /documents.
+      type: object
+      additionalProperties: false
+      required: [latest, total]
+      properties:
+        latest:
+          type: array
+          maxItems: 3
+          items: { $ref: './content.yaml#/Document' }
+        total: { type: integer, minimum: 0 }
+    awards:
+      description: The district's latest award winners; the rest via GET /awards.
+      type: object
+      additionalProperties: false
+      required: [latest, total]
+      properties:
+        latest:
+          type: array
+          maxItems: 3
+          items: { $ref: './content.yaml#/AwardSummary' }
+        total: { type: integer, minimum: 0 }
+BracGlance:
+  type: object
+  additionalProperties: false
+  required: [staff_total, programme_count, participant_total, participant_gender]
+  properties:
+    staff_total: { $ref: './common.yaml#/Metric' }
+    programme_count: { $ref: './common.yaml#/Metric' }
+    participant_total: { $ref: './common.yaml#/Metric' }
+    participant_gender:
+      description: Integers adding up to 100 (the server checks the sum). other_pct per D18.
+      anyOf:
+        - type: object
+          additionalProperties: false
+          required: [female_pct, male_pct, other_pct]
+          properties:
+            female_pct: { type: integer, minimum: 0, maximum: 100 }
+            male_pct: { type: integer, minimum: 0, maximum: 100 }
+            other_pct: { type: [integer, 'null'], minimum: 0, maximum: 100 }
+        - type: 'null'
+Programme:
+  type: object
+  additionalProperties: false
+  required: [programme_id, name, sub_programmes, participants, areas_covered, image, order]
+  properties:
+    programme_id: { $ref: './common.yaml#/Id' }
+    name: { $ref: './common.yaml#/LText40' }
+    sub_programmes:
+      description: e.g. দাবী, প্রগতি, BCUP.
+      type: array
+      maxItems: 6
+      items: { $ref: './common.yaml#/LText20' }
+    participants:
+      description: Null until BRAC supplies per-programme figures (the CSV has the district total only).
+      anyOf: [{ $ref: './common.yaml#/Metric' }, { type: 'null' }]
+    areas_covered:
+      description: Null until supplied (the CSV asks; the design doesn't show it yet).
+      anyOf:
+        - type: array
+          uniqueItems: true
+          maxItems: 30
+          items: { $ref: './common.yaml#/UpazilaId' }
+        - type: 'null'
+    image:
+      description: 4:5. Null → a colour block with the name.
+      anyOf: [{ $ref: './common.yaml#/Image' }, { type: 'null' }]
+    order: { type: integer, minimum: 1 }
+
+# ---- Chapter 3: context (CSV 7–10) -------------------------------------------------------------
+ChapterContext:
+  type: object
+  additionalProperties: false
+  required: [district_id, chapter, updated_at, risk, institutions, initiatives, ngos]
+  properties:
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    chapter: { type: string, const: context }
+    updated_at: { $ref: './common.yaml#/DateTime' }
+    risk:
+      anyOf: [{ $ref: '#/RiskProfile' }, { type: 'null' }]
+    institutions:
+      description: About 8 per district, in `order`. Filter chips with no items are hidden.
+      anyOf:
+        - type: array
+          maxItems: 20
+          items: { $ref: '#/Institution' }
+        - type: 'null'
+    initiatives:
+      anyOf:
+        - type: array
+          maxItems: 12
+          items: { $ref: '#/Initiative' }
+        - type: 'null'
+    ngos:
+      anyOf: [{ $ref: '#/NgoSummary' }, { type: 'null' }]
+RiskProfile:
+  type: object
+  additionalProperties: false
+  required: [narrative, hazards]
+  properties:
+    narrative: { $ref: './common.yaml#/LText400' }
+    hazards:
+      description: Ordered by level, highest first.
+      type: array
+      maxItems: 11
+      items: { $ref: '#/Hazard' }
+Hazard:
+  type: object
+  additionalProperties: false
+  required: [type, name, qualifier, level, months, affected_upazila_ids, verified, source]
+  properties:
+    type:
+      type: string
+      enum:
+        - river_erosion
+        - flood
+        - flash_flood
+        - nor_wester_storm
+        - cyclone
+        - cold_wave
+        - drought
+        - salinity
+        - landslide
+        - lightning
+        - other
+    name:
+      description: BRAC's wording; "কালবৈশাখী ও আকস্মিক ঝড়" is 23 code points (04 §2D had 18).
+      allOf: [{ $ref: './common.yaml#/LText24' }]
+    qualifier:
+      description: e.g. "পদ্মা ও গড়াই" (BRAC's wording, restored per M4).
+      anyOf: [{ $ref: './common.yaml#/LText30' }, { type: 'null' }]
+    level:
+      description: 1 (lowest) to 4 (highest; the only level shown in red).
+      type: integer
+      minimum: 1
+      maximum: 4
+    months:
+      description: >-
+        Active months, 1 = January. Null until BRAC supplies real months (the board's are
+        samples); must be filled before launch.
+      anyOf:
+        - type: array
+          uniqueItems: true
+          maxItems: 12
+          items: { type: integer, minimum: 1, maximum: 12 }
+        - type: 'null'
+    affected_upazila_ids:
+      anyOf:
+        - type: array
+          uniqueItems: true
+          maxItems: 30
+          items: { $ref: './common.yaml#/UpazilaId' }
+        - type: 'null'
+    verified: { type: boolean }
+    source: { type: string, minLength: 1, maxLength: 120 }
+Institution:
+  type: object
+  additionalProperties: false
+  required: [institution_id, name, category, type_label, description, photo, location, url, order]
+  properties:
+    institution_id: { $ref: './common.yaml#/Id' }
+    name: { $ref: './common.yaml#/LText50' }
+    category:
+      type: string
+      enum: [higher_education, secondary_education, technical, health, government, other]
+    type_label:
+      description: e.g. "উচ্চ শিক্ষা • জাতীয় বিশ্ববিদ্যালয়" (CSV).
+      allOf: [{ $ref: './common.yaml#/LText40' }]
+    description: { $ref: './common.yaml#/LText80' }
+    photo:
+      description: 1:1. Null → a purple tile with a glyph.
+      anyOf: [{ $ref: './common.yaml#/Image' }, { type: 'null' }]
+    location:
+      anyOf: [{ $ref: './common.yaml#/GeoPoint' }, { type: 'null' }]
+    url:
+      anyOf: [{ $ref: './common.yaml#/HttpsUrl' }, { type: 'null' }]
+    order: { type: integer, minimum: 1 }
+Initiative:
+  type: object
+  additionalProperties: false
+  required: [initiative_id, theme, description, lead_agency, doc_link, order]
+  properties:
+    initiative_id: { $ref: './common.yaml#/Id' }
+    theme:
+      description: One line at 30px.
+      allOf: [{ $ref: './common.yaml#/LText20' }]
+    description: { $ref: './common.yaml#/LText220' }
+    lead_agency:
+      anyOf: [{ $ref: './common.yaml#/LText40' }, { type: 'null' }]
+    doc_link:
+      description: The official document or link. The CSV asks for it but supplies none yet, so null until then.
+      anyOf: [{ $ref: './common.yaml#/HttpsUrl' }, { type: 'null' }]
+    order: { type: integer, minimum: 1 }
+NgoSummary:
+  type: object
+  additionalProperties: false
+  required: [active_count, organisations]
+  properties:
+    active_count:
+      description: e.g. "প্রায় ৪৫টি" = {value 45, qualifier approx}.
+      allOf: [{ $ref: './common.yaml#/Metric' }]
+    organisations:
+      description: In the order supplied.
+      type: array
+      maxItems: 30
+      items: { $ref: '#/Ngo' }
+Ngo:
+  type: object
+  additionalProperties: false
+  required: [name, work_areas, focus_upazila_ids, url]
+  properties:
+    name: { $ref: './common.yaml#/LText40' }
+    work_areas:
+      description: The CSV asks for them; null until supplied.
+      anyOf:
+        - type: array
+          maxItems: 8
+          items: { $ref: './common.yaml#/LText40' }
+        - type: 'null'
+    focus_upazila_ids:
+      anyOf:
+        - type: array
+          uniqueItems: true
+          maxItems: 30
+          items: { $ref: './common.yaml#/UpazilaId' }
+        - type: 'null'
+    url:
+      anyOf: [{ $ref: './common.yaml#/HttpsUrl' }, { type: 'null' }]
+
+# ---- Chapter 4: visit (CSV 11–12) --------------------------------------------------------------
+ChapterVisit:
+  type: object
+  additionalProperties: false
+  required: [district_id, chapter, updated_at, before_you_go, places, foods]
+  properties:
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    chapter: { type: string, const: visit }
+    updated_at: { $ref: './common.yaml#/DateTime' }
+    before_you_go:
+      anyOf: [{ $ref: '#/BeforeYouGo' }, { type: 'null' }]
+    places:
+      anyOf:
+        - type: array
+          maxItems: 12
+          items: { $ref: '#/Place' }
+        - type: 'null'
+    foods:
+      anyOf:
+        - type: array
+          maxItems: 12
+          items: { $ref: '#/Food' }
+        - type: 'null'
+BeforeYouGo:
+  type: object
+  additionalProperties: false
+  required: [routes, accommodation, contacts]
+  properties:
+    routes:
+      type: array
+      maxItems: 8
+      items: { $ref: '#/TravelRoute' }
+    accommodation:
+      description: Only "if policy allows" (CSV 11; a question for BRAC).
+      type: array
+      maxItems: 12
+      items: { $ref: '#/Accommodation' }
+    contacts:
+      description: Ordered hospital, police, fire, other.
+      type: array
+      maxItems: 12
+      items: { $ref: '#/EmergencyContact' }
+TravelRoute:
+  type: object
+  additionalProperties: false
+  required: [mode, operators, stops, journey_hours]
+  properties:
+    mode: { type: string, enum: [road, rail, river, air] }
+    operators:
+      type: array
+      maxItems: 4
+      items: { $ref: './common.yaml#/LText20' }
+    stops:
+      type: array
+      maxItems: 12
+      items:
+        type: object
+        additionalProperties: false
+        required: [name, leg_to_next, leg_note]
+        properties:
+          name: { $ref: './common.yaml#/LText24' }
+          leg_to_next:
+            description: How you travel to the next stop; null on the last stop.
+            type: [string, 'null']
+            enum: [bus, ferry, train, launch, walk, null]
+          leg_note:
+            anyOf: [{ $ref: './common.yaml#/LText30' }, { type: 'null' }]
+    journey_hours:
+      anyOf:
+        - type: object
+          additionalProperties: false
+          required: [min, max]
+          properties:
+            min: { type: number, minimum: 0, maximum: 48 }
+            max: { type: number, minimum: 0, maximum: 48 }
+        - type: 'null'
+Accommodation:
+  type: object
+  additionalProperties: false
+  required: [name, ownership, phone, location, policy_note]
+  properties:
+    name: { $ref: './common.yaml#/LText50' }
+    ownership: { type: string, enum: [government, private] }
+    phone:
+      anyOf: [{ $ref: './common.yaml#/Phone' }, { type: 'null' }]
+    location:
+      anyOf: [{ $ref: './common.yaml#/GeoPoint' }, { type: 'null' }]
+    policy_note:
+      anyOf: [{ $ref: './common.yaml#/LText80' }, { type: 'null' }]
+EmergencyContact:
+  type: object
+  additionalProperties: false
+  required: [label, type, phone, location]
+  properties:
+    label: { $ref: './common.yaml#/LText24' }
+    type: { type: string, enum: [hospital, police, fire, other] }
+    phone: { $ref: './common.yaml#/Phone' }
+    location:
+      anyOf: [{ $ref: './common.yaml#/GeoPoint' }, { type: 'null' }]
+Place:
+  type: object
+  additionalProperties: false
+  required: [place_id, name, locality, upazila_id, caption, photo, location, order]
+  properties:
+    place_id: { $ref: './common.yaml#/Id' }
+    name: { $ref: './common.yaml#/LText40' }
+    locality: { $ref: './common.yaml#/LText40' }
+    upazila_id: { $ref: './common.yaml#/UpazilaId' }
+    caption: { $ref: './common.yaml#/LText140' }
+    photo:
+      description: 4:5; null when none (CSV place 3 has none).
+      anyOf: [{ $ref: './common.yaml#/Image' }, { type: 'null' }]
+    location:
+      description: >-
+        Drives "দিকনির্দেশনা". The CSV asks for geo-locations but supplies none yet, so null
+        (no directions button) until BRAC adds them; required before launch.
+      anyOf: [{ $ref: './common.yaml#/GeoPoint' }, { type: 'null' }]
+    order: { type: integer, minimum: 1 }
+Food:
+  type: object
+  additionalProperties: false
+  required: [food_id, name, description, where_to_find, location, photo, recipe_url, order]
+  properties:
+    food_id: { $ref: './common.yaml#/Id' }
+    name: { $ref: './common.yaml#/LText30' }
+    description: { $ref: './common.yaml#/LText80' }
+    where_to_find: { $ref: './common.yaml#/LText80' }
+    location:
+      description: Where to find it on the map (fix plan P1 "food location").
+      anyOf: [{ $ref: './common.yaml#/GeoPoint' }, { type: 'null' }]
+    photo:
+      anyOf: [{ $ref: './common.yaml#/Image' }, { type: 'null' }]
+    recipe_url:
+      anyOf: [{ $ref: './common.yaml#/HttpsUrl' }, { type: 'null' }]
+    order: { type: integer, minimum: 1 }

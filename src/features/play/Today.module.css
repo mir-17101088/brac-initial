@@ -1,0 +1,138 @@
+.top {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.number {
+  font-size: 17px;
+  font-stretch: 90%;
+  line-height: 24px;
+}
+
+.steps {
+  display: flex;
+  gap: 5px;
+  margin: 6px 0 12px;
+}
+
+.steps span {
+  flex: 1;
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  transition: background-color 0.4s;
+}
+
+.steps .open {
+  background: var(--sel);
+}
+
+.clue {
+  animation: clue 0.4s var(--out);
+}
+
+.clue > :global(.clue) {
+  font-weight: 600;
+  font-stretch: 90%;
+}
+
+@keyframes clue {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.shape {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.earlier {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: -10px;
+  padding: 11px 0;
+  overflow: hidden;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 21px;
+  white-space: nowrap;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.unfolded {
+  white-space: normal;
+}
+
+.earlier span {
+  display: block;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  margin-top: 10px;
+  color: var(--body);
+}
+
+.slot > * {
+  animation: clue 0.22s var(--out);
+}
+
+.said {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.typing {
+  min-height: 150px;
+}
+
+.other {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  justify-content: space-between;
+}
+
+.result p {
+  margin-top: 6px;
+}
+
+.result > a {
+  margin-top: 16px;
+}
+
+.resultHead {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.resultHead h1 {
+  font-size: 26px;
+  line-height: 36px;
+}
+
+.score {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.won svg {
+  animation: won 0.6s var(--out);
+}
+
+@keyframes won {
+  from {
+    transform: scale(0.4) rotate(-90deg);
+  }
+}

@@ -1,0 +1,113 @@
+.chips {
+  margin-top: 10px;
+}
+
+.help {
+  min-height: 25px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.found {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 20px;
+  font-stretch: 86%;
+  line-height: 28px;
+}
+
+.help a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.help b {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom: 1px solid var(--edge);
+}
+
+.reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reach > button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.head > svg {
+  animation: pick 0.32s var(--out);
+}
+
+@keyframes pick {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+.head > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  color: var(--body);
+}
+
+.acts {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.acts > :first-child {
+  flex: 1;
+}
+
+.unknown {
+  margin-top: 8px;
+}
+
+.more {
+  margin-top: 20px;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 0 14px;
+  margin-top: 12px;
+}
+
+.names a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  color: var(--text);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}

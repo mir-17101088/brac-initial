@@ -1,0 +1,109 @@
+/* DistrictHero (DESIGN-SPEC §4.8a, Jatra §10.6, DistrictA board). The overlap block is
+   surface (white / #1C1D13), 40px over the photo, 24px short of the right edge. Spacing:
+   identity row gap 12; name 8 below; tagline 8; toggle 16; stats 24; date 16. */
+.hero {
+  min-width: 0;
+}
+
+/* Photo: the feature's <picture>/<img> fills the 3:4 box (.ratio, base.css). */
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--chapter-district);
+}
+
+.identity {
+  position: relative;
+  margin: -40px var(--space-3) 0 0;
+  padding: 20px var(--gutter) var(--space-4);
+  background: var(--color-surface);
+}
+
+.idRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.division {
+  min-width: 0;
+}
+
+.name {
+  margin-top: var(--space-1);
+}
+
+.tagline {
+  margin-top: var(--space-1);
+  max-width: var(--measure);
+  font-size: var(--type-lead-size);
+  line-height: var(--type-lead-lh);
+  font-weight: var(--type-lead-wt);
+}
+
+.intro {
+  display: none;
+}
+
+.visited {
+  margin-top: var(--space-2);
+}
+
+.stats {
+  margin-top: var(--space-3);
+}
+
+.updated {
+  margin-top: var(--space-2);
+}
+
+/* Desktop: text column at the left (472px + the page margin), photo 58% at the right at
+   the viewport height minus header and chapter bar; mark 96 stacked above the name. */
+@media (min-width: 1024px) {
+  .hero {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: stretch;
+  }
+
+  /* .hero .photo outranks base.css .ratio (padding-bottom) whatever the stylesheet order. */
+  .hero .photo {
+    flex: 0 0 58%;
+    padding-bottom: 0;
+    height: calc(100vh - 136px);
+  }
+
+  .identity {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: calc(472px + var(--page-margin) + var(--space-4));
+    margin: 0;
+    padding: var(--space-5) var(--space-4) var(--space-4) var(--page-margin);
+  }
+
+  .idRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .mark {
+    width: 96px;
+    height: 96px;
+  }
+
+  .intro {
+    display: block;
+    margin-top: var(--space-3);
+    max-width: 440px;
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-lh);
+  }
+}

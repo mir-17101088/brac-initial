@@ -1,0 +1,346 @@
+# Contribute (CSV 15), share learning (CSV 13) and "my submissions" (04 §2A #3, #9, #15).
+# Identity comes from SSO and is read-only (D4): the client never sends it.
+
+SubmissionKind:
+  type: string
+  enum: [error_report, update_proposal, new_info, office_update]
+Section:
+  description: >-
+    The 15 content sections a submission can point at, plus other (contribute step 2).
+    Proposed mapping of the CSV rows: 1 tagline, 2 intro, 3 brac_glance, 4 offices,
+    5 programmes and documents, 6 awards, 7 risk, 8 institutions, 9 initiatives, 10 ngos,
+    11 before_you_go, 12 places and foods, 14 stories.
+  type: string
+  enum:
+    - tagline
+    - intro
+    - brac_glance
+    - offices
+    - programmes
+    - documents
+    - awards
+    - risk
+    - institutions
+    - initiatives
+    - ngos
+    - before_you_go
+    - places
+    - foods
+    - stories
+    - other
+SubmissionStatus:
+  description: ReviewStatus plus draft (drafts normally stay on the device; see API-CONTRACT.md).
+  type: string
+  enum: [draft, submitted, in_review, approved, returned, rejected, withdrawn]
+RejectReason:
+  description: Proposed reason list for "বাতিল"; BRAC to confirm.
+  type: string
+  enum: [duplicate, not_verifiable, out_of_scope, consent_missing, inappropriate, other]
+Submitter:
+  description: From SSO (D4), read-only.
+  type: object
+  additionalProperties: false
+  required: [user_id, name, pin, programme, email]
+  properties:
+    user_id: { $ref: './common.yaml#/Id' }
+    name: { type: string, minLength: 1, maxLength: 80 }
+    pin: { type: string, minLength: 1, maxLength: 16 }
+    programme: { type: [string, 'null'], minLength: 1, maxLength: 80 }
+    email: { type: [string, 'null'], format: email, maxLength: 254 }
+Person:
+  description: A reviewer or actor shown by name.
+  type: object
+  additionalProperties: false
+  required: [user_id, name]
+  properties:
+    user_id: { $ref: './common.yaml#/Id' }
+    name: { type: string, minLength: 1, maxLength: 80 }
+
+# ---- Submissions ----------------------------------------------------------------------------
+CreateSubmissionRequest:
+  type: object
+  additionalProperties: false
+  required: [kind, district_id, section, details]
+  properties:
+    kind: { $ref: '#/SubmissionKind' }
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    section: { $ref: '#/Section' }
+    target_ref:
+      description: An office_id when section is offices, or a field path. Omit when none.
+      type: string
+      minLength: 1
+      maxLength: 120
+    details: { type: string, minLength: 20, maxLength: 2000 }
+    source_url: { $ref: './common.yaml#/HttpsUrl' }
+    attachments:
+      description: file_ids from POST /uploads/{file_id}/complete.
+      type: array
+      uniqueItems: true
+      maxItems: 5
+      items: { $ref: './common.yaml#/Id' }
+    photo_consent:
+      description: >-
+        "ছবিতে থাকা মানুষেরা ছবি ব্যবহারে সম্মতি দিয়েছেন". Must be true when any attachment is an
+        image, or the server answers 422 (field photo_consent, code consent_required).
+      type: boolean
+Submission:
+  type: object
+  additionalProperties: false
+  required:
+    - id
+    - reference
+    - kind
+    - district_id
+    - section
+    - target_ref
+    - details
+    - source_url
+    - attachments
+    - photo_consent
+    - submitter
+    - status
+    - reviewer_note
+    - reason_code
+    - created_at
+    - updated_at
+    - decided_at
+    - decided_by
+    - version
+  properties:
+    id: { $ref: './common.yaml#/Id' }
+    reference:
+      description: Shown to the user on success and in "my submissions".
+      type: string
+      minLength: 1
+      maxLength: 24
+    kind: { $ref: '#/SubmissionKind' }
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    section: { $ref: '#/Section' }
+    target_ref: { type: [string, 'null'], minLength: 1, maxLength: 120 }
+    details: { type: string, minLength: 20, maxLength: 2000 }
+    source_url:
+      anyOf: [{ $ref: './common.yaml#/HttpsUrl' }, { type: 'null' }]
+    attachments:
+      type: array
+      maxItems: 5
+      items: { $ref: './uploads.yaml#/Attachment' }
+    photo_consent: { type: boolean }
+    submitter: { $ref: '#/Submitter' }
+    status: { $ref: '#/SubmissionStatus' }
+    reviewer_note: { type: [string, 'null'], minLength: 1, maxLength: 1000 }
+    reason_code:
+      anyOf: [{ $ref: '#/RejectReason' }, { type: 'null' }]
+    created_at: { $ref: './common.yaml#/DateTime' }
+    updated_at: { $ref: './common.yaml#/DateTime' }
+    decided_at:
+      anyOf: [{ $ref: './common.yaml#/DateTime' }, { type: 'null' }]
+    decided_by:
+      anyOf: [{ $ref: '#/Person' }, { type: 'null' }]
+    version:
+      description: Optimistic-concurrency counter; send it back with PATCH and decisions.
+      type: integer
+      minimum: 1
+UpdateSubmissionRequest:
+  description: Resubmit a returned submission (with edits) or withdraw a pending one.
+  oneOf:
+    - type: object
+      additionalProperties: false
+      required: [action, version]
+      properties:
+        action: { type: string, const: withdraw }
+        version: { type: integer, minimum: 1 }
+    - type: object
+      additionalProperties: false
+      required: [action, version]
+      properties:
+        action: { type: string, const: resubmit }
+        version: { type: integer, minimum: 1 }
+        details: { type: string, minLength: 20, maxLength: 2000 }
+        source_url:
+          anyOf: [{ $ref: './common.yaml#/HttpsUrl' }, { type: 'null' }]
+        attachments:
+          type: array
+          uniqueItems: true
+          maxItems: 5
+          items: { $ref: './common.yaml#/Id' }
+        photo_consent: { type: boolean }
+
+# ---- Learning posts ---------------------------------------------------------------------------
+LearningVisibility:
+  description: '"শুধু আমার জন্য" (private, never reviewed) or "সবার জন্য প্রকাশ (যাচাইয়ের পর)".'
+  type: string
+  enum: [private, public_after_review]
+LearningStatus:
+  description: ReviewStatus plus saved (a private post, which skips review).
+  type: string
+  enum: [saved, submitted, in_review, approved, returned, rejected, withdrawn]
+CreateLearningPostRequest:
+  description: >-
+    One author writes in one language, so title and body are plain strings with `lang`
+    (04 §2D had LText).
+  type: object
+  additionalProperties: false
+  required: [district_id, title, body, lang, visibility]
+  properties:
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    title: { type: string, minLength: 1, maxLength: 80 }
+    body: { type: string, minLength: 1, maxLength: 2000 }
+    lang: { $ref: './common.yaml#/Lang' }
+    photos:
+      type: array
+      uniqueItems: true
+      maxItems: 5
+      items: { $ref: './common.yaml#/Id' }
+    photo_consent: { type: boolean }
+    visibility: { $ref: '#/LearningVisibility' }
+LearningPost:
+  type: object
+  additionalProperties: false
+  required:
+    - id
+    - author
+    - district_id
+    - title
+    - body
+    - lang
+    - photos
+    - photo_consent
+    - visibility
+    - status
+    - reviewer_note
+    - reason_code
+    - created_at
+    - updated_at
+    - decided_at
+    - version
+  properties:
+    id: { $ref: './common.yaml#/Id' }
+    author:
+      description: From SSO.
+      allOf: [{ $ref: '#/Person' }]
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    title: { type: string, minLength: 1, maxLength: 80 }
+    body: { type: string, minLength: 1, maxLength: 2000 }
+    lang: { $ref: './common.yaml#/Lang' }
+    photos:
+      type: array
+      maxItems: 5
+      items: { $ref: './uploads.yaml#/Attachment' }
+    photo_consent: { type: boolean }
+    visibility: { $ref: '#/LearningVisibility' }
+    status: { $ref: '#/LearningStatus' }
+    reviewer_note: { type: [string, 'null'], minLength: 1, maxLength: 1000 }
+    reason_code:
+      anyOf: [{ $ref: '#/RejectReason' }, { type: 'null' }]
+    created_at: { $ref: './common.yaml#/DateTime' }
+    updated_at: { $ref: './common.yaml#/DateTime' }
+    decided_at:
+      anyOf: [{ $ref: './common.yaml#/DateTime' }, { type: 'null' }]
+    version: { type: integer, minimum: 1 }
+UpdateLearningPostRequest:
+  description: Withdraw, resubmit a returned post, or change its visibility.
+  oneOf:
+    - type: object
+      additionalProperties: false
+      required: [action, version]
+      properties:
+        action: { type: string, const: withdraw }
+        version: { type: integer, minimum: 1 }
+    - type: object
+      additionalProperties: false
+      required: [action, version]
+      properties:
+        action: { type: string, const: resubmit }
+        version: { type: integer, minimum: 1 }
+        title: { type: string, minLength: 1, maxLength: 80 }
+        body: { type: string, minLength: 1, maxLength: 2000 }
+        photos:
+          type: array
+          uniqueItems: true
+          maxItems: 5
+          items: { $ref: './common.yaml#/Id' }
+        photo_consent: { type: boolean }
+        visibility: { $ref: '#/LearningVisibility' }
+
+# ---- My submissions (one list for both kinds) ----------------------------------------------------
+MyItem:
+  description: 'A row in "আমার জমা দেওয়া তথ্য": a submission or a learning post.'
+  oneOf:
+    - $ref: '#/MySubmissionItem'
+    - $ref: '#/MyLearningPostItem'
+MySubmissionItem:
+  type: object
+  additionalProperties: false
+  required:
+    - item_type
+    - id
+    - reference
+    - kind
+    - district_id
+    - section
+    - excerpt
+    - status
+    - attachment_count
+    - reviewer_note
+    - created_at
+    - updated_at
+    - version
+  properties:
+    item_type: { type: string, const: submission }
+    id: { $ref: './common.yaml#/Id' }
+    reference: { type: string, minLength: 1, maxLength: 24 }
+    kind: { $ref: '#/SubmissionKind' }
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    section: { $ref: '#/Section' }
+    excerpt:
+      description: The start of details, at most 160 code points.
+      type: string
+      maxLength: 160
+    status: { $ref: '#/SubmissionStatus' }
+    attachment_count: { type: integer, minimum: 0, maximum: 5 }
+    reviewer_note: { type: [string, 'null'], minLength: 1, maxLength: 1000 }
+    created_at: { $ref: './common.yaml#/DateTime' }
+    updated_at: { $ref: './common.yaml#/DateTime' }
+    version: { type: integer, minimum: 1 }
+MyLearningPostItem:
+  type: object
+  additionalProperties: false
+  required:
+    - item_type
+    - id
+    - district_id
+    - title
+    - excerpt
+    - lang
+    - visibility
+    - status
+    - photo_count
+    - reviewer_note
+    - created_at
+    - updated_at
+    - version
+  properties:
+    item_type: { type: string, const: learning_post }
+    id: { $ref: './common.yaml#/Id' }
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    title: { type: string, minLength: 1, maxLength: 80 }
+    excerpt: { type: string, maxLength: 160 }
+    lang: { $ref: './common.yaml#/Lang' }
+    visibility: { $ref: '#/LearningVisibility' }
+    status: { $ref: '#/LearningStatus' }
+    photo_count: { type: integer, minimum: 0, maximum: 5 }
+    reviewer_note: { type: [string, 'null'], minLength: 1, maxLength: 1000 }
+    created_at: { $ref: './common.yaml#/DateTime' }
+    updated_at: { $ref: './common.yaml#/DateTime' }
+    version: { type: integer, minimum: 1 }
+MyItemPage:
+  type: object
+  additionalProperties: false
+  required: [items, next_cursor, total]
+  properties:
+    items:
+      type: array
+      maxItems: 50
+      items: { $ref: '#/MyItem' }
+    next_cursor: { $ref: './pagination.yaml#/NextCursor' }
+    total: { type: integer, minimum: 0 }

@@ -1,0 +1,177 @@
+/* AppHeader (DESIGN-SPEC §4.1; work-g8 dheader). Mobile 56px, desktop 72px (the
+   --size-header token switches at 1024). The bottom edge is reserved (1px transparent) so
+   the height does not jump when the rule appears. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--size-header);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-bottom: 1px solid transparent;
+  transition: transform var(--dur-header-hide) var(--ease-standard);
+}
+
+.scrolled {
+  border-bottom-color: var(--color-rule-light);
+}
+
+.hidden {
+  transform: translateY(-100%);
+}
+
+/* Reduced motion: the header hides at once (no slide). */
+:global(html.rm) .header {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  padding: 0 6px;
+}
+
+.flex {
+  flex-grow: 1;
+}
+
+.logoHome {
+  margin-left: 18px;
+}
+
+.logoRoot {
+  margin-left: 18px;
+}
+
+.logoDistrict {
+  margin-left: 4px;
+}
+
+/* Logo ↔ district name: both in one grid cell; the hidden one fades out (160ms) and then
+   leaves the tab order and the accessibility tree (visibility). */
+.swap {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+  justify-self: start;
+  transition:
+    opacity var(--dur-header-swap) var(--ease-standard),
+    visibility 0s linear 0s;
+}
+
+.swap[data-swapped='true'] > .swapLogo,
+.swap[data-swapped='false'] > .district {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-header-swap) var(--ease-standard),
+    visibility 0s linear var(--dur-header-swap);
+}
+
+.swapLogo {
+  display: block;
+}
+
+.district {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.title {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-left: 4px;
+  overflow: hidden;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---- Desktop (≥1024) ------------------------------------------------------------------ */
+.desk {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .withDesktop {
+    border-bottom-color: var(--color-rule-light);
+  }
+
+  .withDesktop > .bar {
+    display: none;
+  }
+
+  /* Not positioned: the UserMenu panel anchors to the (sticky) header. */
+  .desk {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 100%;
+    padding: 0 var(--page-margin);
+  }
+}
+
+.logoDesk {
+  margin-right: 24px;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--size-header-desktop) - 1px);
+  color: var(--color-ink-muted);
+  font-size: var(--type-control-size);
+  line-height: var(--type-control-lh);
+  font-weight: var(--type-control-wt);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.navCurrent {
+  color: var(--color-ink);
+}
+
+/* The 3px bar sits on the header's bottom edge, over the rule. */
+.navCurrent::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--color-ink);
+}

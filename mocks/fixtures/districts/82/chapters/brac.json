@@ -1,0 +1,171 @@
+{
+  "district_id": "82",
+  "chapter": "brac",
+  "updated_at": "2026-09-26T16:25:00+06:00",
+  "glance": {
+    "staff_total": {
+      "value": 550,
+      "qualifier": "plus",
+      "as_of": "2026-09",
+      "source": "BRAC demo CSV, row 3"
+    },
+    "programme_count": {
+      "value": 12,
+      "qualifier": "exact",
+      "as_of": "2026-09",
+      "source": "BRAC demo CSV, row 3"
+    },
+    "participant_total": {
+      "value": 350000,
+      "qualifier": "approx",
+      "as_of": "2026-09",
+      "source": "BRAC demo CSV, row 3"
+    },
+    "participant_gender": {
+      "female_pct": 82,
+      "male_pct": 18,
+      "other_pct": null
+    }
+  },
+  "programmes": [
+    {
+      "programme_id": "prg_82_1",
+      "name": {
+        "bn": "মাইক্রোফাইন্যান্স",
+        "en": null
+      },
+      "sub_programmes": [
+        {
+          "bn": "দাবী",
+          "en": null
+        },
+        {
+          "bn": "প্রগতি",
+          "en": null
+        },
+        {
+          "bn": "BCUP",
+          "en": null
+        }
+      ],
+      "participants": null,
+      "areas_covered": [
+        "30820007",
+        "30820029",
+        "30820047",
+        "30820073",
+        "30820076"
+      ],
+      "image": null,
+      "order": 1
+    },
+    {
+      "programme_id": "prg_82_2",
+      "name": {
+        "bn": "ব্র্যাক স্বাস্থ্য কর্মসূচি",
+        "en": null
+      },
+      "sub_programmes": [
+        {
+          "bn": "যক্ষ্মা নিয়ন্ত্রণ",
+          "en": null
+        }
+      ],
+      "participants": null,
+      "areas_covered": null,
+      "image": null,
+      "order": 2
+    }
+  ],
+  "documents": {
+    "latest": [
+      {
+        "id": "doc_82_2024_district",
+        "title": {
+          "bn": "রাজবাড়ী বার্ষিক প্রতিবেদন ২০২৪",
+          "en": null
+        },
+        "scope": "district",
+        "year": 2024,
+        "language": "bn",
+        "file": {
+          "url": "/mock-media/docs/doc_82_2024_district.pdf",
+          "mime": "application/pdf",
+          "bytes": 1,
+          "pages": null
+        },
+        "access": "public",
+        "district_id": "82",
+        "division_id": "30"
+      },
+      {
+        "id": "doc_82_2024_division",
+        "title": {
+          "bn": "ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৪",
+          "en": null
+        },
+        "scope": "division",
+        "year": 2024,
+        "language": "bn",
+        "file": {
+          "url": "/mock-media/docs/doc_82_2024_division.pdf",
+          "mime": "application/pdf",
+          "bytes": 1,
+          "pages": null
+        },
+        "access": "public",
+        "district_id": null,
+        "division_id": "30"
+      },
+      {
+        "id": "doc_82_2023_division",
+        "title": {
+          "bn": "ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৩",
+          "en": null
+        },
+        "scope": "division",
+        "year": 2023,
+        "language": "bn",
+        "file": {
+          "url": "/mock-media/docs/doc_82_2023_division.pdf",
+          "mime": "application/pdf",
+          "bytes": 1,
+          "pages": null
+        },
+        "access": "public",
+        "district_id": null,
+        "division_id": "30"
+      }
+    ],
+    "total": 3
+  },
+  "awards": {
+    "latest": [
+      {
+        "id": "awd_82_2026_1",
+        "year": 2026,
+        "name": {
+          "bn": "মো. আব্দুল মতিন",
+          "en": null
+        },
+        "photo": null,
+        "designation": {
+          "bn": "এলাকা ব্যবস্থাপক",
+          "en": null
+        },
+        "programme": {
+          "bn": "মাইক্রোফাইন্যান্স (দাবি)",
+          "en": null
+        },
+        "posting": {
+          "upazila_id": "50100081",
+          "district_id": "10"
+        },
+        "tenure_years": 22,
+        "quote": null,
+        "bio_short": null
+      }
+    ],
+    "total": 1
+  }
+}

@@ -1,0 +1,226 @@
+# The review queue for Rajbari (82), following the contribute examples: submission
+# sub_01HZX3 (office 463) and learning post lrn_01HZY8. People are the fictional personas of
+# examples/me.yaml. Versions: 1 submitted → 2 claimed → 3 returned (examples/contribute.yaml).
+
+review-page:
+  summary: Two pending items, oldest first
+  value:
+    items:
+      - id: rvw_01HZY8
+        subject_type: learning_post
+        subject_id: lrn_01HZY8
+        status: submitted
+        district_id: '82'
+        section: null
+        kind: null
+        excerpt: 'নমুনা লেখা: কী ঘটেছিল এবং কী শিখলাম।'
+        submitter: { user_id: usr_staff_demo, name: নমুনা কর্মী, pin: '100245' }
+        attachment_count: 0
+        photo_consent: null
+        created_at: '2026-10-20T17:30:00+06:00'
+        overdue: false
+        assignee: null
+        version: 1
+      - id: rvw_01HZX3
+        subject_type: submission
+        subject_id: sub_01HZX3
+        status: submitted
+        district_id: '82'
+        section: offices
+        kind: office_update
+        excerpt: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই।'
+        submitter: { user_id: usr_staff_demo, name: নমুনা কর্মী, pin: '100245' }
+        attachment_count: 1
+        photo_consent: true
+        created_at: '2026-10-21T10:02:00+06:00'
+        overdue: false
+        assignee: null
+        version: 1
+    next_cursor: null
+    total: 2
+
+claim:
+  summary: Claim at the version the queue showed
+  value: { version: 1 }
+
+review-item-submission:
+  summary: A submission, claimed by the district editor
+  value:
+    subject_type: submission
+    summary:
+      id: rvw_01HZX3
+      subject_type: submission
+      subject_id: sub_01HZX3
+      status: in_review
+      district_id: '82'
+      section: offices
+      kind: office_update
+      excerpt: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই।'
+      submitter: { user_id: usr_staff_demo, name: নমুনা কর্মী, pin: '100245' }
+      attachment_count: 1
+      photo_consent: true
+      created_at: '2026-10-21T10:02:00+06:00'
+      overdue: false
+      assignee: { user_id: usr_editor_demo, name: নমুনা জেলা সম্পাদক }
+      version: 2
+    history:
+      - at: '2026-10-21T10:02:00+06:00'
+        actor: { user_id: usr_staff_demo, name: নমুনা কর্মী }
+        action: submitted
+        note: null
+      - at: '2026-10-22T08:50:00+06:00'
+        actor: { user_id: usr_editor_demo, name: নমুনা জেলা সম্পাদক }
+        action: claimed
+        note: null
+    submission:
+      id: sub_01HZX3
+      reference: RJB-2026-0042
+      kind: office_update
+      district_id: '82'
+      section: offices
+      target_ref: ofc_3082_0463
+      details: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই। সাইনবোর্ডের ছবি সংযুক্ত করা হলো।'
+      source_url: null
+      attachments:
+        - file_id: fil_7Q2xK9
+          name: signboard.jpg
+          mime: image/jpeg
+          bytes: 1048576
+          preview_url: 'https://media.example.org/pending/fil_7Q2xK9/480.jpg?sig=SAMPLE'
+      photo_consent: true
+      submitter:
+        user_id: usr_staff_demo
+        name: নমুনা কর্মী
+        pin: '100245'
+        programme: মাইক্রোফাইন্যান্স
+        email: sample.staff@example.org
+      status: in_review
+      reviewer_note: null
+      reason_code: null
+      created_at: '2026-10-21T10:02:00+06:00'
+      updated_at: '2026-10-22T08:50:00+06:00'
+      decided_at: null
+      decided_by: null
+      version: 2
+
+review-item-learning:
+  summary: A learning post waiting in the queue
+  value:
+    subject_type: learning_post
+    summary:
+      id: rvw_01HZY8
+      subject_type: learning_post
+      subject_id: lrn_01HZY8
+      status: submitted
+      district_id: '82'
+      section: null
+      kind: null
+      excerpt: 'নমুনা লেখা: কী ঘটেছিল এবং কী শিখলাম।'
+      submitter: { user_id: usr_staff_demo, name: নমুনা কর্মী, pin: '100245' }
+      attachment_count: 0
+      photo_consent: null
+      created_at: '2026-10-20T17:30:00+06:00'
+      overdue: false
+      assignee: null
+      version: 1
+    history:
+      - at: '2026-10-20T17:30:00+06:00'
+        actor: { user_id: usr_staff_demo, name: নমুনা কর্মী }
+        action: submitted
+        note: null
+    learning_post:
+      id: lrn_01HZY8
+      author: { user_id: usr_staff_demo, name: নমুনা কর্মী }
+      district_id: '82'
+      title: 'নমুনা: চরাঞ্চলে উঠান বৈঠক'
+      body: 'নমুনা লেখা: কী ঘটেছিল এবং কী শিখলাম।'
+      lang: bn
+      photos: []
+      photo_consent: false
+      visibility: public_after_review
+      status: submitted
+      reviewer_note: null
+      reason_code: null
+      created_at: '2026-10-20T17:30:00+06:00'
+      updated_at: '2026-10-20T17:30:00+06:00'
+      decided_at: null
+      version: 1
+
+decision-approve:
+  summary: Approve (an editor then changes the content in the CMS)
+  value: { action: approve, version: 2 }
+
+decision-return:
+  summary: Return for changes (a note is required)
+  value:
+    action: return
+    note: 'নমুনা মন্তব্য: ছবিতে নম্বরটি পড়া যাচ্ছে না, নম্বরটি লিখে দিন।'
+    version: 2
+
+decision-reject:
+  summary: Reject with a reason from the list
+  value: { action: reject, reason_code: duplicate, version: 2 }
+
+review-item-returned:
+  summary: After returning it to the submitter
+  value:
+    subject_type: submission
+    summary:
+      id: rvw_01HZX3
+      subject_type: submission
+      subject_id: sub_01HZX3
+      status: returned
+      district_id: '82'
+      section: offices
+      kind: office_update
+      excerpt: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই।'
+      submitter: { user_id: usr_staff_demo, name: নমুনা কর্মী, pin: '100245' }
+      attachment_count: 1
+      photo_consent: true
+      created_at: '2026-10-21T10:02:00+06:00'
+      overdue: false
+      assignee: { user_id: usr_editor_demo, name: নমুনা জেলা সম্পাদক }
+      version: 3
+    history:
+      - at: '2026-10-21T10:02:00+06:00'
+        actor: { user_id: usr_staff_demo, name: নমুনা কর্মী }
+        action: submitted
+        note: null
+      - at: '2026-10-22T08:50:00+06:00'
+        actor: { user_id: usr_editor_demo, name: নমুনা জেলা সম্পাদক }
+        action: claimed
+        note: null
+      - at: '2026-10-22T09:15:00+06:00'
+        actor: { user_id: usr_editor_demo, name: নমুনা জেলা সম্পাদক }
+        action: returned
+        note: 'নমুনা মন্তব্য: ছবিতে নম্বরটি পড়া যাচ্ছে না, নম্বরটি লিখে দিন।'
+    submission:
+      id: sub_01HZX3
+      reference: RJB-2026-0042
+      kind: office_update
+      district_id: '82'
+      section: offices
+      target_ref: ofc_3082_0463
+      details: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই। সাইনবোর্ডের ছবি সংযুক্ত করা হলো।'
+      source_url: null
+      attachments:
+        - file_id: fil_7Q2xK9
+          name: signboard.jpg
+          mime: image/jpeg
+          bytes: 1048576
+          preview_url: null
+      photo_consent: true
+      submitter:
+        user_id: usr_staff_demo
+        name: নমুনা কর্মী
+        pin: '100245'
+        programme: মাইক্রোফাইন্যান্স
+        email: sample.staff@example.org
+      status: returned
+      reviewer_note: 'নমুনা মন্তব্য: ছবিতে নম্বরটি পড়া যাচ্ছে না, নম্বরটি লিখে দিন।'
+      reason_code: null
+      created_at: '2026-10-21T10:02:00+06:00'
+      updated_at: '2026-10-22T09:15:00+06:00'
+      decided_at: '2026-10-22T09:15:00+06:00'
+      decided_by: { user_id: usr_editor_demo, name: নমুনা জেলা সম্পাদক }
+      version: 3

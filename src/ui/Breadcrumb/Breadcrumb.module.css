@@ -1,0 +1,38 @@
+/* Breadcrumb (DESIGN-SPEC §4.6). */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sep {
+  margin: 0 8px;
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a.crumb:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.current {
+  color: var(--color-ink);
+}

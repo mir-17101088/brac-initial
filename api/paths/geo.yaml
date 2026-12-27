@@ -1,0 +1,100 @@
+# Map geometry and the search index (CR-2). Static files from the data pipeline, served
+# behind SSO on the API origin because they carry office names and positions.
+
+geo-national:
+  get:
+    tags: [geo]
+    operationId: getGeoNational
+    summary: The national map (64 district outlines, label points, branch counts)
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/geo.yaml#/GeoNational' }
+            examples:
+              excerpt: { $ref: '../examples/geo.yaml#/geo-national' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+geo-district:
+  parameters:
+    - $ref: '../openapi.yaml#/components/parameters/DistrictIdPath'
+  get:
+    tags: [geo]
+    operationId: getGeoDistrict
+    summary: One district's map (outline, upazilas, neighbouring context, office points)
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/geo.yaml#/GeoDistrict' }
+            examples:
+              rajbari-excerpt: { $ref: '../examples/geo.yaml#/geo-district-rajbari' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+geo-upazilas:
+  parameters:
+    - $ref: '../openapi.yaml#/components/parameters/DistrictIdPath'
+  get:
+    tags: [geo]
+    operationId: getGeoUpazilaDetail
+    summary: Finer upazila polygons for a district (the upazila zoom level)
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/geo.yaml#/GeoUpazilaDetail' }
+            examples:
+              rajbari-excerpt: { $ref: '../examples/geo.yaml#/geo-upazilas-rajbari' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+search-index:
+  get:
+    tags: [geo]
+    operationId: getSearchIndex
+    summary: The search index (every district, upazila and office)
+    description: >-
+      Loaded on the first focus of search and kept for offline use (CacheFirst on a
+      versioned URL). The client adds `v` so a new index gets a new URL.
+    parameters:
+      - name: v
+        in: query
+        required: false
+        description: >-
+          Cache key only: the client sends AdminAreas.updated_at. The server ignores the value
+          and always returns the current index.
+        schema: { type: string, minLength: 1, maxLength: 64 }
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/geo.yaml#/SearchIndex' }
+            examples:
+              excerpt: { $ref: '../examples/geo.yaml#/search-index' }
+      '400': { $ref: '../openapi.yaml#/components/responses/BadRequest' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }

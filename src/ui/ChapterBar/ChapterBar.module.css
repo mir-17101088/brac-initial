@@ -1,0 +1,185 @@
+/* ChapterBar (DESIGN-SPEC §4.5, Jatra §10.6): sticky under the header (F9 sets
+   --chapterbar-top to 0 while the header hides), surface ground, 1px rule-light on top, 56px
+   items (64 desktop) + the 4px route bar. Mobile: active item flex 1 (12px square + name
+   14/600, 15 from 360px), collapsed 44×56 with a 32px field square + numeral 22/700/wdth 90.
+   The 3px indicator (ink, white in dark) sits 4px above the route bar. Fits 320px with five
+   chapters: 4×44 + the active item. */
+.bar {
+  position: sticky;
+  top: var(--chapterbar-top, var(--size-header));
+  z-index: 15;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-rule-light);
+}
+
+.list {
+  display: flex;
+  min-width: 0;
+}
+
+.item {
+  position: relative;
+  display: flex;
+}
+
+.itemOn {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.itemOff {
+  flex: 0 0 44px;
+}
+
+.link {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--size-chapterbar);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.itemOn .link {
+  padding: 0 var(--space-1);
+}
+
+.itemOff .link {
+  justify-content: center;
+}
+
+.square {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  background: var(--sq-field);
+  color: var(--sq-text);
+}
+
+.itemOff .square {
+  width: 32px;
+  height: 32px;
+}
+
+.numeral {
+  font-family: var(--font-display);
+  font-size: var(--type-numeral-size);
+  line-height: var(--type-numeral-lh);
+  font-weight: var(--type-numeral-wt);
+  font-stretch: var(--type-numeral-wdth);
+}
+
+.name {
+  min-width: 0;
+  font-size: var(--type-label-size);
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.itemOff .name {
+  display: none;
+}
+
+.indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-0-5);
+  height: 3px;
+  background: var(--color-ink);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.fDistrict {
+  --sq-field: var(--chapter-district);
+  --sq-text: var(--chapter-district-text);
+}
+
+.fBrac {
+  --sq-field: var(--chapter-brac);
+  --sq-text: var(--chapter-brac-text);
+}
+
+.fContext {
+  --sq-field: var(--chapter-context);
+  --sq-text: var(--chapter-context-text);
+}
+
+.fVisit {
+  --sq-field: var(--chapter-visit);
+  --sq-text: var(--chapter-visit-text);
+}
+
+.fYou {
+  --sq-field: var(--chapter-you);
+  --sq-text: var(--chapter-you-text);
+}
+
+@media (min-width: 360px) {
+  .itemOn .link {
+    padding: 0 var(--space-1-5);
+  }
+
+  .name {
+    font-size: var(--type-chip-size);
+  }
+}
+
+/* Desktop: every chapter full (12px square + name 16/1.25), inactive names ink-muted; the
+   row carries the page margin, the route bar stays full width. */
+@media (min-width: 1024px) {
+  .list {
+    padding: 0 var(--page-margin);
+  }
+
+  .itemOn,
+  .itemOff {
+    flex: 0 0 auto;
+  }
+
+  .itemOn .link,
+  .itemOff .link {
+    justify-content: flex-start;
+    padding: 0 var(--space-2);
+  }
+
+  .itemOff .square {
+    width: 12px;
+    height: 12px;
+  }
+
+  .itemOff .numeral {
+    display: none;
+  }
+
+  .name,
+  .itemOff .name {
+    display: block;
+    font-size: var(--type-control-size);
+    line-height: var(--type-control-lh);
+    font-weight: var(--type-control-wt);
+  }
+
+  .itemOff .link {
+    color: var(--color-ink-muted);
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .itemOff .link:hover {
+    color: var(--color-ink);
+  }
+
+  .itemOff .link:hover .name {
+    text-decoration: underline;
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    text-underline-offset: 4px;
+  }
+}

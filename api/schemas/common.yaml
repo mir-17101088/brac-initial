@@ -1,0 +1,380 @@
+# Shared building blocks. Conventions: docs/handoff/API-CONTRACT.md §2.
+# Lengths are Unicode code points (JSON Schema maxLength counts code points), the same
+# limit for bn and en. Every response key is always present: null = "not supplied yet".
+
+# ---- Identifiers ------------------------------------------------------------------------
+DivisionId:
+  description: 2-digit BBS division code ("30" = Dhaka).
+  type: string
+  pattern: '^[0-9]{2}$'
+DistrictId:
+  description: 2-digit BBS district code ("82" = Rajbari; characters 3–4 of the upazila GeoCode).
+  type: string
+  pattern: '^[0-9]{2}$'
+UpazilaId:
+  description: 8-digit upazila.json GeoCode ("30820076" = Rajbari Sadar).
+  type: string
+  pattern: '^[0-9]{8}$'
+Slug:
+  description: >-
+    Lower-case ASCII district or upazila slug ("rajbari", "rajbari-sadar"). Old district
+    spellings live in `aliases`.
+  type: string
+  pattern: '^[a-z][a-z0-9-]{1,31}$'
+Id:
+  description: Opaque server id. Treat as a string; never parse it.
+  type: string
+  minLength: 1
+  maxLength: 64
+  pattern: '^[A-Za-z0-9_-]+$'
+OfficeId:
+  description: Surrogate office id from the KML import (AR-18). Opaque.
+  type: string
+  minLength: 1
+  maxLength: 64
+  pattern: '^[A-Za-z0-9_-]+$'
+
+# ---- Scalars ------------------------------------------------------------------------------
+DateTime:
+  description: ISO 8601 date-time with offset, e.g. "2026-10-20T09:30:00+06:00".
+  type: string
+  format: date-time
+Date:
+  description: ISO 8601 calendar date, e.g. "2026-10-20".
+  type: string
+  format: date
+YearMonth:
+  description: '"YYYY-MM", the month a figure refers to.'
+  type: string
+  pattern: '^[0-9]{4}-(0[1-9]|1[0-2])$'
+HttpsUrl:
+  description: Absolute https URL for links shown to readers. The client drops anything else (safeUrl).
+  type: string
+  format: uri
+  maxLength: 2048
+  pattern: '^https://'
+MediaUrl:
+  description: >-
+    Image, video or file URL that must load in a plain <img> or <a download> with no
+    Authorization header: signed (stable per variant) or cookie-authenticated on MEDIA_ORIGIN.
+    Production sends absolute https URLs; the mock server may send same-origin paths.
+  type: string
+  format: uri-reference
+  maxLength: 2048
+Phone:
+  description: 'E.164 (AR-05). tel: links and their labels are generated from this one value.'
+  type: string
+  pattern: '^\+[1-9][0-9]{6,14}$'
+HexColor:
+  type: string
+  pattern: '^#[0-9A-F]{6}$'
+Lang:
+  type: string
+  enum: [bn, en]
+
+# ---- Localised text -------------------------------------------------------------------------
+LText:
+  description: >-
+    Localised plain text. `bn` is required for published content; `en` is null until
+    translated, and the client then shows the Bangla text marked lang="bn" (D15).
+    Fields use a length-capped variant (LText16 = at most 16 code points per language).
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 4000 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 4000 }
+LText7:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 7 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 7 }
+LText16:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 16 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 16 }
+LText18:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 18 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 18 }
+LText20:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 20 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 20 }
+LText24:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 24 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 24 }
+LText30:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 30 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 30 }
+LText32:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 32 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 32 }
+LText40:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 40 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 40 }
+LTextPending40:
+  description: >-
+    LText40 whose Bangla may still be missing (CR-1). For names imported from English-only
+    sources: the KML's office and union names, and upazila names the pipeline could not mine
+    from the KML addresses. `bn` is null until BRAC supplies it. The server sends at least
+    one language. The client shows the English marked lang="en" in the Bangla UI.
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: [string, 'null'], minLength: 1, maxLength: 40 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 40 }
+LText50:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 50 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 50 }
+LText60:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 60 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 60 }
+LText70:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 70 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 70 }
+LText80:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 80 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 80 }
+LText120:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 120 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 120 }
+LText140:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 140 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 140 }
+LText200:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 200 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 200 }
+LText220:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 220 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 220 }
+LText250:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 250 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 250 }
+LText400:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 400 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 400 }
+LText450:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 450 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 450 }
+LRich:
+  description: >-
+    Localised rich text: HTML in the allowed subset (p h3 h4 ul ol li strong em blockquote
+    figure figcaption img a). Sanitised on save by the server and again by ui/RichText.
+    img src only from MEDIA_ORIGIN; a href only https:, mailto: or tel:. Length counts the
+    HTML source. Default cap 20000 is proposed (blog body); bios use LRich4000.
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 20000 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 20000 }
+LRich4000:
+  type: object
+  additionalProperties: false
+  required: [bn, en]
+  properties:
+    bn: { type: string, minLength: 1, maxLength: 4000 }
+    en: { type: [string, 'null'], minLength: 1, maxLength: 4000 }
+
+# ---- Figures, places, images ----------------------------------------------------------------
+Metric:
+  description: >-
+    A sourced figure. Numbers come raw (Latin digits, no separators); the client formats them
+    (Bangla digits, lakh grouping). "approx" renders "প্রায়"/"~", "plus" renders "+" (৫৫০+).
+  type: object
+  additionalProperties: false
+  required: [value, qualifier, as_of, source]
+  properties:
+    value: { type: number, minimum: 0 }
+    qualifier: { type: string, enum: [exact, approx, plus] }
+    as_of: { $ref: '#/YearMonth' }
+    source: { type: string, minLength: 1, maxLength: 120 }
+GeoPoint:
+  description: >-
+    WGS84, 6 decimal places. Bounds are Bangladesh's bounding box with a margin, to catch
+    swapped coordinates.
+  type: object
+  additionalProperties: false
+  required: [lat, lon]
+  properties:
+    lat: { type: number, minimum: 20.3, maximum: 26.8 }
+    lon: { type: number, minimum: 87.9, maximum: 92.8 }
+ImageVariant:
+  type: object
+  additionalProperties: false
+  required: [w, format, url]
+  properties:
+    w:
+      description: Rendered width in px. Widths above the source width are skipped.
+      type: integer
+      enum: [360, 480, 800, 1200, 1680]
+    format: { type: string, enum: [avif, webp, jpeg] }
+    url: { $ref: '#/MediaUrl' }
+Image:
+  description: >-
+    A published image. Source photos are at least 4000×3000 (brand). The server generates
+    widths 360, 480, 800, 1200 and 1680 in AVIF, WebP and JPEG. `width`/`height` are the
+    source's intrinsic size (for the aspect ratio); `focal` drives object-position for every
+    crop; `dominant_color` paints the box before the photo loads. `consent_on_file` is true
+    only when consent from the people shown is recorded; the server must not publish an
+    image of people without it.
+  type: object
+  additionalProperties: false
+  required: [id, width, height, alt, credit, focal, dominant_color, consent_on_file, variants]
+  properties:
+    id: { $ref: '#/Id' }
+    width: { type: integer, minimum: 1, maximum: 20000 }
+    height: { type: integer, minimum: 1, maximum: 20000 }
+    alt: { $ref: '#/LText200' }
+    credit: { type: [string, 'null'], minLength: 1, maxLength: 80 }
+    focal:
+      type: object
+      additionalProperties: false
+      required: [x, y]
+      properties:
+        x: { type: number, minimum: 0, maximum: 1 }
+        y: { type: number, minimum: 0, maximum: 1 }
+    dominant_color: { $ref: '#/HexColor' }
+    consent_on_file: { type: boolean }
+    variants:
+      type: array
+      minItems: 1
+      maxItems: 15
+      items: { $ref: '#/ImageVariant' }
+
+# ---- Errors (RFC 9457) --------------------------------------------------------------------
+FieldError:
+  type: object
+  additionalProperties: false
+  required: [field, code, message]
+  properties:
+    field:
+      description: >-
+        Path of the request field in dotted form with array indexes, matching the form field
+        names the client registers ("details", "attachments.0", "intro.body.bn").
+      type: string
+      minLength: 1
+      maxLength: 120
+    code:
+      type: string
+      enum:
+        - required
+        - too_short
+        - too_long
+        - too_many
+        - invalid_format
+        - invalid_url
+        - invalid_value
+        - not_found
+        - upload_not_ready
+        - consent_required
+    message: { $ref: '#/LText200' }
+Problem:
+  description: >-
+    RFC 9457 problem details (application/problem+json) plus `code`, `request_id` and, for
+    422, field `errors`. The client maps `code` through api/errors.yaml; `message` overrides
+    the table's default message when the server has something more specific.
+  type: object
+  additionalProperties: false
+  required: [type, title, status, code, request_id]
+  properties:
+    type:
+      description: URI for the error type; "about:blank" is fine.
+      type: string
+      format: uri-reference
+      maxLength: 200
+    title: { type: string, minLength: 1, maxLength: 200 }
+    status: { type: integer, minimum: 400, maximum: 599 }
+    detail:
+      description: Developer-facing detail. Never PII; the client never shows it.
+      type: string
+      maxLength: 1000
+    instance: { type: string, format: uri-reference, maxLength: 500 }
+    code: { $ref: '../errors.yaml#/ErrorCode' }
+    message: { $ref: '#/LText200' }
+    errors:
+      type: array
+      maxItems: 50
+      items: { $ref: '#/FieldError' }
+    retry_after:
+      description: Seconds; mirrors the Retry-After header on 429 and 503.
+      type: integer
+      minimum: 0
+    request_id:
+      description: Echo of the X-Request-Id request header (or one the server generated).
+      type: string
+      minLength: 1
+      maxLength: 64

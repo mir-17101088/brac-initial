@@ -1,0 +1,250 @@
+{
+  "district_id": "82",
+  "chapter": "context",
+  "updated_at": "2026-09-26T16:25:00+06:00",
+  "risk": {
+    "narrative": {
+      "bn": "পদ্মার ভাঙনে গোয়ালন্দ ও পাংশার চরাঞ্চলের বসতভিটা ও ফসলি জমি বিলীন হওয়ার প্রবণতা সবচেয়ে বেশি। আপৎকালীন ঝুঁকি মোকাবিলায় ব্র্যাকের স্থানীয় কর্মীরা সার্বক্ষণিক প্রস্তুত থাকেন।",
+      "en": null
+    },
+    "hazards": [
+      {
+        "type": "river_erosion",
+        "name": {
+          "bn": "নদীভাঙন",
+          "en": null
+        },
+        "qualifier": {
+          "bn": "পদ্মা ও গড়াই",
+          "en": null
+        },
+        "level": 4,
+        "months": null,
+        "affected_upazila_ids": [
+          "30820029",
+          "30820073"
+        ],
+        "verified": true,
+        "source": "BRAC demo CSV, row 7"
+      },
+      {
+        "type": "flood",
+        "name": {
+          "bn": "মৌসুমি বন্যা",
+          "en": null
+        },
+        "qualifier": null,
+        "level": 3,
+        "months": null,
+        "affected_upazila_ids": null,
+        "verified": true,
+        "source": "BRAC demo CSV, row 7"
+      },
+      {
+        "type": "nor_wester_storm",
+        "name": {
+          "bn": "কালবৈশাখী ও আকস্মিক ঝড়",
+          "en": null
+        },
+        "qualifier": null,
+        "level": 2,
+        "months": null,
+        "affected_upazila_ids": null,
+        "verified": true,
+        "source": "BRAC demo CSV, row 7"
+      },
+      {
+        "type": "cold_wave",
+        "name": {
+          "bn": "শীতকালীন শৈত্যপ্রবাহ",
+          "en": null
+        },
+        "qualifier": null,
+        "level": 2,
+        "months": null,
+        "affected_upazila_ids": null,
+        "verified": true,
+        "source": "BRAC demo CSV, row 7"
+      }
+    ]
+  },
+  "institutions": [
+    {
+      "institution_id": "ins_82_1",
+      "name": {
+        "bn": "রাজবাড়ী সরকারি কলেজ",
+        "en": null
+      },
+      "category": "higher_education",
+      "type_label": {
+        "bn": "উচ্চ শিক্ষা • জাতীয় বিশ্ববিদ্যালয়",
+        "en": null
+      },
+      "description": {
+        "bn": "জেলার উচ্চশিক্ষার প্রধান ও ঐতিহ্যবাহী সরকারি বিদ্যাপীঠ",
+        "en": null
+      },
+      "photo": null,
+      "location": null,
+      "url": null,
+      "order": 1
+    },
+    {
+      "institution_id": "ins_82_2",
+      "name": {
+        "bn": "রাজবাড়ী সরকারি উচ্চ বিদ্যালয় (বালক/বালিকা)",
+        "en": null
+      },
+      "category": "secondary_education",
+      "type_label": {
+        "bn": "মাধ্যমিক ও উচ্চ মাধ্যমিক",
+        "en": null
+      },
+      "description": {
+        "bn": "রাজবাড়ী শহরের কেন্দ্রস্থলে অবস্থিত শীর্ষস্থানীয় ফলাফলধারী স্কুল",
+        "en": null
+      },
+      "photo": null,
+      "location": null,
+      "url": null,
+      "order": 2
+    },
+    {
+      "institution_id": "ins_82_3",
+      "name": {
+        "bn": "রাজবাড়ী টেকনিক্যাল ট্রেনিং সেন্টার (TTC)",
+        "en": null
+      },
+      "category": "technical",
+      "type_label": {
+        "bn": "কারিগরি ও দক্ষতা উন্নয়ন",
+        "en": null
+      },
+      "description": {
+        "bn": "যুব ও নারীদের বিভিন্ন ট্রেডে প্রশিক্ষণ ও বৈদেশিক কর্মসংস্থান উপযোগী কেন্দ্র",
+        "en": null
+      },
+      "photo": null,
+      "location": null,
+      "url": null,
+      "order": 3
+    }
+  ],
+  "initiatives": [
+    {
+      "initiative_id": "ini_82_1",
+      "theme": {
+        "bn": "দক্ষতা প্রশিক্ষণ",
+        "en": null
+      },
+      "description": {
+        "bn": "যুব উন্নয়ন অধিদপ্তর ও টিটিসি রাজবাড়ীর মাধ্যমে কারিগরি এবং যুব-মহিলাদের ফ্রিল্যান্সিং ও সুইং প্রশিক্ষণ।",
+        "en": null
+      },
+      "lead_agency": null,
+      "doc_link": null,
+      "order": 1
+    },
+    {
+      "initiative_id": "ini_82_2",
+      "theme": {
+        "bn": "স্বাস্থ্য অবকাঠামো",
+        "en": null
+      },
+      "description": {
+        "bn": "রাজবাড়ী সদর ২৫০ শয্যাবিশিষ্ট আধুনিক হাসপাতাল এবং পদ্মা নদী শাসন ও তীর সংরক্ষণ প্রকল্প।",
+        "en": null
+      },
+      "lead_agency": null,
+      "doc_link": null,
+      "order": 2
+    },
+    {
+      "initiative_id": "ini_82_3",
+      "theme": {
+        "bn": "সামাজিক সুরক্ষা",
+        "en": null
+      },
+      "description": {
+        "bn": "আশ্রয়ণ প্রকল্প এবং পাংশা উপজেলায় পাইলট ফ্যামিলি কার্ডের মাধ্যমে ভাতা ও খাদ্য সহায়তা।",
+        "en": null
+      },
+      "lead_agency": null,
+      "doc_link": null,
+      "order": 3
+    }
+  ],
+  "ngos": {
+    "active_count": {
+      "value": 45,
+      "qualifier": "approx",
+      "as_of": "2026-09",
+      "source": "BRAC demo CSV, row 10"
+    },
+    "organisations": [
+      {
+        "name": {
+          "bn": "আশা",
+          "en": null
+        },
+        "work_areas": null,
+        "focus_upazila_ids": null,
+        "url": null
+      },
+      {
+        "name": {
+          "bn": "বাংলাদেশ গ্রামীণ ব্যাংক",
+          "en": null
+        },
+        "work_areas": null,
+        "focus_upazila_ids": null,
+        "url": null
+      },
+      {
+        "name": {
+          "bn": "টিএমএসএস",
+          "en": null
+        },
+        "work_areas": null,
+        "focus_upazila_ids": null,
+        "url": null
+      },
+      {
+        "name": {
+          "bn": "টিআইবিএসডিসি",
+          "en": null
+        },
+        "work_areas": null,
+        "focus_upazila_ids": null,
+        "url": null
+      },
+      {
+        "name": {
+          "bn": "জাগরণী চক্র",
+          "en": null
+        },
+        "work_areas": null,
+        "focus_upazila_ids": null,
+        "url": null
+      },
+      {
+        "name": {
+          "bn": "সাজেদা ফাউন্ডেশন",
+          "en": null
+        },
+        "work_areas": null,
+        "focus_upazila_ids": null,
+        "url": null
+      },
+      {
+        "name": {
+          "bn": "মুক্তি মহিলা সমিতি",
+          "en": null
+        },
+        "work_areas": null,
+        "focus_upazila_ids": null,
+        "url": null
+      }
+    ]
+  }
+}

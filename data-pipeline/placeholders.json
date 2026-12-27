@@ -1,0 +1,3287 @@
+{
+  "v": 1,
+  "generated_by": "data-pipeline/placeholders/build.ts",
+  "summary": {
+    "district-content": {
+      "entries": 63,
+      "values": 63
+    },
+    "photo": {
+      "entries": 76,
+      "values": 76
+    },
+    "pdf": {
+      "entries": 3,
+      "values": 3
+    },
+    "url": {
+      "entries": 1,
+      "values": 1
+    },
+    "derived": {
+      "entries": 34,
+      "values": 34
+    },
+    "translation": {
+      "entries": 44,
+      "values": 4237
+    },
+    "optional": {
+      "entries": 35,
+      "values": 315
+    }
+  },
+  "entries": [
+    {
+      "path": "/districts/01",
+      "file": "districts/01.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "বাগেরহাট (Bagerhat): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/03",
+      "file": "districts/03.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "বান্দরবান (Bandarban): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/04",
+      "file": "districts/04.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "বরগুনা (Barguna): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/06",
+      "file": "districts/06.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "বরিশাল (Barishal): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/09",
+      "file": "districts/09.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "ভোলা (Bhola): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/10",
+      "file": "districts/10.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "বগুড়া (Bogura): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/12",
+      "file": "districts/12.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "ব্রাহ্মণবাড়িয়া (Brahmanbaria): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/13",
+      "file": "districts/13.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "চাঁদপুর (Chandpur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/15",
+      "file": "districts/15.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "চট্টগ্রাম (Chattogram): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/18",
+      "file": "districts/18.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "চুয়াডাঙ্গা (Chuadanga): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/19",
+      "file": "districts/19.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "কুমিল্লা (Cumilla): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/22",
+      "file": "districts/22.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "কক্সবাজার (Cox's Bazar): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/26",
+      "file": "districts/26.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "ঢাকা (Dhaka): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/27",
+      "file": "districts/27.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "দিনাজপুর (Dinajpur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/29",
+      "file": "districts/29.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "ফরিদপুর (Faridpur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/30",
+      "file": "districts/30.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "ফেনী (Feni): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/32",
+      "file": "districts/32.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "গাইবান্ধা (Gaibandha): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/33",
+      "file": "districts/33.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "গাজীপুর (Gazipur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/35",
+      "file": "districts/35.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "গোপালগঞ্জ (Gopalganj): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/36",
+      "file": "districts/36.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "হবিগঞ্জ (Habiganj): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/38",
+      "file": "districts/38.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "জয়পুরহাট (Joypurhat): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/39",
+      "file": "districts/39.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "জামালপুর (Jamalpur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/41",
+      "file": "districts/41.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "যশোর (Jashore): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/42",
+      "file": "districts/42.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "ঝালকাঠি (Jhalokati): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/44",
+      "file": "districts/44.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "ঝিনাইদহ (Jhenaidah): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/46",
+      "file": "districts/46.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "খাগড়াছড়ি (Khagrachhari): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/47",
+      "file": "districts/47.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "খুলনা (Khulna): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/48",
+      "file": "districts/48.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "কিশোরগঞ্জ (Kishoreganj): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/49",
+      "file": "districts/49.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "কুড়িগ্রাম (Kurigram): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/50",
+      "file": "districts/50.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "কুষ্টিয়া (Kushtia): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/51",
+      "file": "districts/51.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "লক্ষ্মীপুর (Lakshmipur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/52",
+      "file": "districts/52.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "লালমনিরহাট (Lalmonirhat): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/54",
+      "file": "districts/54.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "মাদারীপুর (Madaripur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/55",
+      "file": "districts/55.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "মাগুরা (Magura): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/56",
+      "file": "districts/56.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "মানিকগঞ্জ (Manikganj): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/57",
+      "file": "districts/57.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "মেহেরপুর (Meherpur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/58",
+      "file": "districts/58.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "মৌলভীবাজার (Moulvibazar): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/59",
+      "file": "districts/59.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "মুন্সিগঞ্জ (Munshiganj): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/61",
+      "file": "districts/61.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "ময়মনসিংহ (Mymensingh): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/64",
+      "file": "districts/64.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "নওগাঁ (Naogaon): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/65",
+      "file": "districts/65.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "নড়াইল (Narail): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/67",
+      "file": "districts/67.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "নারায়ণগঞ্জ (Narayanganj): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/68",
+      "file": "districts/68.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "নরসিংদী (Narsingdi): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/69",
+      "file": "districts/69.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "নাটোর (Natore): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/70",
+      "file": "districts/70.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "চাঁপাইনবাবগঞ্জ (Chapainababganj): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/72",
+      "file": "districts/72.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "নেত্রকোনা (Netrakona): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/73",
+      "file": "districts/73.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "নীলফামারী (Nilphamari): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/75",
+      "file": "districts/75.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "নোয়াখালী (Noakhali): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/76",
+      "file": "districts/76.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "পাবনা (Pabna): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/77",
+      "file": "districts/77.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "পঞ্চগড় (Panchagarh): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/78",
+      "file": "districts/78.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "পটুয়াখালী (Patuakhali): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/79",
+      "file": "districts/79.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "পিরোজপুর (Pirojpur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/81",
+      "file": "districts/81.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "রাজশাহী (Rajshahi): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/84",
+      "file": "districts/84.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "রাংগামাটি (Rangamati): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/85",
+      "file": "districts/85.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "রংপুর (Rangpur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/86",
+      "file": "districts/86.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "শরীয়তপুর (Shariatpur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/87",
+      "file": "districts/87.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "সাতক্ষীরা (Satkhira): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/88",
+      "file": "districts/88.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "সিরাজগঞ্জ (Sirajganj): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/89",
+      "file": "districts/89.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "শেরপুর (Sherpur): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/90",
+      "file": "districts/90.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "সুনামগঞ্জ (Sunamganj): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/91",
+      "file": "districts/91.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "সিলেট (Sylhet): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/93",
+      "file": "districts/93.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "টাঙ্গাইল (Tangail): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/94",
+      "file": "districts/94.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": null,
+      "kind": "district-content",
+      "supply": "ঠাকুরগাঁও (Thakurgaon): the district's content in the demo CSV's format (rows 1–12: tagline, introduction, BRAC in the district, context, before you go), as one CSV per district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/01",
+      "file": "districts/01.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"বাগেরহাট\": sources/photos/hero_01.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_01.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_01.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/03",
+      "file": "districts/03.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"বান্দরবান\": sources/photos/hero_03.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_03.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_03.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/04",
+      "file": "districts/04.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"বরগুনা\": sources/photos/hero_04.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_04.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_04.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/06",
+      "file": "districts/06.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"বরিশাল\": sources/photos/hero_06.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_06.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_06.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/09",
+      "file": "districts/09.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"ভোলা\": sources/photos/hero_09.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_09.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_09.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/10",
+      "file": "districts/10.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"বগুড়া\": sources/photos/hero_10.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_10.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_10.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/12",
+      "file": "districts/12.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"ব্রাহ্মণবাড়িয়া\": sources/photos/hero_12.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_12.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_12.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/13",
+      "file": "districts/13.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"চাঁদপুর\": sources/photos/hero_13.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_13.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_13.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/15",
+      "file": "districts/15.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"চট্টগ্রাম\": sources/photos/hero_15.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_15.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_15.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/18",
+      "file": "districts/18.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"চুয়াডাঙ্গা\": sources/photos/hero_18.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_18.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_18.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/19",
+      "file": "districts/19.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"কুমিল্লা\": sources/photos/hero_19.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_19.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_19.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/22",
+      "file": "districts/22.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"কক্সবাজার\": sources/photos/hero_22.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_22.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_22.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/26",
+      "file": "districts/26.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"ঢাকা\": sources/photos/hero_26.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_26.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_26.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/27",
+      "file": "districts/27.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"দিনাজপুর\": sources/photos/hero_27.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_27.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_27.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/29",
+      "file": "districts/29.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"ফরিদপুর\": sources/photos/hero_29.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_29.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_29.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/30",
+      "file": "districts/30.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"ফেনী\": sources/photos/hero_30.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_30.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_30.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/32",
+      "file": "districts/32.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"গাইবান্ধা\": sources/photos/hero_32.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_32.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_32.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/33",
+      "file": "districts/33.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"গাজীপুর\": sources/photos/hero_33.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_33.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_33.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/35",
+      "file": "districts/35.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"গোপালগঞ্জ\": sources/photos/hero_35.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_35.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_35.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/36",
+      "file": "districts/36.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"হবিগঞ্জ\": sources/photos/hero_36.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_36.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_36.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/38",
+      "file": "districts/38.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"জয়পুরহাট\": sources/photos/hero_38.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_38.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_38.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/39",
+      "file": "districts/39.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"জামালপুর\": sources/photos/hero_39.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_39.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_39.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/41",
+      "file": "districts/41.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"যশোর\": sources/photos/hero_41.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_41.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_41.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/42",
+      "file": "districts/42.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"ঝালকাঠি\": sources/photos/hero_42.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_42.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_42.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/44",
+      "file": "districts/44.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"ঝিনাইদহ\": sources/photos/hero_44.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_44.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_44.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/46",
+      "file": "districts/46.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"খাগড়াছড়ি\": sources/photos/hero_46.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_46.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_46.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/47",
+      "file": "districts/47.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"খুলনা\": sources/photos/hero_47.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_47.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_47.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/48",
+      "file": "districts/48.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"কিশোরগঞ্জ\": sources/photos/hero_48.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_48.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_48.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/49",
+      "file": "districts/49.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"কুড়িগ্রাম\": sources/photos/hero_49.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_49.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_49.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/50",
+      "file": "districts/50.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"কুষ্টিয়া\": sources/photos/hero_50.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_50.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_50.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/51",
+      "file": "districts/51.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"লক্ষ্মীপুর\": sources/photos/hero_51.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_51.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_51.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/52",
+      "file": "districts/52.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"লালমনিরহাট\": sources/photos/hero_52.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_52.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_52.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/54",
+      "file": "districts/54.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"মাদারীপুর\": sources/photos/hero_54.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_54.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_54.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/55",
+      "file": "districts/55.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"মাগুরা\": sources/photos/hero_55.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_55.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_55.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/56",
+      "file": "districts/56.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"মানিকগঞ্জ\": sources/photos/hero_56.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_56.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_56.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/57",
+      "file": "districts/57.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"মেহেরপুর\": sources/photos/hero_57.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_57.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_57.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/58",
+      "file": "districts/58.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"মৌলভীবাজার\": sources/photos/hero_58.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_58.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_58.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/59",
+      "file": "districts/59.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"মুন্সিগঞ্জ\": sources/photos/hero_59.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_59.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_59.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/61",
+      "file": "districts/61.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"ময়মনসিংহ\": sources/photos/hero_61.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_61.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_61.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/64",
+      "file": "districts/64.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"নওগাঁ\": sources/photos/hero_64.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_64.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_64.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/65",
+      "file": "districts/65.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"নড়াইল\": sources/photos/hero_65.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_65.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_65.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/67",
+      "file": "districts/67.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"নারায়ণগঞ্জ\": sources/photos/hero_67.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_67.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_67.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/68",
+      "file": "districts/68.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"নরসিংদী\": sources/photos/hero_68.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_68.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_68.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/69",
+      "file": "districts/69.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"নাটোর\": sources/photos/hero_69.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_69.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_69.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/70",
+      "file": "districts/70.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"চাঁপাইনবাবগঞ্জ\": sources/photos/hero_70.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_70.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_70.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/72",
+      "file": "districts/72.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"নেত্রকোনা\": sources/photos/hero_72.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_72.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_72.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/73",
+      "file": "districts/73.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"নীলফামারী\": sources/photos/hero_73.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_73.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_73.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/75",
+      "file": "districts/75.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"নোয়াখালী\": sources/photos/hero_75.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_75.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_75.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/76",
+      "file": "districts/76.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"পাবনা\": sources/photos/hero_76.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_76.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_76.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/77",
+      "file": "districts/77.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"পঞ্চগড়\": sources/photos/hero_77.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_77.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_77.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/78",
+      "file": "districts/78.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"পটুয়াখালী\": sources/photos/hero_78.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_78.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_78.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/79",
+      "file": "districts/79.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"পিরোজপুর\": sources/photos/hero_79.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_79.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_79.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/81",
+      "file": "districts/81.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"রাজশাহী\": sources/photos/hero_81.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_81.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_81.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82",
+      "file": "districts/82.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"রাজবাড়ী\": sources/photos/hero_82.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_82.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_82.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/84",
+      "file": "districts/84.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"রাংগামাটি\": sources/photos/hero_84.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_84.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_84.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/85",
+      "file": "districts/85.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"রংপুর\": sources/photos/hero_85.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_85.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_85.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/86",
+      "file": "districts/86.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"শরীয়তপুর\": sources/photos/hero_86.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_86.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_86.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/87",
+      "file": "districts/87.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"সাতক্ষীরা\": sources/photos/hero_87.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_87.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_87.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/88",
+      "file": "districts/88.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"সিরাজগঞ্জ\": sources/photos/hero_88.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_88.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_88.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/89",
+      "file": "districts/89.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"শেরপুর\": sources/photos/hero_89.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_89.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_89.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/90",
+      "file": "districts/90.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"সুনামগঞ্জ\": sources/photos/hero_90.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_90.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_90.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/91",
+      "file": "districts/91.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"সিলেট\": sources/photos/hero_91.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_91.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_91.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/93",
+      "file": "districts/93.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"টাঙ্গাইল\": sources/photos/hero_93.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_93.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_93.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/94",
+      "file": "districts/94.json",
+      "pointer": "/hero_image",
+      "field": "DistrictCore.hero_image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the district hero (full-bleed 3:4 on phones, 58% width on desktop) \"ঠাকুরগাঁও\": sources/photos/hero_94.jpg (JPEG, PNG, WebP or TIFF; 3:4 crop from the focal point; at least 1680px wide, 4000×3000 originals preferred), with hero_94.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/hero_94.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/awards/latest/0/photo",
+      "field": "ChapterBrac.awards.latest[].photo",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the award winner portrait \"মো. আব্দুল মতিন\": sources/photos/awd_82_2026_1.jpg (JPEG, PNG, WebP or TIFF; 4:5 crop from the focal point; at least 1200px wide, 4000×3000 originals preferred), with awd_82_2026_1.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/awd_82_2026_1.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/programmes/0/image",
+      "field": "ChapterBrac.programmes[].image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the programme feature \"মাইক্রোফাইন্যান্স\": sources/photos/prg_82_1.jpg (JPEG, PNG, WebP or TIFF; 4:5 crop from the focal point; at least 1200px wide, 4000×3000 originals preferred), with prg_82_1.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/prg_82_1.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/programmes/1/image",
+      "field": "ChapterBrac.programmes[].image",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the programme feature \"ব্র্যাক স্বাস্থ্য কর্মসূচি\": sources/photos/prg_82_2.jpg (JPEG, PNG, WebP or TIFF; 4:5 crop from the focal point; at least 1200px wide, 4000×3000 originals preferred), with prg_82_2.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/prg_82_2.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/0/photo",
+      "field": "ChapterContext.institutions[].photo",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the institution thumbnail (96–120px) \"রাজবাড়ী সরকারি কলেজ\": sources/photos/ins_82_1.jpg (JPEG, PNG, WebP or TIFF; 1:1 crop from the focal point; at least 480px wide, 4000×3000 originals preferred), with ins_82_1.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/ins_82_1.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/1/photo",
+      "field": "ChapterContext.institutions[].photo",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the institution thumbnail (96–120px) \"রাজবাড়ী সরকারি উচ্চ বিদ্যালয় (বালক/বালিকা)\": sources/photos/ins_82_2.jpg (JPEG, PNG, WebP or TIFF; 1:1 crop from the focal point; at least 480px wide, 4000×3000 originals preferred), with ins_82_2.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/ins_82_2.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/2/photo",
+      "field": "ChapterContext.institutions[].photo",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the institution thumbnail (96–120px) \"রাজবাড়ী টেকনিক্যাল ট্রেনিং সেন্টার (TTC)\": sources/photos/ins_82_3.jpg (JPEG, PNG, WebP or TIFF; 1:1 crop from the focal point; at least 480px wide, 4000×3000 originals preferred), with ins_82_3.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/ins_82_3.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/foods/0/photo",
+      "field": "ChapterVisit.foods[].photo",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the food card \"ঐতিহ্যবাহী রাজবাড়ীর চমচম\": sources/photos/fod_82_1.jpg (JPEG, PNG, WebP or TIFF; 4:5 crop from the focal point; at least 1200px wide, 4000×3000 originals preferred), with fod_82_1.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/fod_82_1.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/0/photo",
+      "field": "ChapterVisit.places[].photo",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the place card \"মীর মশাররফ হোসেন স্মৃতি কেন্দ্র\": sources/photos/plc_82_1.jpg (JPEG, PNG, WebP or TIFF; 4:5 crop from the focal point; at least 1200px wide, 4000×3000 originals preferred), with plc_82_1.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/plc_82_1.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/1/photo",
+      "field": "ChapterVisit.places[].photo",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the place card \"গোদার বাজার পদ্মার পাড়\": sources/photos/plc_82_2.jpg (JPEG, PNG, WebP or TIFF; 4:5 crop from the focal point; at least 1200px wide, 4000×3000 originals preferred), with plc_82_2.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/plc_82_2.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/2/photo",
+      "field": "ChapterVisit.places[].photo",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the place card \"জোড় বাংলা মন্দির ও নীলকুঠি\": sources/photos/plc_82_3.jpg (JPEG, PNG, WebP or TIFF; 4:5 crop from the focal point; at least 1200px wide, 4000×3000 originals preferred), with plc_82_3.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/plc_82_3.jpg",
+      "count": 1
+    },
+    {
+      "path": "/awards?district_id=82",
+      "file": "awards/district-82.json",
+      "pointer": "/items/0/photo",
+      "field": "AwardPage.items[].photo",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the award winner portrait \"মো. আব্দুল মতিন\": sources/photos/awd_82_2026_1.jpg (JPEG, PNG, WebP or TIFF; 4:5 crop from the focal point; at least 1200px wide, 4000×3000 originals preferred), with awd_82_2026_1.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/awd_82_2026_1.jpg",
+      "count": 1
+    },
+    {
+      "path": "/awards/awd_82_2026_1",
+      "file": "awards/awd_82_2026_1.json",
+      "pointer": "/photo",
+      "field": "AwardWinner.photo",
+      "value": null,
+      "kind": "photo",
+      "supply": "Photo for the award winner portrait \"মো. আব্দুল মতিন\": sources/photos/awd_82_2026_1.jpg (JPEG, PNG, WebP or TIFF; 4:5 crop from the focal point; at least 1200px wide, 4000×3000 originals preferred), with awd_82_2026_1.json for alt text, credit, focal point and consent_on_file",
+      "expected_file": "photos/awd_82_2026_1.jpg",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/documents/latest/0/file",
+      "field": "ChapterBrac.documents.latest[].file",
+      "value": {
+        "url": "/mock-media/docs/doc_82_2024_district.pdf",
+        "mime": "application/pdf",
+        "bytes": 1,
+        "pages": null
+      },
+      "kind": "pdf",
+      "supply": "The PDF of \"রাজবাড়ী বার্ষিক প্রতিবেদন ২০২৪\": sources/reports/doc_82_2024_district.pdf, with doc_82_2024_district.json for its access tier (public, staff or restricted) and language. CSV row 5 names \"রাজবাড়ী বার্ষিক প্রতিবেদন ২০২৪\" but supplies no PDF: url is a mock path, bytes 1, access public until BRAC sends the file and its tier",
+      "expected_file": "reports/doc_82_2024_district.pdf",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/documents/latest/1/file",
+      "field": "ChapterBrac.documents.latest[].file",
+      "value": {
+        "url": "/mock-media/docs/doc_82_2024_division.pdf",
+        "mime": "application/pdf",
+        "bytes": 1,
+        "pages": null
+      },
+      "kind": "pdf",
+      "supply": "The PDF of \"ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৪\": sources/reports/doc_82_2024_division.pdf, with doc_82_2024_division.json for its access tier (public, staff or restricted) and language. CSV row 5 names \"ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৪\" but supplies no PDF: url is a mock path, bytes 1, access public until BRAC sends the file and its tier",
+      "expected_file": "reports/doc_82_2024_division.pdf",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/documents/latest/2/file",
+      "field": "ChapterBrac.documents.latest[].file",
+      "value": {
+        "url": "/mock-media/docs/doc_82_2023_division.pdf",
+        "mime": "application/pdf",
+        "bytes": 1,
+        "pages": null
+      },
+      "kind": "pdf",
+      "supply": "The PDF of \"ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৩\": sources/reports/doc_82_2023_division.pdf, with doc_82_2023_division.json for its access tier (public, staff or restricted) and language. CSV row 5 names \"ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৩\" but supplies no PDF: url is a mock path, bytes 1, access public until BRAC sends the file and its tier",
+      "expected_file": "reports/doc_82_2023_division.pdf",
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/district",
+      "file": "districts/82/chapters/district.json",
+      "pointer": "/intro/gov_portal_url",
+      "field": "ChapterDistrict.intro.gov_portal_url",
+      "value": "https://www.rajbari.gov.bd",
+      "kind": "url",
+      "supply": "CSV row 2 says \"(Hyperlink to Govt site)\" without the URL; this is the national portal pattern, BRAC to confirm",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/district",
+      "file": "districts/82/chapters/district.json",
+      "pointer": "/intro/rivers",
+      "field": "ChapterDistrict.intro.rivers",
+      "value": [
+        {
+          "bn": "পদ্মা",
+          "en": null
+        },
+        {
+          "bn": "গড়াই",
+          "en": null
+        },
+        {
+          "bn": "চন্দনা",
+          "en": null
+        },
+        {
+          "bn": "চত্রা",
+          "en": null
+        },
+        {
+          "bn": "হড়াই",
+          "en": null
+        },
+        {
+          "bn": "কুমার",
+          "en": null
+        }
+      ],
+      "kind": "derived",
+      "supply": "Confirm (CSV row 2, intro.rivers): split from the river list before \"—এই ছয়টি প্রধান নদীর\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/awards/latest/0/posting",
+      "field": "ChapterBrac.awards.latest[].posting",
+      "value": {
+        "upazila_id": "50100081",
+        "district_id": "10"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 6, posting): looked up in the admin master",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/glance/participant_total",
+      "field": "ChapterBrac.glance.participant_total",
+      "value": {
+        "value": 350000,
+        "qualifier": "approx",
+        "as_of": "2026-09",
+        "source": "BRAC demo CSV, row 3"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 3, মোট অংশগ্রহণকারী): read from \"৩.৫ লাখ\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/glance/programme_count",
+      "field": "ChapterBrac.glance.programme_count",
+      "value": {
+        "value": 12,
+        "qualifier": "exact",
+        "as_of": "2026-09",
+        "source": "BRAC demo CSV, row 3"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 3, চলমান কর্মসূচি): read from \"১২টি\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/glance/staff_total",
+      "field": "ChapterBrac.glance.staff_total",
+      "value": {
+        "value": 550,
+        "qualifier": "plus",
+        "as_of": "2026-09",
+        "source": "BRAC demo CSV, row 3"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 3, মোট ব্র্যাককর্মী): read from \"৫৫০+\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/programmes/0/areas_covered",
+      "field": "ChapterBrac.programmes[].areas_covered",
+      "value": [
+        "30820007",
+        "30820029",
+        "30820047",
+        "30820073",
+        "30820076"
+      ],
+      "kind": "derived",
+      "supply": "Confirm (CSV row 5, programmes[0].areas_covered): upazilas with a Dabi, Progoti or BCUP office in the KML",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/programmes/0/sub_programmes",
+      "field": "ChapterBrac.programmes[].sub_programmes",
+      "value": [
+        {
+          "bn": "দাবী",
+          "en": null
+        },
+        {
+          "bn": "প্রগতি",
+          "en": null
+        },
+        {
+          "bn": "BCUP",
+          "en": null
+        }
+      ],
+      "kind": "derived",
+      "supply": "Confirm (CSV row 5, programmes[0].sub_programmes): split \"দাবী • প্রগতি • BCUP\" at \"•\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/programmes/1/sub_programmes",
+      "field": "ChapterBrac.programmes[].sub_programmes",
+      "value": [
+        {
+          "bn": "যক্ষ্মা নিয়ন্ত্রণ",
+          "en": null
+        }
+      ],
+      "kind": "derived",
+      "supply": "Confirm (CSV row 5, programmes[1].sub_programmes): split \"যক্ষ্মা নিয়ন্ত্রণ\" at \"•\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/0/category",
+      "field": "ChapterContext.institutions[].category",
+      "value": "higher_education",
+      "kind": "derived",
+      "supply": "Confirm (CSV row 8, institutions[0].category): from \"উচ্চ শিক্ষা • জাতীয় বিশ্ববিদ্যালয়\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/1/category",
+      "field": "ChapterContext.institutions[].category",
+      "value": "secondary_education",
+      "kind": "derived",
+      "supply": "Confirm (CSV row 8, institutions[1].category): from \"মাধ্যমিক ও উচ্চ মাধ্যমিক\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/2/category",
+      "field": "ChapterContext.institutions[].category",
+      "value": "technical",
+      "kind": "derived",
+      "supply": "Confirm (CSV row 8, institutions[2].category): from \"কারিগরি ও দক্ষতা উন্নয়ন\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/ngos/active_count",
+      "field": "ChapterContext.ngos.active_count",
+      "value": {
+        "value": 45,
+        "qualifier": "approx",
+        "as_of": "2026-09",
+        "source": "BRAC demo CSV, row 10"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 10, active_count): read from \"প্রায় ৪৫টি\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/ngos/organisations",
+      "field": "ChapterContext.ngos.organisations",
+      "value": [
+        {
+          "name": {
+            "bn": "আশা",
+            "en": null
+          },
+          "work_areas": null,
+          "focus_upazila_ids": null,
+          "url": null
+        },
+        {
+          "name": {
+            "bn": "বাংলাদেশ গ্রামীণ ব্যাংক",
+            "en": null
+          },
+          "work_areas": null,
+          "focus_upazila_ids": null,
+          "url": null
+        },
+        {
+          "name": {
+            "bn": "টিএমএসএস",
+            "en": null
+          },
+          "work_areas": null,
+          "focus_upazila_ids": null,
+          "url": null
+        },
+        {
+          "name": {
+            "bn": "টিআইবিএসডিসি",
+            "en": null
+          },
+          "work_areas": null,
+          "focus_upazila_ids": null,
+          "url": null
+        },
+        {
+          "name": {
+            "bn": "জাগরণী চক্র",
+            "en": null
+          },
+          "work_areas": null,
+          "focus_upazila_ids": null,
+          "url": null
+        },
+        {
+          "name": {
+            "bn": "সাজেদা ফাউন্ডেশন",
+            "en": null
+          },
+          "work_areas": null,
+          "focus_upazila_ids": null,
+          "url": null
+        },
+        {
+          "name": {
+            "bn": "মুক্তি মহিলা সমিতি",
+            "en": null
+          },
+          "work_areas": null,
+          "focus_upazila_ids": null,
+          "url": null
+        }
+      ],
+      "kind": "derived",
+      "supply": "Confirm (CSV row 10, organisations): split the list at commas",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/risk/hazards/0",
+      "field": "ChapterContext.risk.hazards[]",
+      "value": {
+        "type": "river_erosion",
+        "name": {
+          "bn": "নদীভাঙন",
+          "en": null
+        },
+        "qualifier": {
+          "bn": "পদ্মা ও গড়াই",
+          "en": null
+        },
+        "level": 4,
+        "months": null,
+        "affected_upazila_ids": [
+          "30820029",
+          "30820073"
+        ],
+        "verified": true,
+        "source": "BRAC demo CSV, row 7"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 7, hazards[0]): type from \"নদীভাঙন\", level from \"অত্যধিক ঝুঁকিপূর্ণ\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/risk/hazards/0/affected_upazila_ids",
+      "field": "ChapterContext.risk.hazards[].affected_upazila_ids",
+      "value": [
+        "30820029",
+        "30820073"
+      ],
+      "kind": "derived",
+      "supply": "Confirm (CSV row 7, hazards[0].affected_upazila_ids): upazilas named in the narrative",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/risk/hazards/1",
+      "field": "ChapterContext.risk.hazards[]",
+      "value": {
+        "type": "flood",
+        "name": {
+          "bn": "মৌসুমি বন্যা",
+          "en": null
+        },
+        "qualifier": null,
+        "level": 3,
+        "months": null,
+        "affected_upazila_ids": null,
+        "verified": true,
+        "source": "BRAC demo CSV, row 7"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 7, hazards[1]): type from \"মৌসুমি বন্যা\", level from \"উচ্চ ঝুঁকি\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/risk/hazards/2",
+      "field": "ChapterContext.risk.hazards[]",
+      "value": {
+        "type": "nor_wester_storm",
+        "name": {
+          "bn": "কালবৈশাখী ও আকস্মিক ঝড়",
+          "en": null
+        },
+        "qualifier": null,
+        "level": 2,
+        "months": null,
+        "affected_upazila_ids": null,
+        "verified": true,
+        "source": "BRAC demo CSV, row 7"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 7, hazards[2]): type from \"কালবৈশাখী ও আকস্মিক ঝড়\", level from \"মাঝারি ঝুঁকি\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/risk/hazards/3",
+      "field": "ChapterContext.risk.hazards[]",
+      "value": {
+        "type": "cold_wave",
+        "name": {
+          "bn": "শীতকালীন শৈত্যপ্রবাহ",
+          "en": null
+        },
+        "qualifier": null,
+        "level": 2,
+        "months": null,
+        "affected_upazila_ids": null,
+        "verified": true,
+        "source": "BRAC demo CSV, row 7"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 7, hazards[3]): type from \"শীতকালীন শৈত্যপ্রবাহ\", level from \"মাঝারি\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/accommodation",
+      "field": "ChapterVisit.before_you_go.accommodation",
+      "value": [
+        {
+          "name": {
+            "bn": "রাজবাড়ী কনভেনশন সেন্টার ও গেস্টহাউস",
+            "en": null
+          },
+          "ownership": "private",
+          "phone": null,
+          "location": null,
+          "policy_note": null
+        },
+        {
+          "name": {
+            "bn": "জেলা সার্কিট হাউস",
+            "en": null
+          },
+          "ownership": "government",
+          "phone": null,
+          "location": null,
+          "policy_note": null
+        },
+        {
+          "name": {
+            "bn": "জেলা পরিষদ ডাকবাংলো",
+            "en": null
+          },
+          "ownership": "government",
+          "phone": null,
+          "location": null,
+          "policy_note": null
+        }
+      ],
+      "kind": "derived",
+      "supply": "Confirm (CSV row 11, accommodation): ownership from বেসরকারিভাবে / সরকারিভাবে",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/contacts/0/phone",
+      "field": "ChapterVisit.before_you_go.contacts[].phone",
+      "value": "+8802000000003",
+      "kind": "derived",
+      "supply": "Confirm (CSV row 11, contacts.সদর হাসপাতাল): E.164 from \"০২০০০০০০০০৩\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/contacts/1/phone",
+      "field": "ChapterVisit.before_you_go.contacts[].phone",
+      "value": "+8801000000001",
+      "kind": "derived",
+      "supply": "Confirm (CSV row 11, contacts.সদর থানা): E.164 from \"০১০০০-০০০০০১\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/contacts/2/phone",
+      "field": "ChapterVisit.before_you_go.contacts[].phone",
+      "value": "+8801000000002",
+      "kind": "derived",
+      "supply": "Confirm (CSV row 11, contacts.ফায়ার সার্ভিস): E.164 from \"০১০০০-০০০০০২\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/routes/0/operators",
+      "field": "ChapterVisit.before_you_go.routes[].operators",
+      "value": [
+        {
+          "bn": "সুন্দরবন এক্সপ্রেস",
+          "en": null
+        },
+        {
+          "bn": "বেনাপোল এক্সপ্রেস",
+          "en": null
+        },
+        {
+          "bn": "মধুমতী এক্সপ্রেস",
+          "en": null
+        }
+      ],
+      "kind": "derived",
+      "supply": "Confirm (CSV row 11, routes.rail.operators): split \"সুন্দরবন, বেনাপোল ও মধুমতী এক্সপ্রেস\", the shared \"এক্সপ্রেস\" added to each",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/routes/1/operators",
+      "field": "ChapterVisit.before_you_go.routes[].operators",
+      "value": [
+        {
+          "bn": "গোল্ডেন লাইন",
+          "en": null
+        },
+        {
+          "bn": "রাবেয়া",
+          "en": null
+        }
+      ],
+      "kind": "derived",
+      "supply": "Confirm (CSV row 11, routes.road.operators): the bus companies in brackets",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/routes/1/stops",
+      "field": "ChapterVisit.before_you_go.routes[].stops",
+      "value": [
+        {
+          "name": {
+            "bn": "গাবতলী",
+            "en": null
+          },
+          "leg_to_next": "bus",
+          "leg_note": null
+        },
+        {
+          "name": {
+            "bn": "পাটুরিয়া",
+            "en": null
+          },
+          "leg_to_next": "ferry",
+          "leg_note": null
+        },
+        {
+          "name": {
+            "bn": "দৌলতদিয়া",
+            "en": null
+          },
+          "leg_to_next": "bus",
+          "leg_note": null
+        },
+        {
+          "name": {
+            "bn": "রাজবাড়ী",
+            "en": null
+          },
+          "leg_to_next": null,
+          "leg_note": null
+        }
+      ],
+      "kind": "derived",
+      "supply": "Confirm (CSV row 11, routes.road.stops): stops from \"X থেকে A-B হয়ে\", the A-B leg as the ferry crossing (confirm with BRAC), destination = the district",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/0/caption",
+      "field": "ChapterVisit.places[].caption",
+      "value": {
+        "bn": "বিষাদসিন্ধু রচয়িতার সমাধি এবং সমৃদ্ধ লাইব্রেরি ও জাদুঘর।",
+        "en": null
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 12, places[0].caption): the bracketed text, with the full stop moved inside",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/0/upazila_id",
+      "field": "ChapterVisit.places[].upazila_id",
+      "value": "30820007",
+      "kind": "derived",
+      "supply": "Confirm (CSV row 12, places[0].upazila_id): from \"পদমদী, বালিয়াকান্দি\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/1/locality",
+      "field": "ChapterVisit.places[].locality",
+      "value": {
+        "bn": "রাজবাড়ী শহর",
+        "en": null
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 12, places[1].locality): the town or upazila the line names",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/1/upazila_id",
+      "field": "ChapterVisit.places[].upazila_id",
+      "value": "30820076",
+      "kind": "derived",
+      "supply": "Confirm (CSV row 12, places[1].upazila_id): from \"রাজবাড়ী শহর\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/2/locality",
+      "field": "ChapterVisit.places[].locality",
+      "value": {
+        "bn": "কালুখালী",
+        "en": null
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 12, places[2].locality): the town or upazila the line names",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/2/upazila_id",
+      "field": "ChapterVisit.places[].upazila_id",
+      "value": "30820047",
+      "kind": "derived",
+      "supply": "Confirm (CSV row 12, places[2].upazila_id): from \"কালুখালী\"",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/offices",
+      "file": "districts/82/offices.json",
+      "pointer": "/items/23/name/bn",
+      "field": "OfficeList.items[].name.bn",
+      "value": "রাজবাড়ী সদর",
+      "kind": "derived",
+      "supply": "Confirm (CSV row 4, office ofc_0463.name.bn): the CSV office whose address matches this KML address",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards?district_id=82",
+      "file": "awards/district-82.json",
+      "pointer": "/items/0/posting",
+      "field": "AwardPage.items[].posting",
+      "value": {
+        "upazila_id": "50100081",
+        "district_id": "10"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 6, posting): looked up in the admin master",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards/awd_82_2026_1",
+      "file": "awards/awd_82_2026_1.json",
+      "pointer": "/posting",
+      "field": "AwardWinner.posting",
+      "value": {
+        "upazila_id": "50100081",
+        "district_id": "10"
+      },
+      "kind": "derived",
+      "supply": "Confirm (CSV row 6, posting): looked up in the admin master",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/admin-areas",
+      "file": "admin-areas.json",
+      "pointer": "/upazilas/*/name",
+      "field": "AdminAreas.upazilas[].name",
+      "value": {
+        "bn": null,
+        "en": "Amtali"
+      },
+      "kind": "translation",
+      "supply": "Bangla upazila names the pipeline could not find (reports/bangla-names.md)",
+      "expected_file": null,
+      "count": 70
+    },
+    {
+      "path": "/districts/82",
+      "file": "districts/82.json",
+      "pointer": "/tagline",
+      "field": "DistrictCore.tagline",
+      "value": {
+        "bn": "পদ্মাকূলের ঐতিহ্য ও সম্ভাবনাময় কৃষিভূমি",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/district",
+      "file": "districts/82/chapters/district.json",
+      "pointer": "/intro/body",
+      "field": "ChapterDistrict.intro.body",
+      "value": {
+        "bn": "বর্তমান রাজবাড়ী জেলা বিভিন্ন সময়ে নাটোর জমিদারি, যশোর এবং পরবর্তীতে ১৮১১ সালে গঠিত ফরিদপুরের অংশ ছিল। ১৯৮৪ সালের ১ মার্চ গোয়ালন্দ মহকুমা নিয়ে এটি পূর্ণাঙ্গ জেলা হিসেবে প্রতিষ্ঠিত হয়। পদ্মা, গড়াই, চন্দনা, চত্রা, হড়াই ও কুমার—এই ছয়টি প্রধান নদীর পলিমাটি দ্বারা গঠিত জেলাটি মূলত কৃষিনির্ভর।",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/district",
+      "file": "districts/82/chapters/district.json",
+      "pointer": "/intro/rivers/*",
+      "field": "ChapterDistrict.intro.rivers[]",
+      "value": {
+        "bn": "পদ্মা",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 6
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/awards/latest/*/designation",
+      "field": "ChapterBrac.awards.latest[].designation",
+      "value": {
+        "bn": "এলাকা ব্যবস্থাপক",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/awards/latest/*/name",
+      "field": "ChapterBrac.awards.latest[].name",
+      "value": {
+        "bn": "মো. আব্দুল মতিন",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/awards/latest/*/programme",
+      "field": "ChapterBrac.awards.latest[].programme",
+      "value": {
+        "bn": "মাইক্রোফাইন্যান্স (দাবি)",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/documents/latest/*/title",
+      "field": "ChapterBrac.documents.latest[].title",
+      "value": {
+        "bn": "রাজবাড়ী বার্ষিক প্রতিবেদন ২০২৪",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/programmes/*/name",
+      "field": "ChapterBrac.programmes[].name",
+      "value": {
+        "bn": "মাইক্রোফাইন্যান্স",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 2
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/programmes/*/sub_programmes/*",
+      "field": "ChapterBrac.programmes[].sub_programmes[]",
+      "value": {
+        "bn": "দাবী",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 4
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/initiatives/*/description",
+      "field": "ChapterContext.initiatives[].description",
+      "value": {
+        "bn": "যুব উন্নয়ন অধিদপ্তর ও টিটিসি রাজবাড়ীর মাধ্যমে কারিগরি এবং যুব-মহিলাদের ফ্রিল্যান্সিং ও সুইং প্রশিক্ষণ।",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/initiatives/*/theme",
+      "field": "ChapterContext.initiatives[].theme",
+      "value": {
+        "bn": "দক্ষতা প্রশিক্ষণ",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/*/description",
+      "field": "ChapterContext.institutions[].description",
+      "value": {
+        "bn": "জেলার উচ্চশিক্ষার প্রধান ও ঐতিহ্যবাহী সরকারি বিদ্যাপীঠ",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/*/name",
+      "field": "ChapterContext.institutions[].name",
+      "value": {
+        "bn": "রাজবাড়ী সরকারি কলেজ",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/*/type_label",
+      "field": "ChapterContext.institutions[].type_label",
+      "value": {
+        "bn": "উচ্চ শিক্ষা • জাতীয় বিশ্ববিদ্যালয়",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/ngos/organisations/*/name",
+      "field": "ChapterContext.ngos.organisations[].name",
+      "value": {
+        "bn": "আশা",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 7
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/risk/hazards/*/name",
+      "field": "ChapterContext.risk.hazards[].name",
+      "value": {
+        "bn": "নদীভাঙন",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 4
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/risk/hazards/*/qualifier",
+      "field": "ChapterContext.risk.hazards[].qualifier",
+      "value": {
+        "bn": "পদ্মা ও গড়াই",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/risk/narrative",
+      "field": "ChapterContext.risk.narrative",
+      "value": {
+        "bn": "পদ্মার ভাঙনে গোয়ালন্দ ও পাংশার চরাঞ্চলের বসতভিটা ও ফসলি জমি বিলীন হওয়ার প্রবণতা সবচেয়ে বেশি। আপৎকালীন ঝুঁকি মোকাবিলায় ব্র্যাকের স্থানীয় কর্মীরা সার্বক্ষণিক প্রস্তুত থাকেন।",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/accommodation/*/name",
+      "field": "ChapterVisit.before_you_go.accommodation[].name",
+      "value": {
+        "bn": "রাজবাড়ী কনভেনশন সেন্টার ও গেস্টহাউস",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/contacts/*/label",
+      "field": "ChapterVisit.before_you_go.contacts[].label",
+      "value": {
+        "bn": "সদর হাসপাতাল",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/routes/*/operators/*",
+      "field": "ChapterVisit.before_you_go.routes[].operators[]",
+      "value": {
+        "bn": "সুন্দরবন এক্সপ্রেস",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 5
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/routes/*/stops/*/name",
+      "field": "ChapterVisit.before_you_go.routes[].stops[].name",
+      "value": {
+        "bn": "ঢাকা",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 6
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/foods/*/description",
+      "field": "ChapterVisit.foods[].description",
+      "value": {
+        "bn": "ঘন ক্ষীর ও খাঁটি ছানা দিয়ে প্রস্তুত এই চমচম সমগ্র দেশে জনপ্রিয়",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/foods/*/name",
+      "field": "ChapterVisit.foods[].name",
+      "value": {
+        "bn": "ঐতিহ্যবাহী রাজবাড়ীর চমচম",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/foods/*/where_to_find",
+      "field": "ChapterVisit.foods[].where_to_find",
+      "value": {
+        "bn": "রাজবাড়ী পানবাজারের ‘নির্মল মিষ্টান্ন ভান্ডার’ ও ‘শংকর মিষ্টান্ন ভান্ডার’",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/*/caption",
+      "field": "ChapterVisit.places[].caption",
+      "value": {
+        "bn": "বিষাদসিন্ধু রচয়িতার সমাধি এবং সমৃদ্ধ লাইব্রেরি ও জাদুঘর।",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/*/locality",
+      "field": "ChapterVisit.places[].locality",
+      "value": {
+        "bn": "পদমদী, বালিয়াকান্দি",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/*/name",
+      "field": "ChapterVisit.places[].name",
+      "value": {
+        "bn": "মীর মশাররফ হোসেন স্মৃতি কেন্দ্র",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/offices",
+      "file": "districts/82/offices.json",
+      "pointer": "/items/*/address",
+      "field": "OfficeList.items[].address",
+      "value": {
+        "bn": "গ্রাম: বহরপুর,পোষ্ট: বহরপুর,থানা: বালিয়াকান্দি,জেলা: রাজবাড়ী,ল্যান্ডমার্ক: বহরপুর বাজারের উত্তর",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English office addresses (the KML has Bangla only)",
+      "expected_file": null,
+      "count": 35
+    },
+    {
+      "path": "/districts/82/offices",
+      "file": "districts/82/offices.json",
+      "pointer": "/items/*/name",
+      "field": "OfficeList.items[].name",
+      "value": {
+        "bn": null,
+        "en": "Baharpur"
+      },
+      "kind": "translation",
+      "supply": "Bangla office names (the KML has English only)",
+      "expected_file": null,
+      "count": 34
+    },
+    {
+      "path": "/districts/82/offices",
+      "file": "districts/82/offices.json",
+      "pointer": "/items/*/union",
+      "field": "OfficeList.items[].union",
+      "value": {
+        "bn": null,
+        "en": "Baharpur"
+      },
+      "kind": "translation",
+      "supply": "Bangla union names (the KML has English only)",
+      "expected_file": null,
+      "count": 35
+    },
+    {
+      "path": "/districts/26/offices",
+      "file": "districts/26/offices.json",
+      "pointer": "/items/*/address",
+      "field": "OfficeList.items[].address",
+      "value": {
+        "bn": "ব্র্যাক অফিস চৌহাট। গ্রাম- চৌহাট ,পোস্ট চৌহাট, চৌহাট বাজারের উত্তর পাশে, পোদ্দার বাড়ী মসজিদ এর প",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English office addresses (the KML has Bangla only)",
+      "expected_file": null,
+      "count": 197
+    },
+    {
+      "path": "/districts/26/offices",
+      "file": "districts/26/offices.json",
+      "pointer": "/items/*/name",
+      "field": "OfficeList.items[].name",
+      "value": {
+        "bn": null,
+        "en": "Chowhat"
+      },
+      "kind": "translation",
+      "supply": "Bangla office names (the KML has English only)",
+      "expected_file": null,
+      "count": 197
+    },
+    {
+      "path": "/districts/26/offices",
+      "file": "districts/26/offices.json",
+      "pointer": "/items/*/union",
+      "field": "OfficeList.items[].union",
+      "value": {
+        "bn": null,
+        "en": "Chauhat"
+      },
+      "kind": "translation",
+      "supply": "Bangla union names (the KML has English only)",
+      "expected_file": null,
+      "count": 197
+    },
+    {
+      "path": "/awards?district_id=82",
+      "file": "awards/district-82.json",
+      "pointer": "/items/*/designation",
+      "field": "AwardPage.items[].designation",
+      "value": {
+        "bn": "এলাকা ব্যবস্থাপক",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards?district_id=82",
+      "file": "awards/district-82.json",
+      "pointer": "/items/*/name",
+      "field": "AwardPage.items[].name",
+      "value": {
+        "bn": "মো. আব্দুল মতিন",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards?district_id=82",
+      "file": "awards/district-82.json",
+      "pointer": "/items/*/programme",
+      "field": "AwardPage.items[].programme",
+      "value": {
+        "bn": "মাইক্রোফাইন্যান্স (দাবি)",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards/awd_82_2026_1",
+      "file": "awards/awd_82_2026_1.json",
+      "pointer": "/designation",
+      "field": "AwardWinner.designation",
+      "value": {
+        "bn": "এলাকা ব্যবস্থাপক",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards/awd_82_2026_1",
+      "file": "awards/awd_82_2026_1.json",
+      "pointer": "/name",
+      "field": "AwardWinner.name",
+      "value": {
+        "bn": "মো. আব্দুল মতিন",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards/awd_82_2026_1",
+      "file": "awards/awd_82_2026_1.json",
+      "pointer": "/programme",
+      "field": "AwardWinner.programme",
+      "value": {
+        "bn": "মাইক্রোফাইন্যান্স (দাবি)",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/documents?district_id=82",
+      "file": "documents/district-82.json",
+      "pointer": "/items/*/title",
+      "field": "DocumentPage.items[].title",
+      "value": {
+        "bn": "রাজবাড়ী বার্ষিক প্রতিবেদন ২০২৪",
+        "en": null
+      },
+      "kind": "translation",
+      "supply": "English translation of BRAC’s Bangla text",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/search-index",
+      "file": "search-index.json",
+      "pointer": "/offices/*/2",
+      "field": "SearchIndex.offices[].name_bn",
+      "value": null,
+      "kind": "translation",
+      "supply": "Bangla office names (the KML has English only)",
+      "expected_file": null,
+      "count": 3316
+    },
+    {
+      "path": "/search-index",
+      "file": "search-index.json",
+      "pointer": "/upazilas/*/2",
+      "field": "SearchIndex.upazilas[].name_bn",
+      "value": null,
+      "kind": "translation",
+      "supply": "Bangla upazila names the pipeline could not find (reports/bangla-names.md)",
+      "expected_file": null,
+      "count": 70
+    },
+    {
+      "path": "/admin-areas",
+      "file": "admin-areas.json",
+      "pointer": "/programme_glossary/*/expansion",
+      "field": "AdminAreas.programme_glossary[].expansion",
+      "value": null,
+      "kind": "optional",
+      "supply": "what the programme acronyms stand for (BCUP, SCDP, NCDP, IDP)",
+      "expected_file": null,
+      "count": 8
+    },
+    {
+      "path": "/home",
+      "file": "home.json",
+      "pointer": "/featured_award",
+      "field": "Home.featured_award",
+      "value": null,
+      "kind": "optional",
+      "supply": "which award winner home features",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/home",
+      "file": "home.json",
+      "pointer": "/featured_district",
+      "field": "Home.featured_district",
+      "value": null,
+      "kind": "optional",
+      "supply": "which district home features (moderator pick or rotation, D-open)",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/home",
+      "file": "home.json",
+      "pointer": "/latest_stories",
+      "field": "Home.latest_stories",
+      "value": [],
+      "kind": "optional",
+      "supply": "stories for home (CSV row 14)",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/district",
+      "file": "districts/82/chapters/district.json",
+      "pointer": "/intro/facts",
+      "field": "ChapterDistrict.intro.facts",
+      "value": [],
+      "kind": "optional",
+      "supply": "structured fact cards for the district (CSV row 2 is prose only)",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/district",
+      "file": "districts/82/chapters/district.json",
+      "pointer": "/intro/major_crops",
+      "field": "ChapterDistrict.intro.major_crops",
+      "value": null,
+      "kind": "optional",
+      "supply": "major crops (CSV row 2 asks for them)",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/awards/latest/*/bio_short",
+      "field": "ChapterBrac.awards.latest[].bio_short",
+      "value": null,
+      "kind": "optional",
+      "supply": "the award winner's short biography (CSV row 6 \"(শর্ট স্টোরি)\")",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/awards/latest/*/quote",
+      "field": "ChapterBrac.awards.latest[].quote",
+      "value": null,
+      "kind": "optional",
+      "supply": "the award winner's quote (separate from the biography)",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/programmes/*/areas_covered",
+      "field": "ChapterBrac.programmes[].areas_covered",
+      "value": null,
+      "kind": "optional",
+      "supply": "the upazilas each programme covers",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/brac",
+      "file": "districts/82/chapters/brac.json",
+      "pointer": "/programmes/*/participants",
+      "field": "ChapterBrac.programmes[].participants",
+      "value": null,
+      "kind": "optional",
+      "supply": "participants per programme",
+      "expected_file": null,
+      "count": 2
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/initiatives/*/doc_link",
+      "field": "ChapterContext.initiatives[].doc_link",
+      "value": null,
+      "kind": "optional",
+      "supply": "a document link for each initiative",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/initiatives/*/lead_agency",
+      "field": "ChapterContext.initiatives[].lead_agency",
+      "value": null,
+      "kind": "optional",
+      "supply": "the government lead agency of each initiative (CSV row 9)",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/*/location",
+      "field": "ChapterContext.institutions[].location",
+      "value": null,
+      "kind": "optional",
+      "supply": "map locations (latitude, longitude)",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/institutions/*/url",
+      "field": "ChapterContext.institutions[].url",
+      "value": null,
+      "kind": "optional",
+      "supply": "website links",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/ngos/organisations/*/focus_upazila_ids",
+      "field": "ChapterContext.ngos.organisations[].focus_upazila_ids",
+      "value": null,
+      "kind": "optional",
+      "supply": "each NGO's focus upazilas (CSV row 10)",
+      "expected_file": null,
+      "count": 7
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/ngos/organisations/*/url",
+      "field": "ChapterContext.ngos.organisations[].url",
+      "value": null,
+      "kind": "optional",
+      "supply": "website links",
+      "expected_file": null,
+      "count": 7
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/ngos/organisations/*/work_areas",
+      "field": "ChapterContext.ngos.organisations[].work_areas",
+      "value": null,
+      "kind": "optional",
+      "supply": "each NGO's work areas (CSV row 10)",
+      "expected_file": null,
+      "count": 7
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/risk/hazards/*/affected_upazila_ids",
+      "field": "ChapterContext.risk.hazards[].affected_upazila_ids",
+      "value": null,
+      "kind": "optional",
+      "supply": "the upazilas each hazard affects",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/context",
+      "file": "districts/82/chapters/context.json",
+      "pointer": "/risk/hazards/*/months",
+      "field": "ChapterContext.risk.hazards[].months",
+      "value": null,
+      "kind": "optional",
+      "supply": "the months each hazard strikes (risk calendar)",
+      "expected_file": null,
+      "count": 4
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/accommodation/*/location",
+      "field": "ChapterVisit.before_you_go.accommodation[].location",
+      "value": null,
+      "kind": "optional",
+      "supply": "map locations (latitude, longitude)",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/accommodation/*/phone",
+      "field": "ChapterVisit.before_you_go.accommodation[].phone",
+      "value": null,
+      "kind": "optional",
+      "supply": "phone numbers",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/accommodation/*/policy_note",
+      "field": "ChapterVisit.before_you_go.accommodation[].policy_note",
+      "value": null,
+      "kind": "optional",
+      "supply": "the accommodation policy note (\"if policy allows\", CSV row 11)",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/contacts/*/location",
+      "field": "ChapterVisit.before_you_go.contacts[].location",
+      "value": null,
+      "kind": "optional",
+      "supply": "map locations (latitude, longitude)",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/before_you_go/routes/*/journey_hours",
+      "field": "ChapterVisit.before_you_go.routes[].journey_hours",
+      "value": null,
+      "kind": "optional",
+      "supply": "journey times (CSV row 11 asks for them)",
+      "expected_file": null,
+      "count": 2
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/foods/*/location",
+      "field": "ChapterVisit.foods[].location",
+      "value": null,
+      "kind": "optional",
+      "supply": "map locations (latitude, longitude)",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/foods/*/recipe_url",
+      "field": "ChapterVisit.foods[].recipe_url",
+      "value": null,
+      "kind": "optional",
+      "supply": "recipe links (CSV row 12 \"খাদ্য ও রেসিপি\")",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/districts/82/chapters/visit",
+      "file": "districts/82/chapters/visit.json",
+      "pointer": "/places/*/location",
+      "field": "ChapterVisit.places[].location",
+      "value": null,
+      "kind": "optional",
+      "supply": "map locations (latitude, longitude)",
+      "expected_file": null,
+      "count": 3
+    },
+    {
+      "path": "/districts/82/offices",
+      "file": "districts/82/offices.json",
+      "pointer": "/items/*/phone",
+      "field": "OfficeList.items[].phone",
+      "value": null,
+      "kind": "optional",
+      "supply": "office phone numbers (the KML has none; CSV row 4 \"ফোন :\" is empty)",
+      "expected_file": null,
+      "count": 35
+    },
+    {
+      "path": "/districts/26/offices",
+      "file": "districts/26/offices.json",
+      "pointer": "/items/*/phone",
+      "field": "OfficeList.items[].phone",
+      "value": null,
+      "kind": "optional",
+      "supply": "office phone numbers (the KML has none; CSV row 4 \"ফোন :\" is empty)",
+      "expected_file": null,
+      "count": 197
+    },
+    {
+      "path": "/stories?district_id=82",
+      "file": "stories/district-82.json",
+      "pointer": "/items",
+      "field": "StoryPage.items",
+      "value": [],
+      "kind": "optional",
+      "supply": "stories for the district (CSV row 14 asks for them)",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards?district_id=82",
+      "file": "awards/district-82.json",
+      "pointer": "/items/*/bio_short",
+      "field": "AwardPage.items[].bio_short",
+      "value": null,
+      "kind": "optional",
+      "supply": "the award winner's short biography (CSV row 6 \"(শর্ট স্টোরি)\")",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards?district_id=82",
+      "file": "awards/district-82.json",
+      "pointer": "/items/*/quote",
+      "field": "AwardPage.items[].quote",
+      "value": null,
+      "kind": "optional",
+      "supply": "the award winner's quote (separate from the biography)",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards/awd_82_2026_1",
+      "file": "awards/awd_82_2026_1.json",
+      "pointer": "/bio_full",
+      "field": "AwardWinner.bio_full",
+      "value": null,
+      "kind": "optional",
+      "supply": "the award winner's full biography",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards/awd_82_2026_1",
+      "file": "awards/awd_82_2026_1.json",
+      "pointer": "/bio_short",
+      "field": "AwardWinner.bio_short",
+      "value": null,
+      "kind": "optional",
+      "supply": "the award winner's short biography (CSV row 6 \"(শর্ট স্টোরি)\")",
+      "expected_file": null,
+      "count": 1
+    },
+    {
+      "path": "/awards/awd_82_2026_1",
+      "file": "awards/awd_82_2026_1.json",
+      "pointer": "/quote",
+      "field": "AwardWinner.quote",
+      "value": null,
+      "kind": "optional",
+      "supply": "the award winner's quote (separate from the biography)",
+      "expected_file": null,
+      "count": 1
+    }
+  ]
+}

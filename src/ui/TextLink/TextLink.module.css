@@ -1,0 +1,75 @@
+/* TextLink and TextButton (DESIGN-SPEC §4.10, Jatra §10.6): 16/1.25/600 link colour, underline
+   1px at 4px offset (2px on hover), 44px tall, glyph nudge on desktop hover. Offset and
+   thickness are progressive (Chrome 87/89); Chrome 84 draws the default underline. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--size-link-hit);
+  padding: 0;
+  font-family: var(--font-text);
+  font-size: var(--type-control-size);
+  line-height: var(--type-control-lh);
+  font-weight: var(--type-control-wt);
+  color: var(--color-link);
+  text-align: left;
+  text-decoration: none;
+  background: none;
+}
+
+.text {
+  min-width: 0;
+  text-decoration: underline;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  text-underline-offset: 4px;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  text-decoration-thickness: 1px;
+}
+
+.small {
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-lh);
+  font-weight: var(--type-label-wt);
+  color: var(--color-link-muted);
+}
+
+.inherit {
+  color: inherit;
+}
+
+/* In running text: wraps like text; vertical padding gives the 44px hit height without
+   growing the line (inline padding doesn't affect the line box). */
+.inline {
+  display: inline;
+  padding: 8px 0;
+  font: inherit;
+  font-stretch: inherit;
+}
+
+.glyph,
+.ext {
+  transition: transform var(--dur-hover) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- single-selector :not() is CSS3 */
+  .link:not([aria-disabled='true']):hover .text {
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(html:not(.rm)) .link:not([aria-disabled='true']):hover .glyph {
+    transform: translateX(4px);
+  }
+
+  :global(html:not(.rm)) .link:not([aria-disabled='true']):hover .ext {
+    transform: translate(2px, -2px);
+  }
+}
+
+.link[aria-disabled='true'] {
+  color: var(--color-ink-muted);
+  cursor: default;
+}

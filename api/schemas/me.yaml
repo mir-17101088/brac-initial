@@ -1,0 +1,105 @@
+# The signed-in user (ARCHITECTURE §4), preferences and footprint (CSV 13).
+
+Me:
+  type: object
+  additionalProperties: false
+  required: [user, capabilities, prefs]
+  properties:
+    user: { $ref: '#/User' }
+    capabilities:
+      description: >-
+        Capability strings (api/capabilities.yaml). Only src/permissions reads them. Unknown
+        strings are ignored by the client.
+      type: array
+      uniqueItems: true
+      maxItems: 200
+      items: { $ref: '../capabilities.yaml#/CapabilityGrant' }
+    prefs: { $ref: '#/Prefs' }
+User:
+  description: From SSO/HR, read-only in the app (D4). Cached on the device for offline display only.
+  type: object
+  additionalProperties: false
+  required: [id, name, pin, designation, programme, email, posting_district_id]
+  properties:
+    id: { $ref: './common.yaml#/Id' }
+    name: { type: string, minLength: 1, maxLength: 80 }
+    pin: { type: string, minLength: 1, maxLength: 16 }
+    designation: { type: [string, 'null'], minLength: 1, maxLength: 80 }
+    programme: { type: [string, 'null'], minLength: 1, maxLength: 80 }
+    email: { type: [string, 'null'], format: email, maxLength: 254 }
+    posting_district_id:
+      anyOf: [{ $ref: './common.yaml#/DistrictId' }, { type: 'null' }]
+Prefs:
+  type: object
+  additionalProperties: false
+  required: [lang, theme, data_saver, footprint_visibility, email_notifications]
+  properties:
+    lang: { $ref: './common.yaml#/Lang' }
+    theme: { $ref: '#/Theme' }
+    data_saver: { type: boolean }
+    footprint_visibility: { $ref: '#/FootprintVisibility' }
+    email_notifications:
+      description: Email when a submission's status changes (04 §2A #19).
+      type: boolean
+PrefsUpdate:
+  description: Send only the keys that changed.
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  properties:
+    lang: { $ref: './common.yaml#/Lang' }
+    theme: { $ref: '#/Theme' }
+    data_saver: { type: boolean }
+    footprint_visibility: { $ref: '#/FootprintVisibility' }
+    email_notifications: { type: boolean }
+Theme:
+  description: >-
+    Colour theme (Mir, 21 Oct). "system" follows the device's prefers-color-scheme; "light"
+    and "dark" override it. Default "system" for a new account. The client also mirrors it to
+    localStorage, so the right theme paints before /me arrives (no flash on load).
+  type: string
+  enum: [system, light, dark]
+  default: system
+FootprintVisibility:
+  description: Who can see a user's footprint (D7, open). Proposed values.
+  type: string
+  enum: [private, supervisor, leaderboard]
+
+# ---- Footprint ----------------------------------------------------------------------------
+Footprint:
+  type: object
+  additionalProperties: false
+  required: [visibility, count, visits]
+  properties:
+    visibility: { $ref: '#/FootprintVisibility' }
+    count: { type: integer, minimum: 0, maximum: 64 }
+    visits:
+      description: Most recent first.
+      type: array
+      maxItems: 64
+      items: { $ref: '#/FootprintVisit' }
+FootprintVisit:
+  type: object
+  additionalProperties: false
+  required: [district_id, marked_at, source]
+  properties:
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    marked_at:
+      description: The client's time of the tap; last write wins by marked_at.
+      allOf: [{ $ref: './common.yaml#/DateTime' }]
+    source: { type: string, enum: [self] }
+FootprintVisitState:
+  type: object
+  additionalProperties: false
+  required: [district_id, visited, marked_at]
+  properties:
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    visited: { type: boolean }
+    marked_at:
+      anyOf: [{ $ref: './common.yaml#/DateTime' }, { type: 'null' }]
+FootprintMark:
+  type: object
+  additionalProperties: false
+  required: [marked_at]
+  properties:
+    marked_at: { $ref: './common.yaml#/DateTime' }

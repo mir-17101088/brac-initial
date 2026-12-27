@@ -1,0 +1,79 @@
+# Offices (CSV 4; KML for branches and CSPs). District and upazila come from the spatial
+# join (D5 c; AR-15), with a data-quality report to BRAC where its MIS disagrees.
+
+OfficeList:
+  description: A district's offices, returned whole (≤ ~200). Lists sort by upazila, then name (bn).
+  type: object
+  additionalProperties: false
+  required: [district_id, updated_at, total, items]
+  properties:
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    updated_at: { $ref: './common.yaml#/DateTime' }
+    total: { type: integer, minimum: 0 }
+    items:
+      type: array
+      maxItems: 400
+      items: { $ref: '#/Office' }
+Office:
+  type: object
+  additionalProperties: false
+  required:
+    - office_id
+    - code
+    - type
+    - category
+    - csp_type
+    - name
+    - programmes
+    - address
+    - union
+    - upazila_id
+    - district_id
+    - division_id
+    - location
+    - phone
+  properties:
+    office_id: { $ref: './common.yaml#/OfficeId' }
+    code:
+      description: Branch code ("463"; the KML's "463.0" normalised). Null for types without one.
+      type: [string, 'null']
+      pattern: '^[0-9A-Za-z]{1,6}$'
+    type:
+      description: The CSV lists 8 types; the KML has branches and CSPs only (D17).
+      type: string
+      enum: [branch, csp, area, region, blc, bcdm, aarong, aaf, brac_healthcare]
+    category:
+      description: >-
+        From the KML Location_Category, for branches and CSPs; null for other types. Pins use
+        the brand palette and differ by shape, never the KML hex colours.
+      type: [string, 'null']
+      enum: [dabi_progoti, dabi, progoti, csp, null]
+    csp_type:
+      type: [string, 'null']
+      enum: [dabi, progoti, null]
+    name:
+      description: >-
+        The KML has English only (max 35), so `bn` is null until BRAC supplies it (D6, CR-1).
+        No "শাখা" suffix.
+      allOf: [{ $ref: './common.yaml#/LTextPending40' }]
+    programmes:
+      description: Codes parsed from "Dabi Progoti BCUP", duplicates removed. Labels from programme_glossary.
+      type: array
+      uniqueItems: true
+      maxItems: 12
+      items: { $ref: './areas.yaml#/ProgrammeCode' }
+    address:
+      description: The KML has Bangla only, cut at about 100 characters (AR-14).
+      allOf: [{ $ref: './common.yaml#/LText250' }]
+    union:
+      description: >-
+        The union the office sits in. The KML names it in English only, so `bn` is null until
+        BRAC supplies it (CR-1); the whole value is null when the KML has no union.
+      anyOf: [{ $ref: './common.yaml#/LTextPending40' }, { type: 'null' }]
+    upazila_id: { $ref: './common.yaml#/UpazilaId' }
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    division_id: { $ref: './common.yaml#/DivisionId' }
+    location: { $ref: './common.yaml#/GeoPoint' }
+    phone:
+      description: The CSV asks for it; the KML has none.
+      anyOf: [{ $ref: './common.yaml#/Phone' }, { type: 'null' }]

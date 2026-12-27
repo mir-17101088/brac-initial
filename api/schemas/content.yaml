@@ -1,0 +1,294 @@
+# Stories (CSV 14), award winners (CSV 6) and documents (CSV 5 reports).
+# Readers only ever receive published content.
+
+ReviewStatus:
+  description: >-
+    Shared lifecycle for anything that goes through review. approved = published
+    ("প্রকাশিত"). Submissions add draft; private learning posts use saved.
+  type: string
+  enum: [submitted, in_review, approved, returned, rejected, withdrawn]
+
+# ---- Stories ----------------------------------------------------------------------------------
+StoryType:
+  description: D20 is open; this is the CSV's list mapped onto the drawn types.
+  type: string
+  enum: [photo, video, social_post, blog, staff_perspective]
+Contributor:
+  type: object
+  additionalProperties: false
+  required: [display_name, designation, user_id]
+  properties:
+    display_name: { type: string, minLength: 1, maxLength: 60 }
+    designation: { type: [string, 'null'], minLength: 1, maxLength: 60 }
+    user_id:
+      anyOf: [{ $ref: './common.yaml#/Id' }, { type: 'null' }]
+StoryCard:
+  description: A story in a grid or strip.
+  type: object
+  additionalProperties: false
+  required: [id, type, title, district_id, upazila_id, cover, contributor, published_at, duration_s]
+  properties:
+    id: { $ref: './common.yaml#/Id' }
+    type: { $ref: '#/StoryType' }
+    title:
+      description: 2 lines at 18px on 276px.
+      allOf: [{ $ref: './common.yaml#/LText70' }]
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    upazila_id:
+      anyOf: [{ $ref: './common.yaml#/UpazilaId' }, { type: 'null' }]
+    cover:
+      description: Any ratio; width and height drive the grid.
+      allOf: [{ $ref: './common.yaml#/Image' }]
+    contributor: { $ref: '#/Contributor' }
+    published_at: { $ref: './common.yaml#/DateTime' }
+    duration_s:
+      description: Video stories only; null otherwise.
+      type: [integer, 'null']
+      minimum: 0
+StoryPage:
+  type: object
+  additionalProperties: false
+  required: [items, next_cursor, total]
+  properties:
+    items:
+      type: array
+      maxItems: 50
+      items: { $ref: '#/StoryCard' }
+    next_cursor: { $ref: './pagination.yaml#/NextCursor' }
+    total: { type: integer, minimum: 0 }
+StoryBase:
+  description: Fields every story type has.
+  type: object
+  required:
+    - id
+    - type
+    - title
+    - caption
+    - contributor
+    - published_at
+    - taken_at
+    - district_id
+    - upazila_id
+    - cover
+    - status
+    - consent_on_file
+  properties:
+    id: { $ref: './common.yaml#/Id' }
+    type: { $ref: '#/StoryType' }
+    title: { $ref: './common.yaml#/LText70' }
+    caption:
+      description: Detail page only.
+      anyOf: [{ $ref: './common.yaml#/LText200' }, { type: 'null' }]
+    contributor: { $ref: '#/Contributor' }
+    published_at:
+      description: Null only while the story is in review.
+      anyOf: [{ $ref: './common.yaml#/DateTime' }, { type: 'null' }]
+    taken_at:
+      anyOf: [{ $ref: './common.yaml#/Date' }, { type: 'null' }]
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    upazila_id:
+      anyOf: [{ $ref: './common.yaml#/UpazilaId' }, { type: 'null' }]
+    cover: { $ref: './common.yaml#/Image' }
+    status: { $ref: '#/ReviewStatus' }
+    consent_on_file: { type: boolean }
+Story:
+  description: Story detail, one shape per type (discriminated by `type`).
+  oneOf:
+    - $ref: '#/StoryPhoto'
+    - $ref: '#/StoryVideo'
+    - $ref: '#/StorySocial'
+    - $ref: '#/StoryArticle'
+StoryPhoto:
+  allOf: [{ $ref: '#/StoryBase' }]
+  type: object
+  required: [type, photos]
+  unevaluatedProperties: false
+  properties:
+    type: { type: string, const: photo }
+    photos:
+      description: Swipe gallery; caption and credit per photo come from each Image.
+      type: array
+      minItems: 1
+      maxItems: 30
+      items: { $ref: './common.yaml#/Image' }
+StoryVideo:
+  allOf: [{ $ref: '#/StoryBase' }]
+  type: object
+  required: [type, video]
+  unevaluatedProperties: false
+  properties:
+    type: { type: string, const: video }
+    video:
+      description: YouTube or Facebook behind a tap-to-load facade (D10 a); self only if the backend transcodes.
+      type: object
+      additionalProperties: false
+      required: [provider, url, poster, duration_s]
+      properties:
+        provider: { type: string, enum: [youtube, facebook, self] }
+        url: { $ref: './common.yaml#/HttpsUrl' }
+        poster:
+          description: 16:9.
+          allOf: [{ $ref: './common.yaml#/Image' }]
+        duration_s: { type: [integer, 'null'], minimum: 0 }
+StorySocial:
+  allOf: [{ $ref: '#/StoryBase' }]
+  type: object
+  required: [type, social]
+  unevaluatedProperties: false
+  properties:
+    type: { type: string, const: social_post }
+    social:
+      description: >-
+        A static snapshot card. If the original is deleted, the stored snapshot stays,
+        labelled with captured_at.
+      type: object
+      additionalProperties: false
+      required:
+        [platform, url, author_handle, posted_at, snapshot_text, snapshot_image, captured_at]
+      properties:
+        platform: { type: string, enum: [facebook, instagram, x, linkedin, youtube, other] }
+        url: { $ref: './common.yaml#/HttpsUrl' }
+        author_handle: { type: string, minLength: 1, maxLength: 60 }
+        posted_at: { $ref: './common.yaml#/DateTime' }
+        snapshot_text: { type: string, maxLength: 280 }
+        snapshot_image:
+          anyOf: [{ $ref: './common.yaml#/Image' }, { type: 'null' }]
+        captured_at: { $ref: './common.yaml#/DateTime' }
+StoryArticle:
+  allOf: [{ $ref: '#/StoryBase' }]
+  type: object
+  required: [type, body]
+  unevaluatedProperties: false
+  properties:
+    type: { type: string, enum: [blog, staff_perspective] }
+    body:
+      description: Rich text, at most 68ch wide in the UI, with inline images and captions.
+      allOf: [{ $ref: './common.yaml#/LRich' }]
+
+# ---- Award winners -----------------------------------------------------------------------------
+AwardBase:
+  description: >-
+    Fields every award shape has. Open on purpose (no additionalProperties), so AwardSummary
+    and AwardWinner can each close it with unevaluatedProperties.
+  type: object
+  required:
+    - id
+    - year
+    - name
+    - photo
+    - designation
+    - programme
+    - posting
+    - tenure_years
+    - quote
+    - bio_short
+  properties:
+    id: { $ref: './common.yaml#/Id' }
+    year: { type: integer, minimum: 2000, maximum: 2100 }
+    name: { $ref: './common.yaml#/LText40' }
+    photo:
+      description: 4:5, an active portrait (not posed); consent required. Null → neutral placeholder.
+      anyOf: [{ $ref: './common.yaml#/Image' }, { type: 'null' }]
+    designation: { $ref: './common.yaml#/LText40' }
+    programme: { $ref: './common.yaml#/LText30' }
+    posting:
+      description: Where the winner works (AR-17), e.g. সারিয়াকান্দি, বগুড়া.
+      type: object
+      additionalProperties: false
+      required: [upazila_id, district_id]
+      properties:
+        upazila_id:
+          anyOf: [{ $ref: './common.yaml#/UpazilaId' }, { type: 'null' }]
+        district_id: { $ref: './common.yaml#/DistrictId' }
+    tenure_years: { type: integer, minimum: 0, maximum: 60 }
+    quote:
+      description: Home variant, 3 lines at 21px. Null until supplied (separate from the bio).
+      anyOf: [{ $ref: './common.yaml#/LText120' }, { type: 'null' }]
+    bio_short:
+      description: District variant, 4 lines at 17px. Null until supplied.
+      anyOf: [{ $ref: './common.yaml#/LText200' }, { type: 'null' }]
+AwardSummary:
+  description: >-
+    Sir Fazle Hasan Abed Values Award winner as shown on home, the district page and the
+    list. Order: year descending, then name.
+  allOf: [{ $ref: '#/AwardBase' }]
+  type: object
+  unevaluatedProperties: false
+AwardWinner:
+  description: The award detail (biography page).
+  allOf: [{ $ref: '#/AwardBase' }]
+  type: object
+  required: [bio_full, featured_on_home]
+  unevaluatedProperties: false
+  properties:
+    bio_full:
+      anyOf: [{ $ref: './common.yaml#/LRich4000' }, { type: 'null' }]
+    featured_on_home: { type: boolean }
+AwardPage:
+  type: object
+  additionalProperties: false
+  required: [items, next_cursor, total]
+  properties:
+    items:
+      type: array
+      maxItems: 50
+      items: { $ref: '#/AwardSummary' }
+    next_cursor: { $ref: './pagination.yaml#/NextCursor' }
+    total: { type: integer, minimum: 0 }
+
+# ---- Documents -----------------------------------------------------------------------------------
+DocumentAccess:
+  description: >-
+    Access tier (04 §2B, D11). The user needs doc.download:{tier}. Restricted rows the user
+    can't download are left out of lists (no "request access" flow unless BRAC asks for it).
+  type: string
+  enum: [public, staff, restricted]
+Document:
+  description: 'A report PDF. Order: year descending, then district before division before national.'
+  type: object
+  additionalProperties: false
+  required: [id, title, scope, year, language, file, access, district_id, division_id]
+  properties:
+    id: { $ref: './common.yaml#/Id' }
+    title: { $ref: './common.yaml#/LText80' }
+    scope: { type: string, enum: [district, division, national] }
+    year: { type: integer, minimum: 1972, maximum: 2100 }
+    language: { $ref: './common.yaml#/Lang' }
+    file:
+      type: object
+      additionalProperties: false
+      required: [url, mime, bytes, pages]
+      properties:
+        url:
+          description: >-
+            Signed, stable download URL (served with Content-Disposition: attachment). Null for
+            restricted documents: call GET /documents/{id}/download for a short-lived URL.
+          anyOf: [{ $ref: './common.yaml#/MediaUrl' }, { type: 'null' }]
+        mime: { type: string, enum: [application/pdf] }
+        bytes: { type: integer, minimum: 1 }
+        pages: { type: [integer, 'null'], minimum: 1 }
+    access: { $ref: '#/DocumentAccess' }
+    district_id:
+      description: Set when scope is district.
+      anyOf: [{ $ref: './common.yaml#/DistrictId' }, { type: 'null' }]
+    division_id:
+      description: Set when scope is district or division.
+      anyOf: [{ $ref: './common.yaml#/DivisionId' }, { type: 'null' }]
+DocumentPage:
+  type: object
+  additionalProperties: false
+  required: [items, next_cursor, total]
+  properties:
+    items:
+      type: array
+      maxItems: 50
+      items: { $ref: '#/Document' }
+    next_cursor: { $ref: './pagination.yaml#/NextCursor' }
+    total: { type: integer, minimum: 0 }
+DocumentDownload:
+  type: object
+  additionalProperties: false
+  required: [url, expires_at]
+  properties:
+    url: { $ref: './common.yaml#/MediaUrl' }
+    expires_at: { $ref: './common.yaml#/DateTime' }

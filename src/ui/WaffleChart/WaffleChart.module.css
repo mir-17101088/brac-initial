@@ -1,0 +1,105 @@
+/* WaffleChart (DESIGN-SPEC §4.49, DistrictA board): caption in the subheading role (21/22,
+   1.4, title weight) with the key phrase 700 magenta-ink; 10×10 grid 16px below, gap 4;
+   legend 14/1.5/500 (board) with 12px swatches, gap 8 / 24. Magenta is #EC008C in both
+   themes (a 3:1 graphic mark on surface, CONTRAST-JATRA). */
+.caption {
+  font-family: var(--font-display);
+  font-size: var(--type-subheading-size);
+  line-height: var(--type-subheading-lh);
+  font-weight: var(--type-subheading-wt);
+  font-stretch: var(--type-subheading-wdth);
+}
+
+.caption strong {
+  font-weight: 700;
+  color: var(--color-magenta-ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: var(--space-0-5);
+}
+
+.caption + .grid,
+.caption + .bar {
+  margin-top: var(--space-2);
+}
+
+/* A square whatever the column width: the 1.5px edges (3px) come off the padding. Every cell
+   carries the edge, so filled and outlined squares are the same size. */
+.cell {
+  display: block;
+  height: 0;
+  padding-bottom: calc(100% - 3px);
+  border: 1.5px solid var(--color-ink);
+}
+
+.women {
+  border-color: var(--color-magenta);
+  background: var(--color-magenta);
+}
+
+.other {
+  border-color: var(--color-ink-muted);
+  background: var(--color-ink-muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-lh);
+  font-weight: var(--type-label-wt);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--color-ink);
+}
+
+/* ---- Split bar (Components5 "StatRow + split bar"): 14px high (the feature puts it 20px
+   under the StatRow); the legend 15/1.55 spread to both ends, shares bold, the women's share
+   magenta-ink (R1: small text never in plain magenta). ---- */
+.bar {
+  display: flex;
+  height: 14px;
+  background: var(--color-surface-muted);
+}
+
+.bar > span {
+  display: block;
+}
+
+.rest {
+  background: var(--color-surface-muted);
+}
+
+.barLegend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+  margin-top: var(--space-1);
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-lh);
+  font-weight: var(--type-meta-wt);
+}
+
+.barLegend strong {
+  font-weight: 700;
+}
+
+.barLegend .share {
+  color: var(--color-magenta-ink);
+}

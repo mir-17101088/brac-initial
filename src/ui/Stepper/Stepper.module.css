@@ -1,0 +1,146 @@
+/* Stepper (DESIGN-SPEC §4.37, Jatra §10.6). Mobile: back (small TextLink look), label 14/500
+   ink-muted, three 4px bars (done/current ink, upcoming rule-light; on a field: the field's
+   text / numeral colours, identical in both themes). Desktop rail: 56px rows, 32px squares. */
+.stepper {
+  min-width: 0;
+}
+
+.back {
+  margin-top: -12px;
+}
+
+.label {
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-lh);
+  font-weight: var(--type-label-wt);
+  color: var(--color-ink-muted);
+}
+
+.bars {
+  display: flex;
+  gap: var(--space-0-5);
+  margin-top: var(--space-1);
+}
+
+.bar {
+  flex: 1;
+  height: 4px;
+  background: var(--color-rule-light);
+}
+
+.barOn {
+  background: var(--color-ink);
+}
+
+/* On a chapter field. */
+.fDistrict {
+  --st-text: var(--chapter-district-text);
+  --st-upcoming: var(--chapter-district-numeral);
+}
+
+.fBrac {
+  --st-text: var(--chapter-brac-text);
+  --st-upcoming: var(--chapter-brac-numeral);
+}
+
+.fContext {
+  --st-text: var(--chapter-context-text);
+  --st-upcoming: var(--chapter-context-numeral);
+}
+
+.fVisit {
+  --st-text: var(--chapter-visit-text);
+  --st-upcoming: var(--chapter-visit-numeral);
+}
+
+.fYou {
+  --st-text: var(--chapter-you-text);
+  --st-upcoming: var(--chapter-you-numeral);
+}
+
+.fDeep {
+  --st-text: var(--color-on-deep);
+  --st-upcoming: var(--color-risk-track);
+}
+
+.onField {
+  color: var(--st-text);
+}
+
+.onField .label {
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-lh);
+  font-weight: 600;
+  color: var(--st-text);
+}
+
+.onField .back {
+  color: var(--st-text);
+}
+
+.onField .bar {
+  background: var(--st-upcoming);
+}
+
+.onField .barOn {
+  background: var(--st-text);
+}
+
+/* ---- Desktop rail ------------------------------------------------------------------------ */
+.rail {
+  min-width: 0;
+}
+
+.row {
+  min-height: 56px;
+  display: flex;
+}
+
+.rowInner {
+  flex: 1;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  color: var(--color-ink-muted);
+  text-align: left;
+}
+
+.square {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink-muted);
+  font-size: var(--type-control-size);
+  line-height: 1;
+  font-weight: 600;
+}
+
+.squareOn {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.name {
+  min-width: 0;
+  font-size: var(--type-control-size);
+  line-height: var(--type-control-lh);
+  font-weight: var(--type-control-wt);
+}
+
+.nameNow {
+  color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .rowButton:hover .name {
+    text-decoration: underline;
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    text-underline-offset: 4px;
+  }
+}

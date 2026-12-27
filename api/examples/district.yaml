@@ -1,0 +1,459 @@
+# Rajbari (82). Text is BRAC's demo CSV verbatim (M4); counts, codes, areas and coordinates
+# come from upazila.json and the BRAC KML; neighbours from upazila polygon adjacency. Values
+# the CSV does not supply are null, never invented. Illustrative only: ids, timestamps,
+# image files, mark_path, Metric as_of months, document sizes and the English
+# values (translations for the example, not BRAC-supplied).
+
+district-rajbari:
+  summary: Rajbari core
+  value:
+    id: '82'
+    slug: rajbari
+    aliases: []
+    name: { bn: রাজবাড়ী, en: Rajbari }
+    name_fit:
+      bn:
+        {
+          wdth: { compact: 100, mobile: 100, tablet: 100, desktop: 100 },
+          size: { compact: null, mobile: null, tablet: null, desktop: null },
+        }
+      en:
+        {
+          wdth: { compact: 100, mobile: 100, tablet: 100, desktop: 100 },
+          size: { compact: null, mobile: null, tablet: null, desktop: null },
+        }
+    division_id: '30'
+    tagline: { bn: পদ্মাকূলের ঐতিহ্য ও সম্ভাবনাময় কৃষিভূমি, en: null }
+    hero_image:
+      id: img_rajbari_hero
+      width: 4000
+      height: 3000
+      alt: { bn: 'নমুনা ছবি: রাজবাড়ী', en: 'Sample image: Rajbari' }
+      credit: null
+      focal: { x: 0.5, y: 0.4 }
+      dominant_color: '#4D4F53'
+      consent_on_file: false
+      variants:
+        - { w: 360, format: avif, url: 'https://media.example.org/img/rajbari-hero/360.avif' }
+        - { w: 800, format: avif, url: 'https://media.example.org/img/rajbari-hero/800.avif' }
+        - { w: 1680, format: avif, url: 'https://media.example.org/img/rajbari-hero/1680.avif' }
+        - { w: 360, format: webp, url: 'https://media.example.org/img/rajbari-hero/360.webp' }
+        - { w: 800, format: webp, url: 'https://media.example.org/img/rajbari-hero/800.webp' }
+        - { w: 1680, format: webp, url: 'https://media.example.org/img/rajbari-hero/1680.webp' }
+        - { w: 360, format: jpeg, url: 'https://media.example.org/img/rajbari-hero/360.jpg' }
+        - { w: 800, format: jpeg, url: 'https://media.example.org/img/rajbari-hero/800.jpg' }
+        - { w: 1680, format: jpeg, url: 'https://media.example.org/img/rajbari-hero/1680.jpg' }
+    stats: { upazila_count: 5, branch_count: 35, area_km2: 1129 }
+    mark_path: 'M12 8L40 6L56 20L52 44L30 58L10 46L6 24Z'
+    neighbours: ['56', '29', '55', '44', '50', '76']
+    chapters:
+      - { id: district, has_content: true, updated_at: '2026-10-20T09:00:00+06:00' }
+      - { id: brac, has_content: true, updated_at: '2026-10-18T15:30:00+06:00' }
+      - { id: context, has_content: true, updated_at: '2026-10-11T10:00:00+06:00' }
+      - { id: visit, has_content: true, updated_at: '2026-10-11T10:00:00+06:00' }
+    updated_at: '2026-10-20T09:00:00+06:00'
+
+district-content-coming:
+  summary: >-
+    Bagerhat (01), content coming (CR-5): BRAC has not sent its content yet. Tagline and hero
+    null, every chapter without content (dated from the KML); name, stats, mark and
+    neighbours come from the KML and upazila.json as for every district.
+  value:
+    id: '01'
+    slug: bagerhat
+    aliases: []
+    name: { bn: বাগেরহাট, en: Bagerhat }
+    name_fit:
+      bn:
+        {
+          wdth: { compact: 100, mobile: 100, tablet: 100, desktop: 100 },
+          size: { compact: null, mobile: null, tablet: null, desktop: null },
+        }
+      en:
+        {
+          wdth: { compact: 100, mobile: 100, tablet: 100, desktop: 100 },
+          size: { compact: null, mobile: null, tablet: null, desktop: null },
+        }
+    division_id: '40'
+    tagline: null
+    hero_image: null
+    stats: { upazila_count: 9, branch_count: 30, area_km2: 3663 }
+    mark_path: 'M40 10L36 6L28 12L32 44L26 58L44 56L48 30Z'
+    neighbours: ['65', '35', '79', '04', '47']
+    chapters:
+      - { id: district, has_content: false, updated_at: '2026-09-23T19:38:00+06:00' }
+      - { id: brac, has_content: false, updated_at: '2026-09-23T19:38:00+06:00' }
+      - { id: context, has_content: false, updated_at: '2026-09-23T19:38:00+06:00' }
+      - { id: visit, has_content: false, updated_at: '2026-09-23T19:38:00+06:00' }
+    updated_at: '2026-09-23T19:38:00+06:00'
+
+chapter-district-rajbari:
+  summary: Chapter 1 (CSV 2). No structured facts or crops supplied yet.
+  value:
+    district_id: '82'
+    chapter: district
+    updated_at: '2026-10-20T09:00:00+06:00'
+    intro:
+      body:
+        bn: বর্তমান রাজবাড়ী জেলা বিভিন্ন সময়ে নাটোর জমিদারি, যশোর এবং পরবর্তীতে ১৮১১ সালে গঠিত ফরিদপুরের অংশ ছিল। ১৯৮৪ সালের ১ মার্চ গোয়ালন্দ মহকুমা নিয়ে এটি পূর্ণাঙ্গ জেলা হিসেবে প্রতিষ্ঠিত হয়। পদ্মা, গড়াই, চন্দনা, চত্রা, হড়াই ও কুমার—এই ছয়টি প্রধান নদীর পলিমাটি দ্বারা গঠিত জেলাটি মূলত কৃষিনির্ভর।
+        en: null
+      gov_portal_url: 'https://www.rajbari.gov.bd'
+      facts: []
+      rivers:
+        - { bn: পদ্মা, en: Padma }
+        - { bn: গড়াই, en: Gorai }
+        - { bn: চন্দনা, en: null }
+        - { bn: চত্রা, en: null }
+        - { bn: হড়াই, en: null }
+        - { bn: কুমার, en: null }
+      major_crops: null
+
+chapter-brac-rajbari:
+  summary: Chapter 2 (CSV 3, 5, 6)
+  value:
+    district_id: '82'
+    chapter: brac
+    updated_at: '2026-10-18T15:30:00+06:00'
+    glance:
+      staff_total: { value: 550, qualifier: plus, as_of: '2026-10', source: 'BRAC demo CSV, row 3' }
+      programme_count:
+        { value: 12, qualifier: exact, as_of: '2026-10', source: 'BRAC demo CSV, row 3' }
+      participant_total:
+        { value: 350000, qualifier: approx, as_of: '2026-10', source: 'BRAC demo CSV, row 3' }
+      participant_gender: { female_pct: 82, male_pct: 18, other_pct: null }
+    programmes:
+      - programme_id: prg_82_microfinance
+        name: { bn: মাইক্রোফাইন্যান্স, en: Microfinance }
+        sub_programmes:
+          - { bn: দাবী, en: Dabi }
+          - { bn: প্রগতি, en: Progoti }
+          - { bn: BCUP, en: BCUP }
+        participants: null
+        areas_covered: ['30820007', '30820029', '30820047', '30820073', '30820076']
+        image: null
+        order: 1
+      - programme_id: prg_82_health
+        name: { bn: ব্র্যাক স্বাস্থ্য কর্মসূচি, en: null }
+        sub_programmes:
+          - { bn: যক্ষ্মা নিয়ন্ত্রণ, en: null }
+        participants: null
+        areas_covered: null
+        image: null
+        order: 2
+    documents:
+      latest:
+        - id: doc_rajbari_2024
+          title: { bn: রাজবাড়ী বার্ষিক প্রতিবেদন ২০২৪, en: null }
+          scope: district
+          year: 2024
+          language: bn
+          file:
+            url: 'https://media.example.org/docs/rajbari-annual-2024.pdf'
+            mime: application/pdf
+            bytes: 2516582
+            pages: null
+          access: public
+          district_id: '82'
+          division_id: '30'
+        - id: doc_dhaka_div_2024
+          title: { bn: ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৪, en: null }
+          scope: division
+          year: 2024
+          language: bn
+          file:
+            url: 'https://media.example.org/docs/dhaka-division-annual-2024.pdf'
+            mime: application/pdf
+            bytes: 4194304
+            pages: null
+          access: staff
+          district_id: null
+          division_id: '30'
+        - id: doc_dhaka_div_2023
+          title: { bn: ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৩, en: null }
+          scope: division
+          year: 2023
+          language: bn
+          file:
+            url: 'https://media.example.org/docs/dhaka-division-annual-2023.pdf'
+            mime: application/pdf
+            bytes: 3984588
+            pages: null
+          access: staff
+          district_id: null
+          division_id: '30'
+      total: 3
+    awards:
+      latest:
+        - id: awd_2026_matin
+          year: 2026
+          name: { bn: মো. আব্দুল মতিন, en: null }
+          photo: null
+          designation: { bn: এলাকা ব্যবস্থাপক, en: null }
+          programme: { bn: মাইক্রোফাইন্যান্স (দাবি), en: null }
+          posting: { upazila_id: '50100081', district_id: '10' }
+          tenure_years: 22
+          quote: null
+          bio_short: null
+      total: 1
+
+chapter-context-rajbari:
+  summary: Chapter 3 (CSV 7–10). Risk months are null until BRAC sends real ones.
+  value:
+    district_id: '82'
+    chapter: context
+    updated_at: '2026-10-11T10:00:00+06:00'
+    risk:
+      narrative:
+        bn: পদ্মার ভাঙনে গোয়ালন্দ ও পাংশার চরাঞ্চলের বসতভিটা ও ফসলি জমি বিলীন হওয়ার প্রবণতা সবচেয়ে বেশি। আপৎকালীন ঝুঁকি মোকাবিলায় ব্র্যাকের স্থানীয় কর্মীরা সার্বক্ষণিক প্রস্তুত থাকেন।
+        en: null
+      hazards:
+        - type: river_erosion
+          name: { bn: নদীভাঙন, en: River erosion }
+          qualifier: { bn: পদ্মা ও গড়াই, en: Padma and Gorai }
+          level: 4
+          months: null
+          affected_upazila_ids: ['30820029', '30820073']
+          verified: true
+          source: 'BRAC demo CSV, row 7'
+        - type: flood
+          name: { bn: মৌসুমি বন্যা, en: Seasonal flood }
+          qualifier: null
+          level: 3
+          months: null
+          affected_upazila_ids: null
+          verified: true
+          source: 'BRAC demo CSV, row 7'
+        - type: nor_wester_storm
+          name: { bn: কালবৈশাখী ও আকস্মিক ঝড়, en: null }
+          qualifier: null
+          level: 2
+          months: null
+          affected_upazila_ids: null
+          verified: true
+          source: 'BRAC demo CSV, row 7'
+        - type: cold_wave
+          name: { bn: শীতকালীন শৈত্যপ্রবাহ, en: Cold wave }
+          qualifier: null
+          level: 2
+          months: null
+          affected_upazila_ids: null
+          verified: true
+          source: 'BRAC demo CSV, row 7'
+    institutions:
+      - institution_id: ins_82_govt_college
+        name: { bn: রাজবাড়ী সরকারি কলেজ, en: Rajbari Government College }
+        category: higher_education
+        type_label: { bn: উচ্চ শিক্ষা • জাতীয় বিশ্ববিদ্যালয়, en: null }
+        description: { bn: জেলার উচ্চশিক্ষার প্রধান ও ঐতিহ্যবাহী সরকারি বিদ্যাপীঠ, en: null }
+        photo: null
+        location: null
+        url: null
+        order: 1
+      - institution_id: ins_82_govt_high_school
+        name: { bn: রাজবাড়ী সরকারি উচ্চ বিদ্যালয় (বালক/বালিকা), en: null }
+        category: secondary_education
+        type_label: { bn: মাধ্যমিক ও উচ্চ মাধ্যমিক, en: null }
+        description:
+          { bn: রাজবাড়ী শহরের কেন্দ্রস্থলে অবস্থিত শীর্ষস্থানীয় ফলাফলধারী স্কুল, en: null }
+        photo: null
+        location: null
+        url: null
+        order: 2
+      - institution_id: ins_82_ttc
+        name: { bn: রাজবাড়ী টেকনিক্যাল ট্রেনিং সেন্টার (TTC), en: null }
+        category: technical
+        type_label: { bn: কারিগরি ও দক্ষতা উন্নয়ন, en: null }
+        description:
+          bn: যুব ও নারীদের বিভিন্ন ট্রেডে প্রশিক্ষণ ও বৈদেশিক কর্মসংস্থান উপযোগী কেন্দ্র
+          en: null
+        photo: null
+        location: null
+        url: null
+        order: 3
+    initiatives:
+      - initiative_id: ini_82_skills
+        theme: { bn: দক্ষতা প্রশিক্ষণ, en: Skills training }
+        description:
+          bn: যুব উন্নয়ন অধিদপ্তর ও টিটিসি রাজবাড়ীর মাধ্যমে কারিগরি এবং যুব-মহিলাদের ফ্রিল্যান্সিং ও সুইং প্রশিক্ষণ।
+          en: null
+        lead_agency: { bn: যুব উন্নয়ন অধিদপ্তর, en: Department of Youth Development }
+        doc_link: null
+        order: 1
+      - initiative_id: ini_82_health
+        theme: { bn: স্বাস্থ্য অবকাঠামো, en: null }
+        description:
+          bn: রাজবাড়ী সদর ২৫০ শয্যাবিশিষ্ট আধুনিক হাসপাতাল এবং পদ্মা নদী শাসন ও তীর সংরক্ষণ প্রকল্প।
+          en: null
+        lead_agency: null
+        doc_link: null
+        order: 2
+      - initiative_id: ini_82_social
+        theme: { bn: সামাজিক সুরক্ষা, en: Social protection }
+        description:
+          bn: আশ্রয়ণ প্রকল্প এবং পাংশা উপজেলায় পাইলট ফ্যামিলি কার্ডের মাধ্যমে ভাতা ও খাদ্য সহায়তা।
+          en: null
+        lead_agency: null
+        doc_link: null
+        order: 3
+    ngos:
+      active_count:
+        { value: 45, qualifier: approx, as_of: '2026-10', source: 'BRAC demo CSV, row 10' }
+      organisations:
+        - { name: { bn: আশা, en: ASA }, work_areas: null, focus_upazila_ids: null, url: null }
+        - name: { bn: বাংলাদেশ গ্রামীণ ব্যাংক, en: null }
+          work_areas: null
+          focus_upazila_ids: null
+          url: null
+        - { name: { bn: টিএমএসএস, en: TMSS }, work_areas: null, focus_upazila_ids: null, url: null }
+        - name: { bn: টিআইবিএসডিসি, en: null }
+          work_areas: null
+          focus_upazila_ids: null
+          url: null
+        - name: { bn: জাগরণী চক্র, en: null }
+          work_areas: null
+          focus_upazila_ids: null
+          url: null
+        - name: { bn: সাজেদা ফাউন্ডেশন, en: Sajida Foundation }
+          work_areas: null
+          focus_upazila_ids: null
+          url: null
+        - name: { bn: মুক্তি মহিলা সমিতি, en: null }
+          work_areas: null
+          focus_upazila_ids: null
+          url: null
+
+chapter-visit-rajbari:
+  summary: Chapter 4 (CSV 11–12). No geo-locations or photos supplied yet.
+  value:
+    district_id: '82'
+    chapter: visit
+    updated_at: '2026-10-11T10:00:00+06:00'
+    before_you_go:
+      routes:
+        - mode: rail
+          operators:
+            - { bn: সুন্দরবন এক্সপ্রেস, en: Sundarban Express }
+            - { bn: বেনাপোল এক্সপ্রেস, en: Benapole Express }
+            - { bn: মধুমতী এক্সপ্রেস, en: Modhumoti Express }
+          stops:
+            - { name: { bn: ঢাকা, en: Dhaka }, leg_to_next: train, leg_note: null }
+            - { name: { bn: রাজবাড়ী, en: Rajbari }, leg_to_next: null, leg_note: null }
+          journey_hours: null
+        - mode: road
+          operators:
+            - { bn: গোল্ডেন লাইন, en: Golden Line }
+            - { bn: রাবেয়া, en: null }
+          stops:
+            - { name: { bn: গাবতলী, en: Gabtoli }, leg_to_next: bus, leg_note: null }
+            - { name: { bn: পাটুরিয়া, en: Paturia }, leg_to_next: ferry, leg_note: null }
+            - { name: { bn: দৌলতদিয়া, en: Daulatdia }, leg_to_next: bus, leg_note: null }
+            - { name: { bn: রাজবাড়ী, en: Rajbari }, leg_to_next: null, leg_note: null }
+          journey_hours: null
+      accommodation:
+        - name: { bn: রাজবাড়ী কনভেনশন সেন্টার ও গেস্টহাউস, en: null }
+          ownership: private
+          phone: null
+          location: null
+          policy_note: null
+        - name: { bn: জেলা সার্কিট হাউস, en: District Circuit House }
+          ownership: government
+          phone: null
+          location: null
+          policy_note: null
+        - name: { bn: জেলা পরিষদ ডাকবাংলো, en: null }
+          ownership: government
+          phone: null
+          location: null
+          policy_note: null
+      contacts:
+        - label: { bn: সদর হাসপাতাল, en: Sadar Hospital }
+          type: hospital
+          phone: '+8802000000003'
+          location: null
+        - label: { bn: সদর থানা, en: Sadar Police Station }
+          type: police
+          phone: '+8801000000001'
+          location: null
+        - label: { bn: ফায়ার সার্ভিস, en: Fire Service }
+          type: fire
+          phone: '+8801000000002'
+          location: null
+    places:
+      - place_id: plc_82_mir_mosharraf
+        name: { bn: মীর মশাররফ হোসেন স্মৃতি কেন্দ্র, en: null }
+        locality: { bn: 'পদমদী, বালিয়াকান্দি', en: null }
+        upazila_id: '30820007'
+        caption: { bn: বিষাদসিন্ধু রচয়িতার সমাধি এবং সমৃদ্ধ লাইব্রেরি ও জাদুঘর।, en: null }
+        photo: null
+        location: null
+        order: 1
+      - place_id: plc_82_godar_bazar
+        name: { bn: গোদার বাজার পদ্মার পাড়, en: null }
+        locality: { bn: রাজবাড়ী শহর, en: null }
+        upazila_id: '30820076'
+        caption: { bn: রাজবাড়ী শহর সংলগ্ন জনপ্রিয় বিনোদন ও প্রাকৃতিক স্থান।, en: null }
+        photo: null
+        location: null
+        order: 2
+      - place_id: plc_82_jor_bangla
+        name: { bn: জোড় বাংলা মন্দির ও নীলকুঠি, en: null }
+        locality: { bn: কালুখালী, en: null }
+        upazila_id: '30820047'
+        caption: { bn: কালুখালী উপজেলায় অবস্থিত ঐতিহাসিক প্রত্নতাত্ত্বিক নিদর্শন, en: null }
+        photo: null
+        location: null
+        order: 3
+    foods:
+      - food_id: fod_82_chomchom
+        name: { bn: ঐতিহ্যবাহী রাজবাড়ীর চমচম, en: null }
+        description:
+          { bn: ঘন ক্ষীর ও খাঁটি ছানা দিয়ে প্রস্তুত এই চমচম সমগ্র দেশে জনপ্রিয়, en: null }
+        where_to_find:
+          bn: রাজবাড়ী পানবাজারের ‘নির্মল মিষ্টান্ন ভান্ডার’ ও ‘শংকর মিষ্টান্ন ভান্ডার’
+          en: null
+        location: null
+        photo: null
+        recipe_url: null
+        order: 1
+
+offices-rajbari:
+  summary: >-
+    Excerpt (2 of 35). Office and union names are English-only in the KML, so bn is null until
+    BRAC supplies it (D6, CR-1); রাজবাড়ী সদর is the CSV's row 4 name.
+  value:
+    district_id: '82'
+    updated_at: '2026-10-20T09:00:00+06:00'
+    total: 35
+    items:
+      - office_id: ofc_0471
+        code: '471'
+        type: branch
+        category: dabi_progoti
+        csp_type: null
+        name: { bn: null, en: Baliakandi }
+        programmes: [dabi, progoti, bcup]
+        address:
+          bn: 'গ্রাম: ইলিশকোল,পো: বালিয়াকান্দি, থানা: বালিয়াকান্দি, জেলা: রাজবাড়ী। ল্যান্ডমার্ক: জামালপুর রোড(ব'
+          en: null
+        union: { bn: null, en: Baharpur }
+        upazila_id: '30820007'
+        district_id: '82'
+        division_id: '30'
+        location: { lat: 23.635255, lon: 89.554107 }
+        phone: null
+      - office_id: ofc_0463
+        code: '463'
+        type: branch
+        category: dabi_progoti
+        csp_type: null
+        name: { bn: রাজবাড়ী সদর, en: Rajbari sadar }
+        programmes: [dabi, progoti, bcup, scdp]
+        address:
+          bn: 'হোল্ডিং নম্বর:০১৭৩,গ্রাম: সজ্জনকান্দা,পোষ্ট: রাজবাড়ী,থানা: রাজবাড়ী সদর,জেলা: রাজবাড়ী'
+          en: null
+        union: { bn: null, en: Rajbari Paurashava }
+        upazila_id: '30820076'
+        district_id: '82'
+        division_id: '30'
+        location: { lat: 23.745103, lon: 89.645965 }
+        phone: null

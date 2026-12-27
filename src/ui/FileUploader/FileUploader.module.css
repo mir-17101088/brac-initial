@@ -1,0 +1,112 @@
+/* Uploader and UploadItem (DESIGN-SPEC §4.38, Jatra §10.6). Rows 72px with a 1px rule-light
+   divider; progress ink on surface-muted (4px, scaleX fill, no transition so it never lags
+   the real value); the row leaves with a 160ms opacity fade (instant under Lite). */
+.uploader {
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+  color: var(--color-ink);
+}
+
+.hint {
+  margin-top: var(--space-0-5);
+}
+
+.add {
+  margin-top: var(--space-1);
+}
+
+.list {
+  margin-top: var(--space-1);
+}
+
+.item {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-rule-light);
+  transition: opacity var(--dur-release) var(--ease-exit);
+}
+
+.leaving {
+  opacity: 0;
+}
+
+.thumb {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.placeholder {
+  background: var(--color-placeholder);
+}
+
+.fileTile {
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Middle ellipsis: the head ellipsizes, the tail (extension) always shows. */
+.name {
+  display: flex;
+  min-width: 0;
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-lh);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.head {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tail {
+  flex-shrink: 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusDone {
+  color: var(--color-ink);
+}
+
+.bar {
+  display: block;
+  height: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--color-ink);
+  transform-origin: left center;
+}
+
+.retry {
+  font-size: var(--type-meta-size);
+}

@@ -1,0 +1,234 @@
+{
+  "district_id": "82",
+  "chapter": "visit",
+  "updated_at": "2026-09-26T16:25:00+06:00",
+  "before_you_go": {
+    "routes": [
+      {
+        "mode": "rail",
+        "operators": [
+          {
+            "bn": "সুন্দরবন এক্সপ্রেস",
+            "en": null
+          },
+          {
+            "bn": "বেনাপোল এক্সপ্রেস",
+            "en": null
+          },
+          {
+            "bn": "মধুমতী এক্সপ্রেস",
+            "en": null
+          }
+        ],
+        "stops": [
+          {
+            "name": {
+              "bn": "ঢাকা",
+              "en": null
+            },
+            "leg_to_next": "train",
+            "leg_note": null
+          },
+          {
+            "name": {
+              "bn": "রাজবাড়ী",
+              "en": null
+            },
+            "leg_to_next": null,
+            "leg_note": null
+          }
+        ],
+        "journey_hours": null
+      },
+      {
+        "mode": "road",
+        "operators": [
+          {
+            "bn": "গোল্ডেন লাইন",
+            "en": null
+          },
+          {
+            "bn": "রাবেয়া",
+            "en": null
+          }
+        ],
+        "stops": [
+          {
+            "name": {
+              "bn": "গাবতলী",
+              "en": null
+            },
+            "leg_to_next": "bus",
+            "leg_note": null
+          },
+          {
+            "name": {
+              "bn": "পাটুরিয়া",
+              "en": null
+            },
+            "leg_to_next": "ferry",
+            "leg_note": null
+          },
+          {
+            "name": {
+              "bn": "দৌলতদিয়া",
+              "en": null
+            },
+            "leg_to_next": "bus",
+            "leg_note": null
+          },
+          {
+            "name": {
+              "bn": "রাজবাড়ী",
+              "en": null
+            },
+            "leg_to_next": null,
+            "leg_note": null
+          }
+        ],
+        "journey_hours": null
+      }
+    ],
+    "accommodation": [
+      {
+        "name": {
+          "bn": "রাজবাড়ী কনভেনশন সেন্টার ও গেস্টহাউস",
+          "en": null
+        },
+        "ownership": "private",
+        "phone": null,
+        "location": null,
+        "policy_note": null
+      },
+      {
+        "name": {
+          "bn": "জেলা সার্কিট হাউস",
+          "en": null
+        },
+        "ownership": "government",
+        "phone": null,
+        "location": null,
+        "policy_note": null
+      },
+      {
+        "name": {
+          "bn": "জেলা পরিষদ ডাকবাংলো",
+          "en": null
+        },
+        "ownership": "government",
+        "phone": null,
+        "location": null,
+        "policy_note": null
+      }
+    ],
+    "contacts": [
+      {
+        "label": {
+          "bn": "সদর হাসপাতাল",
+          "en": null
+        },
+        "type": "hospital",
+        "phone": "+8802000000003",
+        "location": null
+      },
+      {
+        "label": {
+          "bn": "সদর থানা",
+          "en": null
+        },
+        "type": "police",
+        "phone": "+8801000000001",
+        "location": null
+      },
+      {
+        "label": {
+          "bn": "ফায়ার সার্ভিস",
+          "en": null
+        },
+        "type": "fire",
+        "phone": "+8801000000002",
+        "location": null
+      }
+    ]
+  },
+  "places": [
+    {
+      "place_id": "plc_82_1",
+      "name": {
+        "bn": "মীর মশাররফ হোসেন স্মৃতি কেন্দ্র",
+        "en": null
+      },
+      "locality": {
+        "bn": "পদমদী, বালিয়াকান্দি",
+        "en": null
+      },
+      "upazila_id": "30820007",
+      "caption": {
+        "bn": "বিষাদসিন্ধু রচয়িতার সমাধি এবং সমৃদ্ধ লাইব্রেরি ও জাদুঘর।",
+        "en": null
+      },
+      "photo": null,
+      "location": null,
+      "order": 1
+    },
+    {
+      "place_id": "plc_82_2",
+      "name": {
+        "bn": "গোদার বাজার পদ্মার পাড়",
+        "en": null
+      },
+      "locality": {
+        "bn": "রাজবাড়ী শহর",
+        "en": null
+      },
+      "upazila_id": "30820076",
+      "caption": {
+        "bn": "রাজবাড়ী শহর সংলগ্ন জনপ্রিয় বিনোদন ও প্রাকৃতিক স্থান।",
+        "en": null
+      },
+      "photo": null,
+      "location": null,
+      "order": 2
+    },
+    {
+      "place_id": "plc_82_3",
+      "name": {
+        "bn": "জোড় বাংলা মন্দির ও নীলকুঠি",
+        "en": null
+      },
+      "locality": {
+        "bn": "কালুখালী",
+        "en": null
+      },
+      "upazila_id": "30820047",
+      "caption": {
+        "bn": "কালুখালী উপজেলায় অবস্থিত ঐতিহাসিক প্রত্নতাত্ত্বিক নিদর্শন",
+        "en": null
+      },
+      "photo": null,
+      "location": null,
+      "order": 3
+    }
+  ],
+  "foods": [
+    {
+      "food_id": "fod_82_1",
+      "name": {
+        "bn": "ঐতিহ্যবাহী রাজবাড়ীর চমচম",
+        "en": null
+      },
+      "description": {
+        "bn": "ঘন ক্ষীর ও খাঁটি ছানা দিয়ে প্রস্তুত এই চমচম সমগ্র দেশে জনপ্রিয়",
+        "en": null
+      },
+      "where_to_find": {
+        "bn": "রাজবাড়ী পানবাজারের ‘নির্মল মিষ্টান্ন ভান্ডার’ ও ‘শংকর মিষ্টান্ন ভান্ডার’",
+        "en": null
+      },
+      "location": null,
+      "photo": null,
+      "recipe_url": null,
+      "order": 1
+    }
+  ]
+}

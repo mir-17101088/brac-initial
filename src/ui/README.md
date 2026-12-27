@@ -1,0 +1,1 @@
+One folder per DESIGN-SPEC §4 component (Component.tsx, .module.css, .test.tsx, .catalogue.tsx). Owners: F8a (primitives, forms), F8b (content), F8c (shell); see ARCHITECTURE §11. Imports only lib, i18n and styles.

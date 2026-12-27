@@ -1,0 +1,42 @@
+/* SegmentedControl (DESIGN-SPEC §4.44, Jatra §10.6): 1px ink frame, segments 44px 15/1/500;
+   selected = ink fill / on-ink; hover = surface-muted + underline; focus ring inset (.inset)
+   because the segments touch. Three theme segments fit 272px at 320 (§10.1). */
+.group {
+  display: flex;
+  border: 1px solid var(--color-ink);
+}
+
+.seg {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  font-family: var(--font-text);
+  font-size: var(--type-chip-size);
+  line-height: var(--type-chip-lh);
+  font-weight: var(--type-chip-wt);
+  white-space: nowrap;
+  color: var(--color-ink);
+  background: transparent;
+}
+
+.seg:active {
+  background: var(--color-surface-muted);
+}
+
+@media (hover: hover) {
+  .seg:hover {
+    background: var(--color-surface-muted);
+    text-decoration: underline;
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    text-underline-offset: 4px;
+  }
+}
+
+.on,
+.on:active,
+.on:hover {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  text-decoration: none;
+}

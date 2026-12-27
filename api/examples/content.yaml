@@ -1,0 +1,217 @@
+# Stories: the CSV has no real stories yet (row 14 describes the slot), so every story here
+# is a labelled sample ("নমুনা"). The award winner is CSV row 6 verbatim; its photo, quote
+# and biographies are not supplied, so they are null. Ids, URLs, timestamps and file sizes
+# are illustrative.
+
+story-page:
+  summary: Rajbari stories, first page (sample content)
+  value:
+    items:
+      - id: sty_sample_photo
+        type: photo
+        title: { bn: 'নমুনা গল্প: ছবির গল্প', en: 'Sample story: photo story' }
+        district_id: '82'
+        upazila_id: '30820029'
+        cover: &sample-cover
+          id: img_sample_cover
+          width: 4000
+          height: 3000
+          alt: { bn: 'নমুনা ছবি', en: 'Sample image' }
+          credit: null
+          focal: { x: 0.5, y: 0.5 }
+          dominant_color: '#4D4F53'
+          consent_on_file: true
+          variants:
+            - { w: 480, format: avif, url: 'https://media.example.org/img/sample-cover/480.avif' }
+            - { w: 480, format: webp, url: 'https://media.example.org/img/sample-cover/480.webp' }
+            - { w: 480, format: jpeg, url: 'https://media.example.org/img/sample-cover/480.jpg' }
+            - { w: 800, format: jpeg, url: 'https://media.example.org/img/sample-cover/800.jpg' }
+        contributor: &sample-contributor
+          display_name: নমুনা কর্মী
+          designation: শাখা ব্যবস্থাপক
+          user_id: usr_staff_demo
+        published_at: '2026-10-15T12:00:00+06:00'
+        duration_s: null
+      - id: sty_sample_video
+        type: video
+        title: { bn: 'নমুনা গল্প: ভিডিও', en: 'Sample story: video' }
+        district_id: '82'
+        upazila_id: null
+        cover: *sample-cover
+        contributor: *sample-contributor
+        published_at: '2026-10-02T09:00:00+06:00'
+        duration_s: 95
+    next_cursor: 'eyJwIjoiMjAyNi0xMC0wMlQwOTowMDowMCswNjowMCJ9'
+    total: 14
+
+story-page-empty:
+  summary: A filter with no stories
+  value: { items: [], next_cursor: null, total: 0 }
+
+story-photo:
+  summary: Photo story (sample)
+  value:
+    id: sty_sample_photo
+    type: photo
+    title: { bn: 'নমুনা গল্প: ছবির গল্প', en: 'Sample story: photo story' }
+    caption: { bn: 'নমুনা ক্যাপশন', en: 'Sample caption' }
+    contributor: *sample-contributor
+    published_at: '2026-10-15T12:00:00+06:00'
+    taken_at: '2026-10-10'
+    district_id: '82'
+    upazila_id: '30820029'
+    cover: *sample-cover
+    status: approved
+    consent_on_file: true
+    photos:
+      - *sample-cover
+      - *sample-cover
+
+story-video:
+  summary: Video story behind a facade (sample)
+  value:
+    id: sty_sample_video
+    type: video
+    title: { bn: 'নমুনা গল্প: ভিডিও', en: 'Sample story: video' }
+    caption: null
+    contributor: *sample-contributor
+    published_at: '2026-10-02T09:00:00+06:00'
+    taken_at: null
+    district_id: '82'
+    upazila_id: null
+    cover: *sample-cover
+    status: approved
+    consent_on_file: true
+    video:
+      provider: youtube
+      url: 'https://www.youtube-nocookie.com/embed/SAMPLEID000'
+      poster: *sample-cover
+      duration_s: 95
+
+story-social:
+  summary: Social post snapshot (sample)
+  value:
+    id: sty_sample_social
+    type: social_post
+    title: { bn: 'নমুনা পোস্ট', en: 'Sample post' }
+    caption: null
+    contributor: *sample-contributor
+    published_at: '2026-09-20T18:00:00+06:00'
+    taken_at: null
+    district_id: '82'
+    upazila_id: null
+    cover: *sample-cover
+    status: approved
+    consent_on_file: true
+    social:
+      platform: facebook
+      url: 'https://www.facebook.com/example/posts/1'
+      author_handle: example
+      posted_at: '2026-09-19T20:15:00+06:00'
+      snapshot_text: নমুনা পোস্টের লেখা।
+      snapshot_image: null
+      captured_at: '2026-09-20T17:55:00+06:00'
+
+story-blog:
+  summary: Blog / staff perspective (sample)
+  value:
+    id: sty_sample_blog
+    type: staff_perspective
+    title: { bn: 'নমুনা লেখা: কর্মীর চোখে', en: 'Sample: a staff perspective' }
+    caption: null
+    contributor: *sample-contributor
+    published_at: '2026-09-01T10:00:00+06:00'
+    taken_at: null
+    district_id: '82'
+    upazila_id: null
+    cover: *sample-cover
+    status: approved
+    consent_on_file: true
+    body:
+      bn: '<p>নমুনা অনুচ্ছেদ।</p><h3>নমুনা শিরোনাম</h3><p><strong>নমুনা</strong> লেখা।</p>'
+      en: null
+
+award-page:
+  summary: Award winners shown for Rajbari (CSV row 6)
+  value:
+    items:
+      - id: awd_2026_matin
+        year: 2026
+        name: { bn: মো. আব্দুল মতিন, en: null }
+        photo: null
+        designation: { bn: এলাকা ব্যবস্থাপক, en: null }
+        programme: { bn: মাইক্রোফাইন্যান্স (দাবি), en: null }
+        posting: { upazila_id: '50100081', district_id: '10' }
+        tenure_years: 22
+        quote: null
+        bio_short: null
+    next_cursor: null
+    total: 1
+
+award-winner:
+  summary: Award winner detail (CSV row 6; biography not supplied yet)
+  value:
+    id: awd_2026_matin
+    year: 2026
+    name: { bn: মো. আব্দুল মতিন, en: null }
+    photo: null
+    designation: { bn: এলাকা ব্যবস্থাপক, en: null }
+    programme: { bn: মাইক্রোফাইন্যান্স (দাবি), en: null }
+    posting: { upazila_id: '50100081', district_id: '10' }
+    tenure_years: 22
+    quote: null
+    bio_short: null
+    bio_full: null
+    featured_on_home: true
+
+document-page:
+  summary: Reports for Rajbari (CSV row 5 titles; sizes and access tiers illustrative)
+  value:
+    items:
+      - id: doc_rajbari_2024
+        title: { bn: রাজবাড়ী বার্ষিক প্রতিবেদন ২০২৪, en: null }
+        scope: district
+        year: 2024
+        language: bn
+        file:
+          url: 'https://media.example.org/docs/rajbari-annual-2024.pdf'
+          mime: application/pdf
+          bytes: 2516582
+          pages: null
+        access: public
+        district_id: '82'
+        division_id: '30'
+      - id: doc_dhaka_div_2024
+        title: { bn: ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৪, en: null }
+        scope: division
+        year: 2024
+        language: bn
+        file:
+          url: 'https://media.example.org/docs/dhaka-division-annual-2024.pdf'
+          mime: application/pdf
+          bytes: 4194304
+          pages: null
+        access: staff
+        district_id: null
+        division_id: '30'
+      - id: doc_dhaka_div_2023
+        title: { bn: ঢাকা বিভাগীয় বার্ষিক প্রতিবেদন ২০২৩, en: null }
+        scope: division
+        year: 2023
+        language: bn
+        file:
+          url: null
+          mime: application/pdf
+          bytes: 3984588
+          pages: null
+        access: restricted
+        district_id: null
+        division_id: '30'
+    next_cursor: null
+    total: 3
+
+document-download:
+  summary: Short-lived URL for a restricted report
+  value:
+    url: 'https://media.example.org/docs/dhaka-division-annual-2023.pdf?sig=SAMPLE&exp=1792828800'
+    expires_at: '2026-10-21T10:15:00+06:00'

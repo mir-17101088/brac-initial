@@ -1,0 +1,180 @@
+/* Buttons (DESIGN-SPEC §4.9, Jatra §10.6). Colours are tokens only, so both themes follow
+   html[data-theme]: primary = ink / on-ink (white with #1C1D13 text at night), secondary =
+   1.5px ink edge, hover inverts. Only transform animates (the .tap press and the glyph
+   nudge); colour and background change instantly (§10.5). */
+.btn {
+  min-height: var(--size-button);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  padding: 8px 20px;
+  border: 0;
+  font-family: var(--font-text);
+  font-size: var(--type-control-size);
+  line-height: var(--type-control-lh);
+  font-weight: var(--type-control-wt);
+  text-align: left;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.label {
+  min-width: 0;
+}
+
+.full {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.header {
+  min-height: var(--size-button-header-desktop);
+  padding: 4px 16px;
+}
+
+.primary {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+}
+
+.primary:active {
+  background: var(--color-ink-hover);
+}
+
+.secondary:active {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    background: var(--color-ink-hover);
+  }
+
+  .secondary:hover {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+}
+
+/* Glyph nudge on desktop hover: arrow +4px, ext up-right. No translate under reduced motion. */
+.glyph {
+  transition: transform var(--dur-hover) var(--ease-standard);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(html:not(.rm)) .btn:not([aria-disabled='true']):hover .glyph {
+    transform: translateX(4px);
+  }
+
+  :global(html:not(.rm)) .btn:not([aria-disabled='true']):hover .ext {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* On a chapter field or the deep band: the numeral-box pair of that field (white/black on
+   teal, magenta, purple; black/white on orange, cyan), identical in both themes. No grey
+   fill behind the label on hover: the label underlines instead (§4.9 "primary on dark"). */
+.fDistrict {
+  --fb-bg: var(--chapter-district-box);
+  --fb-fg: var(--chapter-district-numeral);
+  --fb-edge: var(--chapter-district-text);
+}
+
+.fBrac {
+  --fb-bg: var(--chapter-brac-box);
+  --fb-fg: var(--chapter-brac-numeral);
+  --fb-edge: var(--chapter-brac-text);
+}
+
+.fContext {
+  --fb-bg: var(--chapter-context-box);
+  --fb-fg: var(--chapter-context-numeral);
+  --fb-edge: var(--chapter-context-text);
+}
+
+.fVisit {
+  --fb-bg: var(--chapter-visit-box);
+  --fb-fg: var(--chapter-visit-numeral);
+  --fb-edge: var(--chapter-visit-text);
+}
+
+.fYou {
+  --fb-bg: var(--chapter-you-box);
+  --fb-fg: var(--chapter-you-numeral);
+  --fb-edge: var(--chapter-you-text);
+}
+
+.fDeep {
+  --fb-bg: var(--color-on-deep);
+  --fb-fg: var(--color-surface-deep);
+  --fb-edge: var(--color-on-deep);
+}
+
+.onField.primary,
+.onField.primary:active {
+  background: var(--fb-bg);
+  color: var(--fb-fg);
+}
+
+.onField.secondary {
+  background: transparent;
+  color: var(--fb-edge);
+  border-color: var(--fb-edge);
+}
+
+.onField.secondary:active {
+  background: var(--fb-bg);
+  color: var(--fb-fg);
+  border-color: var(--fb-bg);
+}
+
+@media (hover: hover) {
+  .onField.primary:hover {
+    background: var(--fb-bg);
+  }
+
+  .onField.secondary:hover {
+    background: var(--fb-bg);
+    color: var(--fb-fg);
+    border-color: var(--fb-bg);
+  }
+
+  .onField:hover .label {
+    text-decoration: underline;
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    text-underline-offset: 4px;
+  }
+}
+
+/* Disabled (aria-disabled, focusable): dashed ink-muted edge, muted label, no hover or press.
+   Loading keeps the resting look; only the label and glyph change. */
+/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- single-selector :not() is CSS3 */
+.btn[aria-disabled='true']:not([aria-busy='true']),
+.btn[aria-disabled='true']:not([aria-busy='true']):hover,
+.btn[aria-disabled='true']:not([aria-busy='true']):active {
+  background: transparent;
+  color: var(--color-ink-muted);
+  border: 1px dashed var(--color-ink-muted);
+  cursor: default;
+}
+
+/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- single-selector :not() is CSS3 */
+.onField[aria-disabled='true']:not([aria-busy='true']),
+.onField[aria-disabled='true']:not([aria-busy='true']):hover,
+.onField[aria-disabled='true']:not([aria-busy='true']):active {
+  color: var(--fb-edge);
+  border-color: var(--fb-edge);
+}
+
+.btn[aria-busy='true'] {
+  cursor: progress;
+}

@@ -1,0 +1,191 @@
+/* MenuSheet (DESIGN-SPEC §4.3, §9.5; work-g1 menu board). The dialog layer is transparent
+   (no scrim); the panel slides in from the right: translateX(100%) → 0 in 240ms standard,
+   out in 200ms exit; opacity only under reduced motion. */
+.layer {
+  overflow: hidden;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  transition:
+    transform var(--dur-menu) var(--ease-standard),
+    opacity var(--dur-menu) var(--ease-standard);
+}
+
+[data-state='enter'] > .panel {
+  transform: translateX(100%);
+  transition: none;
+}
+
+[data-state='exit'] > .panel {
+  transform: translateX(100%);
+  transition-duration: var(--dur-menu-close);
+  transition-timing-function: var(--ease-exit);
+}
+
+:global(html.rm) [data-state='enter'] > .panel,
+:global(html.rm) [data-state='exit'] > .panel {
+  transform: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state='enter'] > .panel,
+  [data-state='exit'] > .panel {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@media (min-width: 600px) {
+  .panel {
+    max-width: 420px;
+    border-left: 1px solid var(--color-ink);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 6px 0 var(--gutter);
+}
+
+.logo {
+  padding: 10px 0;
+}
+
+.user {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px var(--gutter) 24px;
+  border-bottom: 1px solid var(--color-rule-light);
+}
+
+.avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.who {
+  min-width: 0;
+}
+
+.who > p {
+  margin: 0;
+}
+
+.name {
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+  overflow-wrap: anywhere;
+}
+
+.rows,
+.secondary {
+  margin: 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.secondary {
+  margin-top: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--color-rule-light);
+  color: var(--color-ink);
+  text-decoration: none;
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+}
+
+.row:hover .rowLabel {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.row:active {
+  background: var(--color-surface-muted);
+}
+
+.current {
+  font-weight: 700;
+}
+
+.rowLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 8px;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: var(--type-label-size);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.minor {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--color-ink);
+  font-size: var(--type-control-size);
+  line-height: var(--type-control-lh);
+  font-weight: var(--type-control-wt);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 24px var(--gutter);
+  border-top: 1px solid var(--color-rule-light);
+}
+
+.lbl {
+  margin: 0 0 8px;
+}
+
+.foot {
+  padding: 0 var(--gutter) 40px;
+}
+
+.updated {
+  margin: 16px 0 0;
+}

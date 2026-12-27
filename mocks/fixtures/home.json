@@ -1,0 +1,754 @@
+{
+  "national": {
+    "branches": 3316,
+    "upazilas_with_branches": {
+      "value": 576,
+      "qualifier": "exact",
+      "as_of": "2026-09",
+      "source": "BRAC Microfinance Branch Map KML, spatial join on upazila.json"
+    },
+    "divisions": 8
+  },
+  "divisions": [
+    {
+      "id": "10",
+      "name": {
+        "bn": "বরিশাল",
+        "en": "Barishal"
+      },
+      "order": 1,
+      "district_count": 6,
+      "branch_count": 178,
+      "districts": [
+        {
+          "id": "04",
+          "slug": "barguna",
+          "name": {
+            "bn": "বরগুনা",
+            "en": "Barguna"
+          },
+          "branch_count": 17,
+          "order": 1
+        },
+        {
+          "id": "06",
+          "slug": "barishal",
+          "name": {
+            "bn": "বরিশাল",
+            "en": "Barishal"
+          },
+          "branch_count": 54,
+          "order": 2
+        },
+        {
+          "id": "09",
+          "slug": "bhola",
+          "name": {
+            "bn": "ভোলা",
+            "en": "Bhola"
+          },
+          "branch_count": 42,
+          "order": 3
+        },
+        {
+          "id": "42",
+          "slug": "jhalokati",
+          "name": {
+            "bn": "ঝালকাঠি",
+            "en": "Jhalokati"
+          },
+          "branch_count": 11,
+          "order": 4
+        },
+        {
+          "id": "78",
+          "slug": "patuakhali",
+          "name": {
+            "bn": "পটুয়াখালী",
+            "en": "Patuakhali"
+          },
+          "branch_count": 30,
+          "order": 5
+        },
+        {
+          "id": "79",
+          "slug": "pirojpur",
+          "name": {
+            "bn": "পিরোজপুর",
+            "en": "Pirojpur"
+          },
+          "branch_count": 24,
+          "order": 6
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": {
+        "bn": "চট্টগ্রাম",
+        "en": "Chattogram"
+      },
+      "order": 2,
+      "district_count": 11,
+      "branch_count": 659,
+      "districts": [
+        {
+          "id": "03",
+          "slug": "bandarban",
+          "name": {
+            "bn": "বান্দরবান",
+            "en": "Bandarban"
+          },
+          "branch_count": 10,
+          "order": 1
+        },
+        {
+          "id": "12",
+          "slug": "brahmanbaria",
+          "name": {
+            "bn": "ব্রাহ্মণবাড়িয়া",
+            "en": "Brahmanbaria"
+          },
+          "branch_count": 90,
+          "order": 2
+        },
+        {
+          "id": "13",
+          "slug": "chandpur",
+          "name": {
+            "bn": "চাঁদপুর",
+            "en": "Chandpur"
+          },
+          "branch_count": 71,
+          "order": 3
+        },
+        {
+          "id": "15",
+          "slug": "chattogram",
+          "name": {
+            "bn": "চট্টগ্রাম",
+            "en": "Chattogram"
+          },
+          "branch_count": 127,
+          "order": 4
+        },
+        {
+          "id": "19",
+          "slug": "cumilla",
+          "name": {
+            "bn": "কুমিল্লা",
+            "en": "Cumilla"
+          },
+          "branch_count": 152,
+          "order": 5
+        },
+        {
+          "id": "22",
+          "slug": "coxs-bazar",
+          "name": {
+            "bn": "কক্সবাজার",
+            "en": "Cox's Bazar"
+          },
+          "branch_count": 46,
+          "order": 6
+        },
+        {
+          "id": "30",
+          "slug": "feni",
+          "name": {
+            "bn": "ফেনী",
+            "en": "Feni"
+          },
+          "branch_count": 39,
+          "order": 7
+        },
+        {
+          "id": "46",
+          "slug": "khagrachhari",
+          "name": {
+            "bn": "খাগড়াছড়ি",
+            "en": "Khagrachhari"
+          },
+          "branch_count": 11,
+          "order": 8
+        },
+        {
+          "id": "51",
+          "slug": "lakshmipur",
+          "name": {
+            "bn": "লক্ষ্মীপুর",
+            "en": "Lakshmipur"
+          },
+          "branch_count": 34,
+          "order": 9
+        },
+        {
+          "id": "75",
+          "slug": "noakhali",
+          "name": {
+            "bn": "নোয়াখালী",
+            "en": "Noakhali"
+          },
+          "branch_count": 67,
+          "order": 10
+        },
+        {
+          "id": "84",
+          "slug": "rangamati",
+          "name": {
+            "bn": "রাংগামাটি",
+            "en": "Rangamati"
+          },
+          "branch_count": 12,
+          "order": 11
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": {
+        "bn": "ঢাকা",
+        "en": "Dhaka"
+      },
+      "order": 3,
+      "district_count": 13,
+      "branch_count": 871,
+      "districts": [
+        {
+          "id": "26",
+          "slug": "dhaka",
+          "name": {
+            "bn": "ঢাকা",
+            "en": "Dhaka"
+          },
+          "branch_count": 197,
+          "order": 1
+        },
+        {
+          "id": "29",
+          "slug": "faridpur",
+          "name": {
+            "bn": "ফরিদপুর",
+            "en": "Faridpur"
+          },
+          "branch_count": 49,
+          "order": 2
+        },
+        {
+          "id": "33",
+          "slug": "gazipur",
+          "name": {
+            "bn": "গাজীপুর",
+            "en": "Gazipur"
+          },
+          "branch_count": 112,
+          "order": 3
+        },
+        {
+          "id": "35",
+          "slug": "gopalganj",
+          "name": {
+            "bn": "গোপালগঞ্জ",
+            "en": "Gopalganj"
+          },
+          "branch_count": 35,
+          "order": 4
+        },
+        {
+          "id": "48",
+          "slug": "kishoreganj",
+          "name": {
+            "bn": "কিশোরগঞ্জ",
+            "en": "Kishoreganj"
+          },
+          "branch_count": 83,
+          "order": 5
+        },
+        {
+          "id": "54",
+          "slug": "madaripur",
+          "name": {
+            "bn": "মাদারীপুর",
+            "en": "Madaripur"
+          },
+          "branch_count": 35,
+          "order": 6
+        },
+        {
+          "id": "56",
+          "slug": "manikganj",
+          "name": {
+            "bn": "মানিকগঞ্জ",
+            "en": "Manikganj"
+          },
+          "branch_count": 36,
+          "order": 7
+        },
+        {
+          "id": "59",
+          "slug": "munshiganj",
+          "name": {
+            "bn": "মুন্সিগঞ্জ",
+            "en": "Munshiganj"
+          },
+          "branch_count": 49,
+          "order": 8
+        },
+        {
+          "id": "67",
+          "slug": "narayanganj",
+          "name": {
+            "bn": "নারায়ণগঞ্জ",
+            "en": "Narayanganj"
+          },
+          "branch_count": 76,
+          "order": 9
+        },
+        {
+          "id": "68",
+          "slug": "narsingdi",
+          "name": {
+            "bn": "নরসিংদী",
+            "en": "Narsingdi"
+          },
+          "branch_count": 49,
+          "order": 10
+        },
+        {
+          "id": "82",
+          "slug": "rajbari",
+          "name": {
+            "bn": "রাজবাড়ী",
+            "en": "Rajbari"
+          },
+          "branch_count": 35,
+          "order": 11
+        },
+        {
+          "id": "86",
+          "slug": "shariatpur",
+          "name": {
+            "bn": "শরীয়তপুর",
+            "en": "Shariatpur"
+          },
+          "branch_count": 37,
+          "order": 12
+        },
+        {
+          "id": "93",
+          "slug": "tangail",
+          "name": {
+            "bn": "টাঙ্গাইল",
+            "en": "Tangail"
+          },
+          "branch_count": 78,
+          "order": 13
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": {
+        "bn": "খুলনা",
+        "en": "Khulna"
+      },
+      "order": 4,
+      "district_count": 10,
+      "branch_count": 333,
+      "districts": [
+        {
+          "id": "01",
+          "slug": "bagerhat",
+          "name": {
+            "bn": "বাগেরহাট",
+            "en": "Bagerhat"
+          },
+          "branch_count": 30,
+          "order": 1
+        },
+        {
+          "id": "18",
+          "slug": "chuadanga",
+          "name": {
+            "bn": "চুয়াডাঙ্গা",
+            "en": "Chuadanga"
+          },
+          "branch_count": 28,
+          "order": 2
+        },
+        {
+          "id": "41",
+          "slug": "jashore",
+          "name": {
+            "bn": "যশোর",
+            "en": "Jashore"
+          },
+          "branch_count": 38,
+          "order": 3
+        },
+        {
+          "id": "44",
+          "slug": "jhenaidah",
+          "name": {
+            "bn": "ঝিনাইদহ",
+            "en": "Jhenaidah"
+          },
+          "branch_count": 46,
+          "order": 4
+        },
+        {
+          "id": "47",
+          "slug": "khulna",
+          "name": {
+            "bn": "খুলনা",
+            "en": "Khulna"
+          },
+          "branch_count": 50,
+          "order": 5
+        },
+        {
+          "id": "50",
+          "slug": "kushtia",
+          "name": {
+            "bn": "কুষ্টিয়া",
+            "en": "Kushtia"
+          },
+          "branch_count": 47,
+          "order": 6
+        },
+        {
+          "id": "55",
+          "slug": "magura",
+          "name": {
+            "bn": "মাগুরা",
+            "en": "Magura"
+          },
+          "branch_count": 24,
+          "order": 7
+        },
+        {
+          "id": "57",
+          "slug": "meherpur",
+          "name": {
+            "bn": "মেহেরপুর",
+            "en": "Meherpur"
+          },
+          "branch_count": 12,
+          "order": 8
+        },
+        {
+          "id": "65",
+          "slug": "narail",
+          "name": {
+            "bn": "নড়াইল",
+            "en": "Narail"
+          },
+          "branch_count": 21,
+          "order": 9
+        },
+        {
+          "id": "87",
+          "slug": "satkhira",
+          "name": {
+            "bn": "সাতক্ষীরা",
+            "en": "Satkhira"
+          },
+          "branch_count": 37,
+          "order": 10
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "name": {
+        "bn": "ময়মনসিংহ",
+        "en": "Mymensingh"
+      },
+      "order": 5,
+      "district_count": 4,
+      "branch_count": 234,
+      "districts": [
+        {
+          "id": "39",
+          "slug": "jamalpur",
+          "name": {
+            "bn": "জামালপুর",
+            "en": "Jamalpur"
+          },
+          "branch_count": 51,
+          "order": 1
+        },
+        {
+          "id": "61",
+          "slug": "mymensingh",
+          "name": {
+            "bn": "ময়মনসিংহ",
+            "en": "Mymensingh"
+          },
+          "branch_count": 97,
+          "order": 2
+        },
+        {
+          "id": "72",
+          "slug": "netrakona",
+          "name": {
+            "bn": "নেত্রকোনা",
+            "en": "Netrakona"
+          },
+          "branch_count": 61,
+          "order": 3
+        },
+        {
+          "id": "89",
+          "slug": "sherpur",
+          "name": {
+            "bn": "শেরপুর",
+            "en": "Sherpur"
+          },
+          "branch_count": 25,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": {
+        "bn": "রাজশাহী",
+        "en": "Rajshahi"
+      },
+      "order": 6,
+      "district_count": 8,
+      "branch_count": 424,
+      "districts": [
+        {
+          "id": "10",
+          "slug": "bogura",
+          "name": {
+            "bn": "বগুড়া",
+            "en": "Bogura"
+          },
+          "branch_count": 75,
+          "order": 1
+        },
+        {
+          "id": "38",
+          "slug": "joypurhat",
+          "name": {
+            "bn": "জয়পুরহাট",
+            "en": "Joypurhat"
+          },
+          "branch_count": 21,
+          "order": 2
+        },
+        {
+          "id": "64",
+          "slug": "naogaon",
+          "name": {
+            "bn": "নওগাঁ",
+            "en": "Naogaon"
+          },
+          "branch_count": 64,
+          "order": 3
+        },
+        {
+          "id": "69",
+          "slug": "natore",
+          "name": {
+            "bn": "নাটোর",
+            "en": "Natore"
+          },
+          "branch_count": 49,
+          "order": 4
+        },
+        {
+          "id": "70",
+          "slug": "chapainababganj",
+          "name": {
+            "bn": "চাঁপাইনবাবগঞ্জ",
+            "en": "Chapainababganj"
+          },
+          "branch_count": 25,
+          "order": 5
+        },
+        {
+          "id": "76",
+          "slug": "pabna",
+          "name": {
+            "bn": "পাবনা",
+            "en": "Pabna"
+          },
+          "branch_count": 69,
+          "order": 6
+        },
+        {
+          "id": "81",
+          "slug": "rajshahi",
+          "name": {
+            "bn": "রাজশাহী",
+            "en": "Rajshahi"
+          },
+          "branch_count": 58,
+          "order": 7
+        },
+        {
+          "id": "88",
+          "slug": "sirajganj",
+          "name": {
+            "bn": "সিরাজগঞ্জ",
+            "en": "Sirajganj"
+          },
+          "branch_count": 63,
+          "order": 8
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "name": {
+        "bn": "রংপুর",
+        "en": "Rangpur"
+      },
+      "order": 7,
+      "district_count": 8,
+      "branch_count": 368,
+      "districts": [
+        {
+          "id": "27",
+          "slug": "dinajpur",
+          "name": {
+            "bn": "দিনাজপুর",
+            "en": "Dinajpur"
+          },
+          "branch_count": 84,
+          "order": 1
+        },
+        {
+          "id": "32",
+          "slug": "gaibandha",
+          "name": {
+            "bn": "গাইবান্ধা",
+            "en": "Gaibandha"
+          },
+          "branch_count": 40,
+          "order": 2
+        },
+        {
+          "id": "49",
+          "slug": "kurigram",
+          "name": {
+            "bn": "কুড়িগ্রাম",
+            "en": "Kurigram"
+          },
+          "branch_count": 40,
+          "order": 3
+        },
+        {
+          "id": "52",
+          "slug": "lalmonirhat",
+          "name": {
+            "bn": "লালমনিরহাট",
+            "en": "Lalmonirhat"
+          },
+          "branch_count": 26,
+          "order": 4
+        },
+        {
+          "id": "73",
+          "slug": "nilphamari",
+          "name": {
+            "bn": "নীলফামারী",
+            "en": "Nilphamari"
+          },
+          "branch_count": 55,
+          "order": 5
+        },
+        {
+          "id": "77",
+          "slug": "panchagarh",
+          "name": {
+            "bn": "পঞ্চগড়",
+            "en": "Panchagarh"
+          },
+          "branch_count": 27,
+          "order": 6
+        },
+        {
+          "id": "85",
+          "slug": "rangpur",
+          "name": {
+            "bn": "রংপুর",
+            "en": "Rangpur"
+          },
+          "branch_count": 65,
+          "order": 7
+        },
+        {
+          "id": "94",
+          "slug": "thakurgaon",
+          "name": {
+            "bn": "ঠাকুরগাঁও",
+            "en": "Thakurgaon"
+          },
+          "branch_count": 31,
+          "order": 8
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": {
+        "bn": "সিলেট",
+        "en": "Sylhet"
+      },
+      "order": 8,
+      "district_count": 4,
+      "branch_count": 249,
+      "districts": [
+        {
+          "id": "36",
+          "slug": "habiganj",
+          "name": {
+            "bn": "হবিগঞ্জ",
+            "en": "Habiganj"
+          },
+          "branch_count": 65,
+          "order": 1
+        },
+        {
+          "id": "58",
+          "slug": "moulvibazar",
+          "name": {
+            "bn": "মৌলভীবাজার",
+            "en": "Moulvibazar"
+          },
+          "branch_count": 43,
+          "order": 2
+        },
+        {
+          "id": "90",
+          "slug": "sunamganj",
+          "name": {
+            "bn": "সুনামগঞ্জ",
+            "en": "Sunamganj"
+          },
+          "branch_count": 74,
+          "order": 3
+        },
+        {
+          "id": "91",
+          "slug": "sylhet",
+          "name": {
+            "bn": "সিলেট",
+            "en": "Sylhet"
+          },
+          "branch_count": 67,
+          "order": 4
+        }
+      ]
+    }
+  ],
+  "featured_district": null,
+  "featured_award": null,
+  "latest_stories": [],
+  "data_updated_at": "2026-09-26T16:25:00+06:00"
+}

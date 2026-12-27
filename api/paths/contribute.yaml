@@ -1,0 +1,287 @@
+uploads:
+  post:
+    tags: [contribute]
+    operationId: createUpload
+    summary: Request an upload slot
+    description: >-
+      Needs submission.create or learning.create (by purpose). Then send the bytes to
+      upload.url (XHR, no Authorization header) and call POST /uploads/{file_id}/complete.
+    parameters:
+      - $ref: '../openapi.yaml#/components/parameters/IdempotencyKey'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/uploads.yaml#/CreateUploadRequest' }
+          examples:
+            photo: { $ref: '../examples/contribute.yaml#/upload-request' }
+    responses:
+      '201':
+        description: Slot created.
+        content:
+          application/json:
+            schema: { $ref: '../schemas/uploads.yaml#/UploadSlot' }
+            examples:
+              presigned-put: { $ref: '../examples/contribute.yaml#/upload-slot' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '413': { $ref: '../openapi.yaml#/components/responses/PayloadTooLarge' }
+      '415': { $ref: '../openapi.yaml#/components/responses/UnsupportedMediaType' }
+      '422': { $ref: '../openapi.yaml#/components/responses/ValidationFailed' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+upload-complete:
+  parameters:
+    - name: file_id
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.yaml#/Id' }
+  post:
+    tags: [contribute]
+    operationId: completeUpload
+    summary: Confirm an upload
+    description: >-
+      The server checks type (magic bytes) and size, scans, strips metadata and stores the
+      file on the media origin. 410 if the slot expired (the client requests a new one once).
+    parameters:
+      - $ref: '../openapi.yaml#/components/parameters/IdempotencyKey'
+    responses:
+      '200':
+        description: Confirmed.
+        content:
+          application/json:
+            schema: { $ref: '../schemas/uploads.yaml#/UploadedFile' }
+            examples:
+              ready: { $ref: '../examples/contribute.yaml#/uploaded-file' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '410': { $ref: '../openapi.yaml#/components/responses/Gone' }
+      '413': { $ref: '../openapi.yaml#/components/responses/PayloadTooLarge' }
+      '415': { $ref: '../openapi.yaml#/components/responses/UnsupportedMediaType' }
+      '422':
+        description: The file failed the scan or does not match its declared type or size.
+        content:
+          application/problem+json:
+            schema: { $ref: '../schemas/common.yaml#/Problem' }
+            examples:
+              rejected: { $ref: '../examples/errors.yaml#/problem-upload-rejected' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+submissions:
+  post:
+    tags: [contribute]
+    operationId: createSubmission
+    summary: Send a correction or update (contribute)
+    description: Needs submission.create. Identity comes from the session (D4), never the body.
+    parameters:
+      - $ref: '../openapi.yaml#/components/parameters/IdempotencyKey'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/submissions.yaml#/CreateSubmissionRequest' }
+          examples:
+            office-update: { $ref: '../examples/contribute.yaml#/submission-request' }
+    responses:
+      '201':
+        description: Submitted for review.
+        content:
+          application/json:
+            schema: { $ref: '../schemas/submissions.yaml#/Submission' }
+            examples:
+              submitted: { $ref: '../examples/contribute.yaml#/submission-submitted' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '422': { $ref: '../openapi.yaml#/components/responses/ValidationFailed' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+my-submissions:
+  get:
+    tags: [contribute]
+    operationId: listMySubmissions
+    summary: My submissions and learning posts, newest first
+    description: Needs submission.read_own. One list for both kinds (item_type).
+    parameters:
+      - name: item_type
+        in: query
+        style: form
+        explode: true
+        required: false
+        schema:
+          type: array
+          maxItems: 2
+          items: { type: string, enum: [submission, learning_post] }
+      - name: status
+        in: query
+        style: form
+        explode: true
+        required: false
+        schema:
+          type: array
+          maxItems: 8
+          items:
+            type: string
+            enum: [draft, saved, submitted, in_review, approved, returned, rejected, withdrawn]
+      - $ref: '../openapi.yaml#/components/parameters/Limit'
+      - $ref: '../openapi.yaml#/components/parameters/Cursor'
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/submissions.yaml#/MyItemPage' }
+            examples:
+              mixed: { $ref: '../examples/contribute.yaml#/my-items' }
+      '400': { $ref: '../openapi.yaml#/components/responses/BadRequest' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+my-submission:
+  parameters:
+    - name: submission_id
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.yaml#/Id' }
+  get:
+    tags: [contribute]
+    operationId: getMySubmission
+    summary: One of my submissions
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/submissions.yaml#/Submission' }
+            examples:
+              returned: { $ref: '../examples/contribute.yaml#/submission-returned' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+  patch:
+    tags: [contribute]
+    operationId: updateMySubmission
+    summary: Resubmit a returned submission or withdraw a pending one
+    description: >-
+      409 version_conflict when `version` is stale ("অন্য কেউ বদলেছে"); 409 invalid_state
+      when the status doesn't allow the action.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/submissions.yaml#/UpdateSubmissionRequest' }
+          examples:
+            resubmit: { $ref: '../examples/contribute.yaml#/submission-resubmit' }
+            withdraw: { $ref: '../examples/contribute.yaml#/submission-withdraw' }
+    responses:
+      '200':
+        description: Updated.
+        content:
+          application/json:
+            schema: { $ref: '../schemas/submissions.yaml#/Submission' }
+            examples:
+              resubmitted: { $ref: '../examples/contribute.yaml#/submission-resubmitted' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '409': { $ref: '../openapi.yaml#/components/responses/Conflict' }
+      '422': { $ref: '../openapi.yaml#/components/responses/ValidationFailed' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+learning-posts:
+  post:
+    tags: [contribute]
+    operationId: createLearningPost
+    summary: Share learning
+    description: >-
+      Needs learning.create. Private posts are saved without review; public_after_review
+      posts go to the review queue.
+    parameters:
+      - $ref: '../openapi.yaml#/components/parameters/IdempotencyKey'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/submissions.yaml#/CreateLearningPostRequest' }
+          examples:
+            public: { $ref: '../examples/contribute.yaml#/learning-request' }
+    responses:
+      '201':
+        description: Created.
+        content:
+          application/json:
+            schema: { $ref: '../schemas/submissions.yaml#/LearningPost' }
+            examples:
+              submitted: { $ref: '../examples/contribute.yaml#/learning-post' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '422': { $ref: '../openapi.yaml#/components/responses/ValidationFailed' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+my-learning-post:
+  parameters:
+    - name: post_id
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.yaml#/Id' }
+  get:
+    tags: [contribute]
+    operationId: getMyLearningPost
+    summary: One of my learning posts
+    responses:
+      '200':
+        description: OK
+        headers:
+          ETag: { $ref: '../openapi.yaml#/components/headers/ETag' }
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/submissions.yaml#/LearningPost' }
+            examples:
+              submitted: { $ref: '../examples/contribute.yaml#/learning-post' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+  patch:
+    tags: [contribute]
+    operationId: updateMyLearningPost
+    summary: Withdraw, resubmit or change the visibility of a learning post
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/submissions.yaml#/UpdateLearningPostRequest' }
+          examples:
+            withdraw: { $ref: '../examples/contribute.yaml#/learning-withdraw' }
+    responses:
+      '200':
+        description: Updated.
+        content:
+          application/json:
+            schema: { $ref: '../schemas/submissions.yaml#/LearningPost' }
+            examples:
+              withdrawn: { $ref: '../examples/contribute.yaml#/learning-post-withdrawn' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '409': { $ref: '../openapi.yaml#/components/responses/Conflict' }
+      '422': { $ref: '../openapi.yaml#/components/responses/ValidationFailed' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }

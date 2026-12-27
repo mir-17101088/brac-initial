@@ -1,0 +1,53 @@
+/* Alert mark: ink square, on-ink "!" (§4.0). */
+.alert {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+/* Spinner: rotates (transform only); static "…" under reduced motion and Lite (§10.5). */
+.spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.spin {
+  animation: spin 800ms linear infinite;
+}
+
+.dots {
+  display: none;
+  min-width: 20px;
+  text-align: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:global(html.rm) .spin,
+:global(html.lite) .spin {
+  display: none;
+}
+
+:global(html.rm) .dots,
+:global(html.lite) .dots {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    display: none;
+  }
+
+  .dots {
+    display: inline;
+  }
+}

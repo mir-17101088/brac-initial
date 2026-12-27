@@ -1,0 +1,220 @@
+/* OptionCard (DESIGN-SPEC §4.36, Jatra §10.6). The card face is an absolute layer read from the
+   hidden radio (:checked / :disabled sibling selectors; no :has on Chrome 84), so the label
+   needs no state class. Rest: surface-raised + 1px ink; hover 2px edge; pressed surface-muted;
+   selected ink fill with on-ink ring + dot; disabled dashed ink-muted. The ring is the one
+   round control (radius 50%). Focus: the global .opt:focus-within two-tone ring. */
+.opt {
+  position: relative;
+  min-height: var(--size-option);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 12px 16px;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.compact {
+  min-height: 56px;
+}
+
+.input {
+  /* .vh hides it; keep it out of the way of the face. */
+  pointer-events: none;
+}
+
+.face {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-ink);
+}
+
+.ring {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-radio);
+}
+
+.dot {
+  display: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-radio);
+  background: var(--color-on-ink);
+}
+
+.text {
+  position: relative;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+}
+
+.hint {
+  display: block;
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-lh);
+  font-weight: var(--type-meta-wt);
+  color: var(--color-ink-muted);
+}
+
+@media (hover: hover) {
+  .opt:hover .face {
+    border-width: 2px;
+  }
+}
+
+.opt:active .face {
+  background: var(--color-surface-muted);
+  border-width: 2px;
+}
+
+/* Selected (selection is ink in both themes). */
+.input:checked ~ .face,
+.opt:active .input:checked ~ .face {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.input:checked ~ .ring {
+  border-color: var(--color-on-ink);
+}
+
+.input:checked ~ .ring .dot {
+  display: block;
+}
+
+.input:checked ~ .text,
+.input:checked ~ .text .hint {
+  color: var(--color-on-ink);
+}
+
+/* On a chapter field: the selected card adds a 2px edge in the field's text colour (black on
+   cyan and orange, white on teal, magenta, purple), so it never relies on the dot alone. */
+.fDistrict {
+  --field-text: var(--chapter-district-text);
+  --field-ground: var(--chapter-district);
+}
+
+.fBrac {
+  --field-text: var(--chapter-brac-text);
+  --field-ground: var(--chapter-brac);
+}
+
+.fContext {
+  --field-text: var(--chapter-context-text);
+  --field-ground: var(--chapter-context);
+}
+
+.fVisit {
+  --field-text: var(--chapter-visit-text);
+  --field-ground: var(--chapter-visit);
+}
+
+.fYou {
+  --field-text: var(--chapter-you-text);
+  --field-ground: var(--chapter-you);
+}
+
+.fDeep {
+  --field-text: var(--color-on-deep);
+  --field-ground: var(--color-surface-deep);
+}
+
+/* The group on a field: legend, marker, hint and error take the field's text colour (the
+   same in both themes), and the alert mark inverts to text-on-ground. */
+.groupOnField {
+  color: var(--field-text);
+}
+
+.groupOnField .legend :global(.lbl),
+.groupOnField .groupHint,
+.groupOnField .error {
+  color: inherit;
+}
+
+.groupOnField .error > span:first-child {
+  background: var(--field-text);
+  color: var(--field-ground);
+}
+
+.onField .input:checked ~ .face {
+  border: 2px solid var(--field-text);
+}
+
+/* Disabled: dashed ink-muted, muted text, no hover or press. */
+.input:disabled ~ .face,
+.opt:hover .input:disabled ~ .face,
+.opt:active .input:disabled ~ .face {
+  background: var(--color-surface-raised);
+  border: 1px dashed var(--color-ink-muted);
+}
+
+.input:disabled ~ .ring {
+  border-color: var(--color-ink-muted);
+}
+
+.input:disabled ~ .text {
+  color: var(--color-ink-muted);
+}
+
+/* The group: fieldset + legend, options 8px apart. The legend floats so it stays in flow
+   after the optional Stepper (a non-floated legend renders at the fieldset's top edge). */
+.group {
+  min-width: 0;
+}
+
+.legend {
+  float: left;
+  width: 100%;
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+}
+
+.title {
+  margin-top: var(--space-1);
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-lh);
+  font-weight: var(--type-title-wt);
+}
+
+.groupHint {
+  clear: both;
+  padding-top: var(--space-0-5);
+}
+
+.error {
+  clear: both;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-lh);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.options {
+  clear: both;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+}

@@ -1,0 +1,488 @@
+openapi: 3.1.0
+info:
+  title: BRAC District Directory API
+  version: 0.1.0
+  summary: Contract between the BRAC District Directory front end and its backend.
+  description: |
+    Contract-first: this file is the source of truth for the front end and the backend.
+    Conventions, the change workflow and how to implement it: docs/handoff/API-CONTRACT.md.
+
+    **Basics.** JSON, snake_case, UTF-8, base path `/api/v1`. Every key in a response is always
+    present; `null` means "not supplied yet" (the section's empty rule applies) and `[]` means
+    "none". Lengths are Unicode code points. Numbers are raw; the client formats them. Dates are
+    ISO 8601, phones E.164. Readers only ever receive published content.
+
+    **Auth.** Everything sits behind BRAC SSO (M2). Either `Authorization: Bearer <access token>`
+    (OIDC, code + PKCE) or a session cookie from a BFF with an `X-CSRF-Token` header on writes.
+    Capabilities come from `GET /me` (api/capabilities.yaml); the server enforces every rule.
+
+    **Request headers the client always sends.** `X-Request-Id` (UUID v4, echoed back in
+    responses and in `Problem.request_id`); `Idempotency-Key` on every POST (reused on retry and
+    after re-sign-in; the server stores the first response per key for 24 h);
+    `Accept-Language: bn` or `en` (the UI language). Payloads still carry both languages
+    (LText), so content responses must not vary by Accept-Language; the server may use it only
+    for text it generates outside LText (Problem.title) and for logs.
+
+    **Caching.** Every GET answers with `ETag` and `Cache-Control: private, no-cache`, so the
+    browser revalidates with `If-None-Match` and usually gets a 304. The client never sees the
+    304 (the browser cache handles it).
+
+    **Errors.** `application/problem+json` (RFC 9457) with `code` from api/errors.yaml,
+    `request_id`, and `errors[]` on 422. Retry-After on 429 and 503.
+
+    **Lists.** Long lists use cursor pagination (`limit` ≤ 50, default 12) returning
+    `{items, next_cursor, total}`. Bounded lists (admin areas, a district's offices and
+    programmes) come back whole. Filters are snake_case query parameters; multi-select repeats
+    the key (`status=submitted&status=in_review`). Unknown parameters → 400 unknown_parameter.
+  license:
+    name: Proprietary (BRAC)
+    url: https://www.brac.net
+servers:
+  - url: /api/v1
+    description: Same origin as the app (or VITE_API_BASE_URL)
+security:
+  - bearerAuth: []
+  - cookieAuth: []
+tags:
+  - name: atlas
+    description: Everything the atlas app adds (map, service points, district guide, game, corrections).
+  - name: me
+    description: The signed-in user, capabilities, preferences and footprint.
+  - name: areas
+    description: Admin areas (the content manifest) and home.
+  - name: districts
+    description: District core, the four chapter payloads and offices.
+  - name: geo
+    description: Map geometry and the search index (pipeline files, CR-2).
+  - name: content
+    description: Stories, award winners and documents.
+  - name: contribute
+    description: Uploads, submissions, learning posts and "my submissions".
+  - name: review
+    description: The review queue and decisions.
+  - name: telemetry
+    description: Client error reports.
+
+paths:
+  /atlas:
+    $ref: ./paths/atlas.yaml#/atlas
+  /service-points/map:
+    $ref: ./paths/atlas.yaml#/service-point-map
+  /service-points/search:
+    $ref: ./paths/atlas.yaml#/service-point-search
+  /service-points/{service_point_id}:
+    $ref: ./paths/atlas.yaml#/service-point
+  /districts/{district_id}/service-points:
+    $ref: ./paths/atlas.yaml#/district-service-points
+  /districts/{district_id}/guide:
+    $ref: ./paths/atlas.yaml#/district-guide
+  /game/today:
+    $ref: ./paths/atlas.yaml#/game-today
+  /game/rounds:
+    $ref: ./paths/atlas.yaml#/game-rounds
+  /game/rounds/{round_id}/guesses:
+    $ref: ./paths/atlas.yaml#/game-guesses
+  /game/board:
+    $ref: ./paths/atlas.yaml#/game-board
+  /me/corrections:
+    $ref: ./paths/atlas.yaml#/corrections
+  /me:
+    $ref: ./paths/me.yaml#/me
+  /me/prefs:
+    $ref: ./paths/me.yaml#/me-prefs
+  /me/footprint:
+    $ref: ./paths/me.yaml#/me-footprint
+  /me/footprint/{district_id}:
+    $ref: ./paths/me.yaml#/me-footprint-district
+  /admin-areas:
+    $ref: ./paths/areas.yaml#/admin-areas
+  /home:
+    $ref: ./paths/areas.yaml#/home
+  /districts/{district_id}:
+    $ref: ./paths/districts.yaml#/district
+  /districts/{district_id}/chapters/district:
+    $ref: ./paths/districts.yaml#/chapter-district
+  /districts/{district_id}/chapters/brac:
+    $ref: ./paths/districts.yaml#/chapter-brac
+  /districts/{district_id}/chapters/context:
+    $ref: ./paths/districts.yaml#/chapter-context
+  /districts/{district_id}/chapters/visit:
+    $ref: ./paths/districts.yaml#/chapter-visit
+  /districts/{district_id}/offices:
+    $ref: ./paths/districts.yaml#/offices
+  /geo/national:
+    $ref: ./paths/geo.yaml#/geo-national
+  /geo/districts/{district_id}:
+    $ref: ./paths/geo.yaml#/geo-district
+  /geo/districts/{district_id}/upazilas:
+    $ref: ./paths/geo.yaml#/geo-upazilas
+  /search-index:
+    $ref: ./paths/geo.yaml#/search-index
+  /stories:
+    $ref: ./paths/content.yaml#/stories
+  /stories/{story_id}:
+    $ref: ./paths/content.yaml#/story
+  /awards:
+    $ref: ./paths/content.yaml#/awards
+  /awards/{award_id}:
+    $ref: ./paths/content.yaml#/award
+  /documents:
+    $ref: ./paths/content.yaml#/documents
+  /documents/{document_id}/download:
+    $ref: ./paths/content.yaml#/document-download
+  /uploads:
+    $ref: ./paths/contribute.yaml#/uploads
+  /uploads/{file_id}/complete:
+    $ref: ./paths/contribute.yaml#/upload-complete
+  /submissions:
+    $ref: ./paths/contribute.yaml#/submissions
+  /me/submissions:
+    $ref: ./paths/contribute.yaml#/my-submissions
+  /me/submissions/{submission_id}:
+    $ref: ./paths/contribute.yaml#/my-submission
+  /learning-posts:
+    $ref: ./paths/contribute.yaml#/learning-posts
+  /me/learning-posts/{post_id}:
+    $ref: ./paths/contribute.yaml#/my-learning-post
+  /review/items:
+    $ref: ./paths/review.yaml#/items
+  /review/items/{item_id}:
+    $ref: ./paths/review.yaml#/item
+  /review/items/{item_id}/decision:
+    $ref: ./paths/review.yaml#/decision
+  /review/items/{item_id}/claim:
+    $ref: ./paths/review.yaml#/claim
+  /client-errors:
+    $ref: ./paths/client-errors.yaml#/client-errors
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: OIDC access token (authorisation code + PKCE S256), held in memory only.
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: __Host-brac_session
+      description: >-
+        BFF session cookie (HttpOnly, Secure, SameSite=Lax). Writes also need X-CSRF-Token,
+        read by the client from a non-HttpOnly cookie. The cookie name is the backend's choice.
+
+  parameters:
+    DistrictIdPath:
+      name: district_id
+      in: path
+      required: true
+      description: 2-digit BBS district code. The app resolves slugs and aliases via /admin-areas.
+      schema: { $ref: './schemas/common.yaml#/DistrictId' }
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema: { $ref: './schemas/pagination.yaml#/Cursor' }
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema: { $ref: './schemas/pagination.yaml#/Limit' }
+    DistrictIdFilter:
+      name: district_id
+      in: query
+      required: false
+      schema: { $ref: './schemas/common.yaml#/DistrictId' }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: >-
+        The client sends one on every POST (UUID v4) and reuses it on retry and after
+        re-sign-in. Same key + same body → the stored first response; same key + different
+        body → 422 idempotency_key_reused.
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 64
+        pattern: '^[A-Za-z0-9-]+$'
+
+  headers:
+    ETag:
+      description: Validator for If-None-Match revalidation.
+      schema: { type: string }
+    CacheControl:
+      description: '"private, no-cache" on API responses.'
+      schema: { type: string }
+    RetryAfter:
+      description: Seconds to wait before retrying (the client caps it at 30).
+      schema: { type: integer, minimum: 0 }
+    XRequestId:
+      description: Echo of the request's X-Request-Id.
+      schema: { type: string }
+
+  responses:
+    BadRequest:
+      description: Malformed request or unknown query parameter.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            unknown-parameter: { $ref: './examples/errors.yaml#/problem-unknown-parameter' }
+    Unauthorized:
+      description: No valid token or session.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            unauthenticated: { $ref: './examples/errors.yaml#/problem-unauthenticated' }
+    Forbidden:
+      description: The capability is missing.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            forbidden: { $ref: './examples/errors.yaml#/problem-forbidden' }
+    NotFound:
+      description: Not found, or not published to this user.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            not-found: { $ref: './examples/errors.yaml#/problem-not-found' }
+    Conflict:
+      description: Stale version, already decided, claimed by someone else, or an invalid state.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            already-decided: { $ref: './examples/errors.yaml#/problem-already-decided' }
+            version-conflict: { $ref: './examples/errors.yaml#/problem-version-conflict' }
+    Gone:
+      description: The upload slot expired.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            upload-expired: { $ref: './examples/errors.yaml#/problem-upload-expired' }
+    PayloadTooLarge:
+      description: File over 10 MB or body over the limit.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            too-large: { $ref: './examples/errors.yaml#/problem-payload-too-large' }
+    UnsupportedMediaType:
+      description: File type not accepted.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            wrong-type: { $ref: './examples/errors.yaml#/problem-unsupported-media-type' }
+    ValidationFailed:
+      description: Field errors (or a rejected upload, or a reused idempotency key).
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            validation-failed: { $ref: './examples/errors.yaml#/problem-validation-failed' }
+    TooManyRequests:
+      description: Rate limited.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+        Retry-After: { $ref: '#/components/headers/RetryAfter' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            rate-limited: { $ref: './examples/errors.yaml#/problem-rate-limited' }
+    ServerError:
+      description: 5xx. 502/503/504 are retried by the client; 500 is not.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+        Retry-After: { $ref: '#/components/headers/RetryAfter' }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          examples:
+            service-unavailable: { $ref: './examples/errors.yaml#/problem-service-unavailable' }
+
+  schemas:
+    # common
+    DivisionId: { $ref: './schemas/common.yaml#/DivisionId' }
+    DistrictId: { $ref: './schemas/common.yaml#/DistrictId' }
+    UpazilaId: { $ref: './schemas/common.yaml#/UpazilaId' }
+    Slug: { $ref: './schemas/common.yaml#/Slug' }
+    Id: { $ref: './schemas/common.yaml#/Id' }
+    OfficeId: { $ref: './schemas/common.yaml#/OfficeId' }
+    DateTime: { $ref: './schemas/common.yaml#/DateTime' }
+    Date: { $ref: './schemas/common.yaml#/Date' }
+    YearMonth: { $ref: './schemas/common.yaml#/YearMonth' }
+    HttpsUrl: { $ref: './schemas/common.yaml#/HttpsUrl' }
+    MediaUrl: { $ref: './schemas/common.yaml#/MediaUrl' }
+    Phone: { $ref: './schemas/common.yaml#/Phone' }
+    HexColor: { $ref: './schemas/common.yaml#/HexColor' }
+    Lang: { $ref: './schemas/common.yaml#/Lang' }
+    LText: { $ref: './schemas/common.yaml#/LText' }
+    LText7: { $ref: './schemas/common.yaml#/LText7' }
+    LText16: { $ref: './schemas/common.yaml#/LText16' }
+    LText18: { $ref: './schemas/common.yaml#/LText18' }
+    LText20: { $ref: './schemas/common.yaml#/LText20' }
+    LText24: { $ref: './schemas/common.yaml#/LText24' }
+    LText30: { $ref: './schemas/common.yaml#/LText30' }
+    LText32: { $ref: './schemas/common.yaml#/LText32' }
+    LText40: { $ref: './schemas/common.yaml#/LText40' }
+    LTextPending40: { $ref: './schemas/common.yaml#/LTextPending40' }
+    LText50: { $ref: './schemas/common.yaml#/LText50' }
+    LText60: { $ref: './schemas/common.yaml#/LText60' }
+    LText70: { $ref: './schemas/common.yaml#/LText70' }
+    LText80: { $ref: './schemas/common.yaml#/LText80' }
+    LText120: { $ref: './schemas/common.yaml#/LText120' }
+    LText140: { $ref: './schemas/common.yaml#/LText140' }
+    LText200: { $ref: './schemas/common.yaml#/LText200' }
+    LText220: { $ref: './schemas/common.yaml#/LText220' }
+    LText250: { $ref: './schemas/common.yaml#/LText250' }
+    LText400: { $ref: './schemas/common.yaml#/LText400' }
+    LText450: { $ref: './schemas/common.yaml#/LText450' }
+    LRich: { $ref: './schemas/common.yaml#/LRich' }
+    LRich4000: { $ref: './schemas/common.yaml#/LRich4000' }
+    Metric: { $ref: './schemas/common.yaml#/Metric' }
+    GeoPoint: { $ref: './schemas/common.yaml#/GeoPoint' }
+    ImageVariant: { $ref: './schemas/common.yaml#/ImageVariant' }
+    Image: { $ref: './schemas/common.yaml#/Image' }
+    FieldError: { $ref: './schemas/common.yaml#/FieldError' }
+    Problem: { $ref: './schemas/common.yaml#/Problem' }
+    ErrorCode: { $ref: './errors.yaml#/ErrorCode' }
+    ClientErrorCode: { $ref: './errors.yaml#/ClientErrorCode' }
+    Capability: { $ref: './capabilities.yaml#/Capability' }
+    CapabilityGrant: { $ref: './capabilities.yaml#/CapabilityGrant' }
+    Cursor: { $ref: './schemas/pagination.yaml#/Cursor' }
+    NextCursor: { $ref: './schemas/pagination.yaml#/NextCursor' }
+    Limit: { $ref: './schemas/pagination.yaml#/Limit' }
+    # me
+    Me: { $ref: './schemas/me.yaml#/Me' }
+    User: { $ref: './schemas/me.yaml#/User' }
+    Prefs: { $ref: './schemas/me.yaml#/Prefs' }
+    PrefsUpdate: { $ref: './schemas/me.yaml#/PrefsUpdate' }
+    Theme: { $ref: './schemas/me.yaml#/Theme' }
+    FootprintVisibility: { $ref: './schemas/me.yaml#/FootprintVisibility' }
+    Footprint: { $ref: './schemas/me.yaml#/Footprint' }
+    FootprintVisit: { $ref: './schemas/me.yaml#/FootprintVisit' }
+    FootprintVisitState: { $ref: './schemas/me.yaml#/FootprintVisitState' }
+    FootprintMark: { $ref: './schemas/me.yaml#/FootprintMark' }
+    # areas and home
+    AdminAreas: { $ref: './schemas/areas.yaml#/AdminAreas' }
+    Division: { $ref: './schemas/areas.yaml#/Division' }
+    DistrictIndexEntry: { $ref: './schemas/areas.yaml#/DistrictIndexEntry' }
+    Upazila: { $ref: './schemas/areas.yaml#/Upazila' }
+    ProgrammeGlossaryEntry: { $ref: './schemas/areas.yaml#/ProgrammeGlossaryEntry' }
+    ProgrammeCode: { $ref: './schemas/areas.yaml#/ProgrammeCode' }
+    Home: { $ref: './schemas/areas.yaml#/Home' }
+    HomeDivision: { $ref: './schemas/areas.yaml#/HomeDivision' }
+    FeaturedDistrict: { $ref: './schemas/areas.yaml#/FeaturedDistrict' }
+    # districts
+    ChapterId: { $ref: './schemas/district.yaml#/ChapterId' }
+    DistrictCore: { $ref: './schemas/district.yaml#/DistrictCore' }
+    NameFit: { $ref: './schemas/district.yaml#/NameFit' }
+    GeoNational: { $ref: './schemas/geo.yaml#/GeoNational' }
+    GeoDistrict: { $ref: './schemas/geo.yaml#/GeoDistrict' }
+    GeoUpazilaDetail: { $ref: './schemas/geo.yaml#/GeoUpazilaDetail' }
+    SearchIndex: { $ref: './schemas/geo.yaml#/SearchIndex' }
+    ChapterDistrict: { $ref: './schemas/district.yaml#/ChapterDistrict' }
+    Fact: { $ref: './schemas/district.yaml#/Fact' }
+    ChapterBrac: { $ref: './schemas/district.yaml#/ChapterBrac' }
+    BracGlance: { $ref: './schemas/district.yaml#/BracGlance' }
+    Programme: { $ref: './schemas/district.yaml#/Programme' }
+    ChapterContext: { $ref: './schemas/district.yaml#/ChapterContext' }
+    RiskProfile: { $ref: './schemas/district.yaml#/RiskProfile' }
+    Hazard: { $ref: './schemas/district.yaml#/Hazard' }
+    Institution: { $ref: './schemas/district.yaml#/Institution' }
+    Initiative: { $ref: './schemas/district.yaml#/Initiative' }
+    NgoSummary: { $ref: './schemas/district.yaml#/NgoSummary' }
+    Ngo: { $ref: './schemas/district.yaml#/Ngo' }
+    ChapterVisit: { $ref: './schemas/district.yaml#/ChapterVisit' }
+    BeforeYouGo: { $ref: './schemas/district.yaml#/BeforeYouGo' }
+    TravelRoute: { $ref: './schemas/district.yaml#/TravelRoute' }
+    Accommodation: { $ref: './schemas/district.yaml#/Accommodation' }
+    EmergencyContact: { $ref: './schemas/district.yaml#/EmergencyContact' }
+    Place: { $ref: './schemas/district.yaml#/Place' }
+    Food: { $ref: './schemas/district.yaml#/Food' }
+    OfficeList: { $ref: './schemas/office.yaml#/OfficeList' }
+    Office: { $ref: './schemas/office.yaml#/Office' }
+    # content
+    ReviewStatus: { $ref: './schemas/content.yaml#/ReviewStatus' }
+    StoryType: { $ref: './schemas/content.yaml#/StoryType' }
+    Contributor: { $ref: './schemas/content.yaml#/Contributor' }
+    StoryCard: { $ref: './schemas/content.yaml#/StoryCard' }
+    StoryPage: { $ref: './schemas/content.yaml#/StoryPage' }
+    StoryBase: { $ref: './schemas/content.yaml#/StoryBase' }
+    Story: { $ref: './schemas/content.yaml#/Story' }
+    StoryPhoto: { $ref: './schemas/content.yaml#/StoryPhoto' }
+    StoryVideo: { $ref: './schemas/content.yaml#/StoryVideo' }
+    StorySocial: { $ref: './schemas/content.yaml#/StorySocial' }
+    StoryArticle: { $ref: './schemas/content.yaml#/StoryArticle' }
+    AwardBase: { $ref: './schemas/content.yaml#/AwardBase' }
+    AwardSummary: { $ref: './schemas/content.yaml#/AwardSummary' }
+    AwardWinner: { $ref: './schemas/content.yaml#/AwardWinner' }
+    AwardPage: { $ref: './schemas/content.yaml#/AwardPage' }
+    DocumentAccess: { $ref: './schemas/content.yaml#/DocumentAccess' }
+    Document: { $ref: './schemas/content.yaml#/Document' }
+    DocumentPage: { $ref: './schemas/content.yaml#/DocumentPage' }
+    DocumentDownload: { $ref: './schemas/content.yaml#/DocumentDownload' }
+    # contribute
+    UploadMime: { $ref: './schemas/uploads.yaml#/UploadMime' }
+    UploadPurpose: { $ref: './schemas/uploads.yaml#/UploadPurpose' }
+    CreateUploadRequest: { $ref: './schemas/uploads.yaml#/CreateUploadRequest' }
+    UploadSlot: { $ref: './schemas/uploads.yaml#/UploadSlot' }
+    UploadedFile: { $ref: './schemas/uploads.yaml#/UploadedFile' }
+    Attachment: { $ref: './schemas/uploads.yaml#/Attachment' }
+    SubmissionKind: { $ref: './schemas/submissions.yaml#/SubmissionKind' }
+    Section: { $ref: './schemas/submissions.yaml#/Section' }
+    SubmissionStatus: { $ref: './schemas/submissions.yaml#/SubmissionStatus' }
+    RejectReason: { $ref: './schemas/submissions.yaml#/RejectReason' }
+    Submitter: { $ref: './schemas/submissions.yaml#/Submitter' }
+    Person: { $ref: './schemas/submissions.yaml#/Person' }
+    CreateSubmissionRequest: { $ref: './schemas/submissions.yaml#/CreateSubmissionRequest' }
+    Submission: { $ref: './schemas/submissions.yaml#/Submission' }
+    UpdateSubmissionRequest: { $ref: './schemas/submissions.yaml#/UpdateSubmissionRequest' }
+    LearningVisibility: { $ref: './schemas/submissions.yaml#/LearningVisibility' }
+    LearningStatus: { $ref: './schemas/submissions.yaml#/LearningStatus' }
+    CreateLearningPostRequest: { $ref: './schemas/submissions.yaml#/CreateLearningPostRequest' }
+    LearningPost: { $ref: './schemas/submissions.yaml#/LearningPost' }
+    UpdateLearningPostRequest: { $ref: './schemas/submissions.yaml#/UpdateLearningPostRequest' }
+    MyItem: { $ref: './schemas/submissions.yaml#/MyItem' }
+    MySubmissionItem: { $ref: './schemas/submissions.yaml#/MySubmissionItem' }
+    MyLearningPostItem: { $ref: './schemas/submissions.yaml#/MyLearningPostItem' }
+    MyItemPage: { $ref: './schemas/submissions.yaml#/MyItemPage' }
+    # review
+    ReviewSubjectType: { $ref: './schemas/review.yaml#/ReviewSubjectType' }
+    ReviewItemSummary: { $ref: './schemas/review.yaml#/ReviewItemSummary' }
+    ReviewItemPage: { $ref: './schemas/review.yaml#/ReviewItemPage' }
+    ReviewHistoryEntry: { $ref: './schemas/review.yaml#/ReviewHistoryEntry' }
+    ReviewItemBase: { $ref: './schemas/review.yaml#/ReviewItemBase' }
+    ReviewItem: { $ref: './schemas/review.yaml#/ReviewItem' }
+    ReviewItemSubmission: { $ref: './schemas/review.yaml#/ReviewItemSubmission' }
+    ReviewItemLearningPost: { $ref: './schemas/review.yaml#/ReviewItemLearningPost' }
+    ReviewItemStory: { $ref: './schemas/review.yaml#/ReviewItemStory' }
+    ReviewDecision: { $ref: './schemas/review.yaml#/ReviewDecision' }
+    ReviewClaim: { $ref: './schemas/review.yaml#/ReviewClaim' }
+    # telemetry
+    ClientErrorBatch: { $ref: './schemas/client-errors.yaml#/ClientErrorBatch' }
+    ClientErrorReport: { $ref: './schemas/client-errors.yaml#/ClientErrorReport' }

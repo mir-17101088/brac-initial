@@ -1,0 +1,98 @@
+/* Toast (DESIGN-SPEC §4.29; work-g6 state 6). Ink with on-ink text: the inverse of the
+   ground in both themes. */
+.region {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(var(--size-tabbar) + 16px + env(safe-area-inset-bottom, 0));
+  z-index: 40;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .region {
+    left: 50%;
+    right: auto;
+    bottom: 24px;
+    width: 480px;
+    max-width: calc(100% - 32px);
+    transform: translateX(-50%);
+  }
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 2px 16px;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  pointer-events: auto;
+  animation: toast-in var(--dur-toast-in) var(--ease-enter);
+  transition: opacity var(--dur-toast-out) var(--ease-exit);
+}
+
+.out {
+  opacity: 0;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+:global(html.rm) .toast {
+  animation-name: toast-fade;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation-name: toast-fade;
+  }
+}
+
+/* At most two lines. */
+.text {
+  flex: 1;
+  min-width: 0;
+  margin: 10px 0;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  font-weight: 500;
+  /* stylelint-disable-next-line value-no-vendor-prefix */
+  display: -webkit-box;
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.action {
+  flex: none;
+  min-height: 44px;
+  color: var(--color-on-ink);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  font-weight: 600;
+  text-decoration: underline;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  text-underline-offset: 4px;
+}

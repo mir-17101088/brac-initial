@@ -1,0 +1,77 @@
+/* FilterChip (DESIGN-SPEC §4.11, Jatra §10.6): 15/1/500, default transparent + 1px rule,
+   hover edge -> ink, pressed surface-muted, selected = ink fill / on-ink in both themes.
+   The global .hit adds the 44px hit area, .tap the press scale. */
+.chip {
+  min-height: var(--size-chip);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  white-space: nowrap;
+  font-family: var(--font-text);
+  font-size: var(--type-chip-size);
+  line-height: var(--type-chip-lh);
+  font-weight: var(--type-chip-wt);
+  color: var(--color-ink);
+  background: transparent;
+  border: 1px solid var(--color-rule);
+}
+
+.count {
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.chip:active {
+  background: var(--color-surface-muted);
+  border-color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+.selected,
+.selected:active {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  border-color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .selected:hover {
+    background: var(--color-ink-hover);
+    border-color: var(--color-ink-hover);
+  }
+}
+
+.selected .count {
+  color: var(--color-on-ink);
+}
+
+.chip[aria-disabled='true'],
+.chip[aria-disabled='true']:hover,
+.chip[aria-disabled='true']:active {
+  background: transparent;
+  color: var(--color-ink-muted);
+  border: 1px dashed var(--color-ink-muted);
+  cursor: default;
+}
+
+/* Rows. The rail keeps 6px above and below so the focus ring (2px offset + 2px) isn't
+   clipped by the scroller; chips sit 8px apart. */
+.group {
+  gap: var(--space-1);
+}
+
+.rail {
+  padding: 6px var(--gutter);
+  scroll-padding-left: var(--gutter);
+}
+
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+}

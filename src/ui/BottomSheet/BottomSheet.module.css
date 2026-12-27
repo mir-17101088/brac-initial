@@ -1,0 +1,175 @@
+/* BottomSheet (DESIGN-SPEC §4.24, §9.5, §10). `.slide` is a full-viewport box that passes
+   pointer events through; it carries the enter/exit motion (data-state from Dialog on the
+   modal <dialog>, or on the non-modal section itself). The panel inside carries the snap
+   translate, so the two transforms compose. Only transform and opacity animate. */
+.layer {
+  pointer-events: auto;
+}
+
+.slide {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: var(--sheet-bottom, 0);
+  left: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dur-sheet-snap) var(--ease-standard),
+    opacity var(--dur-sheet-snap) var(--ease-standard);
+}
+
+[data-state='enter'] > .slide {
+  transform: translateY(100%);
+  transition: none;
+}
+
+[data-state='exit'] > .slide,
+.slide[data-state='exit'] {
+  transform: translateY(100%);
+  transition-duration: var(--dur-sheet-close);
+  transition-timing-function: var(--ease-exit);
+}
+
+.slide[data-state='open'] {
+  animation: sheet-in var(--dur-sheet-snap) var(--ease-standard);
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.region {
+  z-index: 20;
+}
+
+.panel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 56px);
+  pointer-events: auto;
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  border-top: 2px solid var(--color-ink);
+  box-shadow: var(--elev-float);
+  transition: transform var(--dur-sheet-snap) var(--ease-standard);
+}
+
+.panel[data-dragging] {
+  transition: none;
+}
+
+.peek {
+  transform: translateY(calc(100% - 168px));
+}
+
+.half {
+  transform: translateY(calc(100% - 50vh));
+}
+
+.full {
+  transform: none;
+}
+
+.fit {
+  height: auto;
+  max-height: calc(100% - 56px);
+}
+
+.handle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+
+.bar {
+  display: block;
+  width: 40px;
+  height: 4px;
+  background: var(--color-ink-muted);
+}
+
+.head {
+  flex: none;
+  padding: 0 var(--gutter) 8px;
+  touch-action: none;
+}
+
+.headFit {
+  padding-top: 24px;
+  touch-action: auto;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--type-subheading-size);
+  line-height: var(--type-subheading-lh);
+  font-weight: var(--type-subheading-wt);
+}
+
+.title:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 var(--gutter) 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Reduced motion: no translate for enter/exit, a short opacity crossfade instead; snaps jump. */
+:global(html.rm) [data-state='enter'] > .slide,
+:global(html.rm) [data-state='exit'] > .slide,
+:global(html.rm) .slide[data-state='exit'] {
+  transform: none;
+  opacity: 0;
+}
+
+:global(html.rm) .slide[data-state='open'] {
+  animation-name: sheet-fade;
+}
+
+:global(html.rm) .panel {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state='enter'] > .slide,
+  [data-state='exit'] > .slide,
+  .slide[data-state='exit'] {
+    transform: none;
+    opacity: 0;
+  }
+
+  .slide[data-state='open'] {
+    animation-name: sheet-fade;
+  }
+
+  .panel {
+    transition: none;
+  }
+}

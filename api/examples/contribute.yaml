@@ -1,0 +1,238 @@
+# Contribute and share learning. Users and texts are fictional samples; office 463 and
+# district 82 are real (KML). Ids, references and timestamps are illustrative.
+
+upload-request:
+  summary: A resized photo
+  value:
+    name: signboard.jpg
+    mime: image/jpeg
+    bytes: 1048576
+    purpose: submission_attachment
+
+upload-slot:
+  summary: Presigned PUT straight to storage
+  value:
+    file_id: fil_7Q2xK9
+    upload:
+      method: PUT
+      url: 'https://uploads.example.org/incoming/fil_7Q2xK9?X-Amz-Signature=SAMPLE'
+      headers: { Content-Type: image/jpeg }
+      fields: {}
+    expires_at: '2026-10-21T10:30:00+06:00'
+
+uploaded-file:
+  summary: Confirmed (scan finished)
+  value:
+    file_id: fil_7Q2xK9
+    name: signboard.jpg
+    mime: image/jpeg
+    bytes: 1048576
+    status: ready
+
+submission-request:
+  summary: Office update with a photo
+  value:
+    kind: office_update
+    district_id: '82'
+    section: offices
+    target_ref: ofc_3082_0463
+    details: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই। সাইনবোর্ডের ছবি সংযুক্ত করা হলো।'
+    attachments: [fil_7Q2xK9]
+    photo_consent: true
+
+submission-submitted:
+  summary: Submitted
+  value:
+    id: sub_01HZX3
+    reference: RJB-2026-0042
+    kind: office_update
+    district_id: '82'
+    section: offices
+    target_ref: ofc_3082_0463
+    details: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই। সাইনবোর্ডের ছবি সংযুক্ত করা হলো।'
+    source_url: null
+    attachments:
+      - file_id: fil_7Q2xK9
+        name: signboard.jpg
+        mime: image/jpeg
+        bytes: 1048576
+        preview_url: 'https://media.example.org/pending/fil_7Q2xK9/480.jpg?sig=SAMPLE'
+    photo_consent: true
+    submitter:
+      user_id: usr_staff_demo
+      name: নমুনা কর্মী
+      pin: '100245'
+      programme: মাইক্রোফাইন্যান্স
+      email: sample.staff@example.org
+    status: submitted
+    reviewer_note: null
+    reason_code: null
+    created_at: '2026-10-21T10:02:00+06:00'
+    updated_at: '2026-10-21T10:02:00+06:00'
+    decided_at: null
+    decided_by: null
+    version: 1
+
+submission-returned:
+  summary: Returned with a reviewer note
+  value:
+    id: sub_01HZX3
+    reference: RJB-2026-0042
+    kind: office_update
+    district_id: '82'
+    section: offices
+    target_ref: ofc_3082_0463
+    details: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই। সাইনবোর্ডের ছবি সংযুক্ত করা হলো।'
+    source_url: null
+    attachments:
+      - file_id: fil_7Q2xK9
+        name: signboard.jpg
+        mime: image/jpeg
+        bytes: 1048576
+        preview_url: null
+    photo_consent: true
+    submitter:
+      user_id: usr_staff_demo
+      name: নমুনা কর্মী
+      pin: '100245'
+      programme: মাইক্রোফাইন্যান্স
+      email: sample.staff@example.org
+    status: returned
+    reviewer_note: 'নমুনা মন্তব্য: ছবিতে নম্বরটি পড়া যাচ্ছে না, নম্বরটি লিখে দিন।'
+    reason_code: null
+    created_at: '2026-10-21T10:02:00+06:00'
+    updated_at: '2026-10-22T09:15:00+06:00'
+    decided_at: '2026-10-22T09:15:00+06:00'
+    decided_by: { user_id: usr_editor_demo, name: নমুনা জেলা সম্পাদক }
+    version: 3
+
+submission-resubmit:
+  summary: Resubmit with edits
+  value:
+    action: resubmit
+    version: 3
+    details: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই। নম্বরটি সাইনবোর্ডে লেখা আছে, ছবি সংযুক্ত।'
+
+submission-withdraw:
+  summary: Withdraw
+  value: { action: withdraw, version: 1 }
+
+submission-resubmitted:
+  summary: After resubmitting
+  value:
+    id: sub_01HZX3
+    reference: RJB-2026-0042
+    kind: office_update
+    district_id: '82'
+    section: offices
+    target_ref: ofc_3082_0463
+    details: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই। নম্বরটি সাইনবোর্ডে লেখা আছে, ছবি সংযুক্ত।'
+    source_url: null
+    attachments:
+      - file_id: fil_7Q2xK9
+        name: signboard.jpg
+        mime: image/jpeg
+        bytes: 1048576
+        preview_url: null
+    photo_consent: true
+    submitter:
+      user_id: usr_staff_demo
+      name: নমুনা কর্মী
+      pin: '100245'
+      programme: মাইক্রোফাইন্যান্স
+      email: sample.staff@example.org
+    status: submitted
+    reviewer_note: null
+    reason_code: null
+    created_at: '2026-10-21T10:02:00+06:00'
+    updated_at: '2026-10-22T11:40:00+06:00'
+    decided_at: null
+    decided_by: null
+    version: 4
+
+learning-request:
+  summary: A learning post for everyone (after review)
+  value:
+    district_id: '82'
+    title: 'নমুনা: চরাঞ্চলে উঠান বৈঠক'
+    body: 'নমুনা লেখা: কী ঘটেছিল এবং কী শিখলাম।'
+    lang: bn
+    photos: []
+    visibility: public_after_review
+
+learning-post:
+  summary: Submitted for review
+  value:
+    id: lrn_01HZY8
+    author: { user_id: usr_staff_demo, name: নমুনা কর্মী }
+    district_id: '82'
+    title: 'নমুনা: চরাঞ্চলে উঠান বৈঠক'
+    body: 'নমুনা লেখা: কী ঘটেছিল এবং কী শিখলাম।'
+    lang: bn
+    photos: []
+    photo_consent: false
+    visibility: public_after_review
+    status: submitted
+    reviewer_note: null
+    reason_code: null
+    created_at: '2026-10-20T17:30:00+06:00'
+    updated_at: '2026-10-20T17:30:00+06:00'
+    decided_at: null
+    version: 1
+
+learning-withdraw:
+  summary: Withdraw
+  value: { action: withdraw, version: 1 }
+
+learning-post-withdrawn:
+  summary: After withdrawing
+  value:
+    id: lrn_01HZY8
+    author: { user_id: usr_staff_demo, name: নমুনা কর্মী }
+    district_id: '82'
+    title: 'নমুনা: চরাঞ্চলে উঠান বৈঠক'
+    body: 'নমুনা লেখা: কী ঘটেছিল এবং কী শিখলাম।'
+    lang: bn
+    photos: []
+    photo_consent: false
+    visibility: public_after_review
+    status: withdrawn
+    reviewer_note: null
+    reason_code: null
+    created_at: '2026-10-20T17:30:00+06:00'
+    updated_at: '2026-10-21T08:00:00+06:00'
+    decided_at: null
+    version: 2
+
+my-items:
+  summary: My submissions and learning posts, newest first
+  value:
+    items:
+      - item_type: submission
+        id: sub_01HZX3
+        reference: RJB-2026-0042
+        kind: office_update
+        district_id: '82'
+        section: offices
+        excerpt: 'নমুনা: শাখা অফিসের ফোন নম্বর তালিকায় নেই।'
+        status: returned
+        attachment_count: 1
+        reviewer_note: 'নমুনা মন্তব্য: ছবিতে নম্বরটি পড়া যাচ্ছে না, নম্বরটি লিখে দিন।'
+        created_at: '2026-10-21T10:02:00+06:00'
+        updated_at: '2026-10-22T09:15:00+06:00'
+        version: 3
+      - item_type: learning_post
+        id: lrn_01HZY8
+        district_id: '82'
+        title: 'নমুনা: চরাঞ্চলে উঠান বৈঠক'
+        excerpt: 'নমুনা লেখা: কী ঘটেছিল এবং কী শিখলাম।'
+        lang: bn
+        visibility: public_after_review
+        status: submitted
+        photo_count: 0
+        reviewer_note: null
+        created_at: '2026-10-20T17:30:00+06:00'
+        updated_at: '2026-10-20T17:30:00+06:00'
+        version: 1
+    next_cursor: null
+    total: 2

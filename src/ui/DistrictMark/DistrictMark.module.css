@@ -1,0 +1,24 @@
+/* DistrictMark (DESIGN-SPEC §4.20, Jatra §10.6): tile marks ink (white in dark), hero mark
+   chapter-district-ink, white on the teal field, outline 1.5px ink for the stamp. */
+.mark {
+  flex-shrink: 0;
+}
+
+.district {
+  fill: var(--chapter-district-ink);
+}
+
+.ink {
+  fill: var(--color-ink);
+}
+
+.white {
+  fill: var(--chapter-district-text);
+}
+
+.outline {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5px;
+  stroke-linejoin: miter;
+}

@@ -1,0 +1,101 @@
+/* Office-type shapes at legend size (DESIGN-SPEC §4.26 + §10.6: branch 12 magenta with a
+   2px white ring; neutrals are ink/surface so they swap with the theme). */
+.pin {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+
+.branch {
+  background: var(--map-pin);
+  border: 2px solid var(--map-pin-ring);
+}
+
+.area {
+  width: 14px;
+  height: 14px;
+  background: var(--map-pin);
+  border: 1.5px solid var(--color-ink);
+}
+
+.region {
+  width: 18px;
+  height: 18px;
+  background: var(--map-pin);
+}
+
+.region::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  background: var(--map-pin-ring);
+}
+
+.blc {
+  background: var(--color-surface);
+  border: 2px solid var(--map-pin);
+}
+
+.bcdm {
+  background: var(--color-ink);
+}
+
+.aarong,
+.aaf {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-ink);
+}
+
+.aaf::after {
+  content: '';
+  position: absolute;
+  left: 2.5px;
+  top: 2.5px;
+  width: 4px;
+  height: 4px;
+  background: var(--color-ink);
+}
+
+.health {
+  width: 14px;
+  height: 14px;
+  background: var(--color-ink);
+}
+
+.health::before,
+.health::after {
+  content: '';
+  position: absolute;
+  background: var(--color-surface);
+}
+
+.health::before {
+  left: 3px;
+  top: 6px;
+  width: 8px;
+  height: 2px;
+}
+
+.health::after {
+  left: 6px;
+  top: 3px;
+  width: 2px;
+  height: 8px;
+}
+
+/* Selected layer chip (ink fill): ink-filled shapes get a 1px on-ink edge. */
+.layer[aria-pressed='true'] .bcdm,
+.layer[aria-pressed='true'] .health,
+.layer[aria-pressed='true'] .area {
+  outline: 1px solid var(--color-on-ink);
+}
+
+/* The "স্তর" button: map-overlay style (1px rule, G:layers 20), chip height. */
+.layers {
+  padding: 0 12px;
+}

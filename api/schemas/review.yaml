@@ -1,0 +1,163 @@
+# Review queue (M3: the queue lives in the app; content editing lives in the CMS).
+# District editors see their districts (review.read:{id}); moderators and admins see all.
+# Submissions, learning posts and stories go through the same queue.
+
+ReviewSubjectType:
+  type: string
+  enum: [submission, learning_post, story]
+ReviewItemSummary:
+  description: A queue row.
+  type: object
+  additionalProperties: false
+  required:
+    - id
+    - subject_type
+    - subject_id
+    - status
+    - district_id
+    - section
+    - kind
+    - excerpt
+    - submitter
+    - attachment_count
+    - photo_consent
+    - created_at
+    - overdue
+    - assignee
+    - version
+  properties:
+    id: { $ref: './common.yaml#/Id' }
+    subject_type: { $ref: '#/ReviewSubjectType' }
+    subject_id: { $ref: './common.yaml#/Id' }
+    status: { $ref: './content.yaml#/ReviewStatus' }
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    section:
+      description: Submissions only.
+      anyOf: [{ $ref: './submissions.yaml#/Section' }, { type: 'null' }]
+    kind:
+      description: Submissions only.
+      anyOf: [{ $ref: './submissions.yaml#/SubmissionKind' }, { type: 'null' }]
+    excerpt:
+      description: Two lines in the queue; at most 160 code points.
+      type: string
+      maxLength: 160
+    submitter:
+      type: object
+      additionalProperties: false
+      required: [user_id, name, pin]
+      properties:
+        user_id: { $ref: './common.yaml#/Id' }
+        name: { type: string, minLength: 1, maxLength: 80 }
+        pin: { type: string, minLength: 1, maxLength: 16 }
+    attachment_count: { type: integer, minimum: 0, maximum: 30 }
+    photo_consent:
+      description: The consent flag shown with the media preview; null when there is no media.
+      type: [boolean, 'null']
+    created_at: { $ref: './common.yaml#/DateTime' }
+    overdue:
+      description: True after the agreed number of days in the queue (BRAC sets the number).
+      type: boolean
+    assignee:
+      description: The reviewer who claimed it ("আমাকে দিন"), or null.
+      anyOf: [{ $ref: './submissions.yaml#/Person' }, { type: 'null' }]
+    version: { type: integer, minimum: 1 }
+ReviewItemPage:
+  type: object
+  additionalProperties: false
+  required: [items, next_cursor, total]
+  properties:
+    items:
+      type: array
+      maxItems: 50
+      items: { $ref: '#/ReviewItemSummary' }
+    next_cursor: { $ref: './pagination.yaml#/NextCursor' }
+    total:
+      description: Matches the filters; with status=submitted it is the menu badge count.
+      type: integer
+      minimum: 0
+ReviewHistoryEntry:
+  type: object
+  additionalProperties: false
+  required: [at, actor, action, note]
+  properties:
+    at: { $ref: './common.yaml#/DateTime' }
+    actor: { $ref: './submissions.yaml#/Person' }
+    action:
+      type: string
+      enum: [submitted, resubmitted, claimed, released, approved, returned, rejected, withdrawn]
+    note: { type: [string, 'null'], minLength: 1, maxLength: 1000 }
+ReviewItemBase:
+  description: >-
+    Detail view. The section's current published content is not embedded: the client loads
+    the matching district chapter for the side-by-side view.
+  type: object
+  required: [summary, history]
+  properties:
+    summary: { $ref: '#/ReviewItemSummary' }
+    history:
+      description: Audit list, oldest first.
+      type: array
+      maxItems: 200
+      items: { $ref: '#/ReviewHistoryEntry' }
+ReviewItem:
+  oneOf:
+    - $ref: '#/ReviewItemSubmission'
+    - $ref: '#/ReviewItemLearningPost'
+    - $ref: '#/ReviewItemStory'
+ReviewItemSubmission:
+  allOf: [{ $ref: '#/ReviewItemBase' }]
+  type: object
+  required: [subject_type, submission]
+  unevaluatedProperties: false
+  properties:
+    subject_type: { type: string, const: submission }
+    submission: { $ref: './submissions.yaml#/Submission' }
+ReviewItemLearningPost:
+  allOf: [{ $ref: '#/ReviewItemBase' }]
+  type: object
+  required: [subject_type, learning_post]
+  unevaluatedProperties: false
+  properties:
+    subject_type: { type: string, const: learning_post }
+    learning_post: { $ref: './submissions.yaml#/LearningPost' }
+ReviewItemStory:
+  allOf: [{ $ref: '#/ReviewItemBase' }]
+  type: object
+  required: [subject_type, story]
+  unevaluatedProperties: false
+  properties:
+    subject_type: { type: string, const: story }
+    story: { $ref: './content.yaml#/Story' }
+ReviewDecision:
+  description: >-
+    "অনুমোদন" marks the item resolved (D12 a: an editor then changes the content in the CMS);
+    "সংশোধনের জন্য ফেরত" needs a note; "বাতিল" needs a reason from the list.
+  oneOf:
+    - type: object
+      additionalProperties: false
+      required: [action, version]
+      properties:
+        action: { type: string, const: approve }
+        note: { type: string, minLength: 1, maxLength: 1000 }
+        version: { type: integer, minimum: 1 }
+    - type: object
+      additionalProperties: false
+      required: [action, note, version]
+      properties:
+        action: { type: string, const: return }
+        note: { type: string, minLength: 1, maxLength: 1000 }
+        version: { type: integer, minimum: 1 }
+    - type: object
+      additionalProperties: false
+      required: [action, reason_code, version]
+      properties:
+        action: { type: string, const: reject }
+        reason_code: { $ref: './submissions.yaml#/RejectReason' }
+        note: { type: string, minLength: 1, maxLength: 1000 }
+        version: { type: integer, minimum: 1 }
+ReviewClaim:
+  type: object
+  additionalProperties: false
+  required: [version]
+  properties:
+    version: { type: integer, minimum: 1 }

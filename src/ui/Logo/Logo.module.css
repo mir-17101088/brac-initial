@@ -1,0 +1,31 @@
+/* Logo (DESIGN-SPEC §4.1, §4.42): one path in currentColor. Magenta in light; white in dark
+   (the boot script's data-theme, or the media query for the no-JS case) and on the footer. */
+.logo {
+  display: block;
+  flex: none;
+  color: var(--color-magenta);
+  fill: currentColor;
+}
+
+.white {
+  color: var(--color-on-deep);
+}
+
+:global(:root[data-theme='dark']) .logo {
+  color: var(--color-on-deep);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  :global(:root:not([data-theme='light'])) .logo {
+    color: var(--color-on-deep);
+  }
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}

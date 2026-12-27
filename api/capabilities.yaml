@@ -1,0 +1,97 @@
+# Capabilities: the strings GET /me returns, what each one allows, its scope grammar and the
+# proposed default roles (04 §2B; the backend team and BRAC confirm the role mapping).
+# `pnpm api:gen` turns this into src/api/generated/capabilities.ts. The UI checks
+# capabilities through src/permissions only and never mentions role names. The server
+# enforces every rule; the UI only saves people dead ends.
+#
+# Grammar:  action[:qualifier]
+#   scope none      "content.read"                     no qualifier
+#   scope district  "review.decide:82" | "review.decide:*"   2-digit district id, or * for all
+#   scope tier      "doc.download:staff"               public | staff | restricted
+# A district-scoped action without a qualifier grants nothing. Unknown strings are ignored by
+# the client, so a new capability can ship on the server before the client knows it.
+
+Capability:
+  description: The action part of a capability string (before the optional ":qualifier").
+  type: string
+  enum:
+    - content.read
+    - doc.download
+    - footprint.manage_own
+    - submission.create
+    - submission.read_own
+    - learning.create
+    - review.read
+    - review.decide
+    - content.edit
+    - home.curate
+    - award.manage
+    - role.manage
+    - audit.read
+  x-capabilities:
+    content.read:
+      scope: none
+      meaning: Read published content (home, district chapters, map, offices, search, stories, awards).
+      roles: [staff, district_editor, moderator, admin]
+    doc.download:
+      scope: tier
+      qualifiers: [public, staff, restricted]
+      meaning: >-
+        Download documents of that access tier. Under M2 everyone signed in is staff, so staff
+        get public and staff. Restricted only when granted (D11), admins always.
+      roles:
+        public: [staff, district_editor, moderator, admin]
+        staff: [staff, district_editor, moderator, admin]
+        restricted: [admin]
+    footprint.manage_own:
+      scope: none
+      meaning: Read and change one's own footprint (mark visited, undo).
+      roles: [staff, district_editor, moderator, admin]
+    submission.create:
+      scope: none
+      meaning: Send corrections and updates (contribute) and upload attachments.
+      roles: [staff, district_editor, moderator, admin]
+    submission.read_own:
+      scope: none
+      meaning: See, resubmit and withdraw one's own submissions and learning posts.
+      roles: [staff, district_editor, moderator, admin]
+    learning.create:
+      scope: none
+      meaning: Share learning posts.
+      roles: [staff, district_editor, moderator, admin]
+    review.read:
+      scope: district
+      meaning: See the review queue and item detail for the district (or all with *).
+      roles: { district_editor: '{own district_ids}', moderator: '*', admin: '*' }
+    review.decide:
+      scope: district
+      meaning: Claim, approve, return or reject review items for the district (or all with *).
+      roles: { district_editor: '{own district_ids}', moderator: '*', admin: '*' }
+    content.edit:
+      scope: district
+      meaning: >-
+        Edit district content. Under M3 editing lives in the backend CMS, so the app only uses
+        this to show "edit in CMS" links.
+      roles: { district_editor: '{own district_ids}', moderator: '*', admin: '*' }
+    home.curate:
+      scope: none
+      meaning: Pick the district of the week and the featured story and award (CMS).
+      roles: [moderator, admin]
+    award.manage:
+      scope: none
+      meaning: Manage award winners (CMS).
+      roles: [moderator, admin]
+    role.manage:
+      scope: none
+      meaning: Assign roles (CMS/admin).
+      roles: [admin]
+    audit.read:
+      scope: none
+      meaning: Read the audit log.
+      roles: [moderator, admin]
+
+CapabilityGrant:
+  description: A capability string as GET /me returns it, e.g. "review.decide:82".
+  type: string
+  maxLength: 64
+  pattern: '^[a-z][a-z_]*\.[a-z][a-z_]*(:([0-9]{2}|\*|[a-z][a-z_]*))?$'

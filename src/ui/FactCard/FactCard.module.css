@@ -1,0 +1,69 @@
+/* FactCard (DESIGN-SPEC §4.49, Jatra §10.6): 2 columns, gap 40 / 16; 3px top rule and
+   figure in chapter-<key>-ink (teal #007161, #53AC9A in dark: the readable ink, not the
+   field hex the board shows); label body-strong 18/600 8px below; detail meta. */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) var(--space-2);
+}
+
+.cDistrict {
+  --fact-ink: var(--chapter-district-ink);
+}
+
+.cBrac {
+  --fact-ink: var(--chapter-brac-ink);
+}
+
+.cContext {
+  --fact-ink: var(--chapter-context-ink);
+}
+
+.cVisit {
+  --fact-ink: var(--chapter-visit-ink);
+}
+
+.cYou {
+  --fact-ink: var(--chapter-you-ink);
+}
+
+.fact {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-2);
+  border-top: 3px solid var(--fact-ink);
+}
+
+.fact:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.value {
+  order: -1;
+  font-family: var(--font-display);
+  font-size: var(--type-figure-size);
+  line-height: var(--type-figure-lh);
+  font-weight: var(--type-figure-wt);
+  font-stretch: var(--type-figure-wdth);
+  color: var(--fact-ink);
+}
+
+.value:lang(en) {
+  letter-spacing: var(--type-headline-track-en);
+}
+
+.label {
+  margin-top: var(--space-1);
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+}
+
+.detail {
+  margin-top: var(--space-0-5);
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-lh);
+  font-weight: var(--type-meta-wt);
+  color: var(--color-ink-muted);
+}

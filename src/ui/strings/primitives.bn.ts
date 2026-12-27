@@ -1,0 +1,52 @@
+// UI strings of the F8a primitives and forms (DESIGN-SPEC §4.9–§4.45, §4.35–§4.40 copy).
+// Bangla is the source; the English twin is a tracked suggestion for BRAC (M4).
+export const bn = {
+  'button.loading': 'পাঠানো হচ্ছে…',
+  'link.newTab': ' (নতুন সাইটে খুলবে)',
+
+  'field.required': 'আবশ্যক',
+  'field.optional': 'ঐচ্ছিক',
+  'field.counter': '{n} / {max}',
+  'field.remaining': '{n}টি অক্ষর বাকি',
+  'field.over': '{n}টি অক্ষর বেশি',
+  'field.readonlyNote': 'ব্র্যাক অ্যাকাউন্ট থেকে',
+  'field.error.required': 'এই ঘরটি পূরণ করুন',
+  'field.error.tooShort': 'অন্তত {n} অক্ষর লিখুন',
+  'field.error.tooLong': '{n} অক্ষরের মধ্যে লিখুন',
+  'field.error.url': 'সঠিক লিংক দিন, যেমন https://…',
+  'field.error.consent': 'পাঠানোর আগে সম্মতি নিশ্চিত করুন',
+  'summary.title': '{n}টি ঘর ঠিক করুন',
+  'summary.titleOne': '{n}টি ঘর ঠিক করুন',
+
+  'status.draft': 'খসড়া',
+  'status.submitted': 'যাচাইয়ের অপেক্ষায়',
+  'status.in_review': 'যাচাইয়ের অপেক্ষায়',
+  'status.returned': 'সংশোধনের জন্য ফেরত',
+  'status.approved': 'প্রকাশিত',
+  'status.rejected': 'বাতিল',
+  'status.withdrawn': 'ফিরিয়ে নেওয়া',
+  'status.overdue': 'সময় পেরিয়েছে',
+
+  'upload.label': 'মিডিয়া আপলোড (ছবি/ফাইল)',
+  'upload.hint': 'সর্বোচ্চ ৫টি ফাইল, প্রতিটি ১০ MB পর্যন্ত; JPG, PNG, WebP, PDF',
+  'upload.add': 'ছবি বা ফাইল যোগ করুন',
+  'upload.queued': 'অপেক্ষায়',
+  'upload.resizing': 'ছোট করা হচ্ছে…',
+  'upload.uploading': 'আপলোড হচ্ছে {pct}%',
+  'upload.done': 'আপলোড হয়েছে',
+  'upload.tooLarge': 'ফাইলটি ১০ MB-এর বেশি',
+  'upload.badType': 'এই ধরনের ফাইল নেওয়া যায় না',
+  'upload.network': 'নেটওয়ার্ক সমস্যা',
+  'upload.retry': 'আবার চেষ্টা করুন',
+  'upload.cancel': 'বাতিল করুন',
+  'upload.remove': 'সরান',
+  'upload.waitToSend': 'আপলোড শেষ হলে পাঠাতে পারবেন',
+
+  'stepper.label': 'ধাপ {n} / {total}',
+  'stepper.back': 'আগের ধাপ',
+  'stepper.done': 'সম্পন্ন',
+  'stepper.list': 'ধাপসমূহ',
+
+  'layers.button': 'স্তর',
+  'layers.buttonLabel': 'মানচিত্রের স্তর',
+} as const;

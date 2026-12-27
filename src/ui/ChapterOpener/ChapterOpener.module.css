@@ -1,0 +1,195 @@
+/* ChapterOpener, the chapter door (DESIGN-SPEC §4.7, Jatra §10.6, §10.5).
+   Field: a ::before layer with the door gradient (chapter colour to its deep from 55%; no
+   gradient.door token, composed here from the chapter tokens; one hue, never across hues).
+   Text sits on its own layer, so the wipe never distorts it. Fields and text colours are
+   identical in both themes. Title margin 24 and index margin 32 follow §4.7 (the boards
+   show 20 / 24). Index rows: door-index 24/1.3/500 in the text face (wdth 100, Decision 14).
+   Desktop: the door is a sticky 5/12 column beside the content. */
+.chapter {
+  min-width: 0;
+}
+
+.door {
+  position: relative;
+  z-index: 0;
+  padding: 32px var(--gutter) var(--space-4);
+  color: var(--door-text);
+}
+
+.door::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--door-field) 0 55%, var(--door-deep) 100%);
+  transform-origin: 50% 100%;
+}
+
+.fDistrict {
+  --door-field: var(--chapter-district);
+  --door-deep: var(--chapter-district-deep);
+  --door-text: var(--chapter-district-text);
+  --door-box: var(--chapter-district-box);
+  --door-numeral: var(--chapter-district-numeral);
+}
+
+.fBrac {
+  --door-field: var(--chapter-brac);
+  --door-deep: var(--chapter-brac-deep);
+  --door-text: var(--chapter-brac-text);
+  --door-box: var(--chapter-brac-box);
+  --door-numeral: var(--chapter-brac-numeral);
+}
+
+.fContext {
+  --door-field: var(--chapter-context);
+  --door-deep: var(--chapter-context-deep);
+  --door-text: var(--chapter-context-text);
+  --door-box: var(--chapter-context-box);
+  --door-numeral: var(--chapter-context-numeral);
+}
+
+.fVisit {
+  --door-field: var(--chapter-visit);
+  --door-deep: var(--chapter-visit-deep);
+  --door-text: var(--chapter-visit-text);
+  --door-box: var(--chapter-visit-box);
+  --door-numeral: var(--chapter-visit-numeral);
+}
+
+.fYou {
+  --door-field: var(--chapter-you);
+  --door-deep: var(--chapter-you-deep);
+  --door-text: var(--chapter-you-text);
+  --door-box: var(--chapter-you-box);
+  --door-numeral: var(--chapter-you-numeral);
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--door-box);
+  color: var(--door-numeral);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: var(--type-numeral-wt);
+  font-stretch: var(--type-numeral-wdth);
+}
+
+.title {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--type-door-size);
+  line-height: var(--type-door-lh);
+  font-weight: var(--type-door-wt);
+  font-stretch: var(--type-door-wdth);
+}
+
+.title:lang(en) {
+  letter-spacing: var(--type-headline-track-en);
+}
+
+.index {
+  margin-top: 32px;
+}
+
+.row {
+  border-top: 1px solid var(--door-text);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--door-text);
+}
+
+.link {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-0-5) 0;
+  color: inherit;
+  text-decoration: none;
+  font-size: var(--type-door-index-size);
+  line-height: var(--type-door-index-lh);
+  font-weight: var(--type-door-index-wt);
+}
+
+.arrow {
+  transition: transform var(--dur-hover) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .link:hover .arrow {
+    transform: translateY(4px);
+  }
+}
+
+/* ---- Entrance (§10.5): JS sets data-door only on doors below the fold at mount. ---- */
+.door[data-door='armed']::before {
+  transform: scaleY(0);
+}
+
+.door[data-door='armed'] .head {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.door[data-door='armed'] .row {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.door[data-door='armed-rm'] .head,
+.door[data-door='armed-rm'] .row {
+  opacity: 0;
+}
+
+.door[data-door='open']::before {
+  transition: transform var(--dur-door-wipe) var(--ease-enter);
+}
+
+.door[data-door='open'] .head {
+  transition:
+    opacity var(--dur-title-rise) var(--ease-enter) var(--delay-title-after-wipe),
+    transform var(--dur-title-rise) var(--ease-enter) var(--delay-title-after-wipe);
+}
+
+.door[data-door='open'] .row {
+  transition:
+    opacity var(--dur-reveal) var(--ease-enter)
+      calc(var(--delay-index-after-wipe) + var(--i, 0) * var(--stagger-step)),
+    transform var(--dur-reveal) var(--ease-enter)
+      calc(var(--delay-index-after-wipe) + var(--i, 0) * var(--stagger-step));
+}
+
+html.rm .door .head,
+html.rm .door .row {
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .chapter {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .door {
+    flex: 0 0 41.6667%;
+    position: sticky;
+    top: calc(var(--size-header) + var(--size-chapterbar) + var(--size-route));
+    padding: var(--space-5) var(--page-margin);
+  }
+
+  .content {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

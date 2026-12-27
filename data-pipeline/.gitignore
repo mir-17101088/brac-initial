@@ -1,0 +1,6 @@
+# Generated outputs over ~1 MB: rebuilt by `pnpm data:build`, never committed.
+out/offices.json
+out/join-summary.json
+out/geo/districts/
+out/geo/upazila/
+out/media/

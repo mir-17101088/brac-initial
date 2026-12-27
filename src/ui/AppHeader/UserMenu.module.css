@@ -1,0 +1,146 @@
+/* Avatar button + UserMenu (DESIGN-SPEC §4.43; work-g8 avatar/usermenu). */
+.root {
+  flex: none;
+}
+
+.avatarButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: 0.875rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.avatarButton:hover .avatar {
+  background: var(--color-ink-hover);
+}
+
+/* Below the 72px header, right-aligned with the page margin. */
+.panel {
+  position: absolute;
+  top: 62px;
+  right: var(--page-margin);
+  z-index: 50;
+  width: 280px;
+  padding: 16px 0;
+  background: var(--color-surface-high);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  animation: user-menu-in var(--dur-header-swap) var(--ease-standard);
+}
+
+@keyframes user-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes user-menu-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+:global(html.rm) .panel {
+  animation-name: user-menu-fade;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation-name: user-menu-fade;
+  }
+}
+
+.who {
+  padding: 0 16px 12px;
+  border-bottom: 1px solid var(--color-rule-light);
+}
+
+.name {
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+  overflow-wrap: anywhere;
+}
+
+.rows {
+  padding-top: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  color: var(--color-ink);
+  text-align: left;
+  text-decoration: none;
+  font-size: var(--type-control-size);
+  line-height: var(--type-control-lh);
+  font-weight: var(--type-control-wt);
+}
+
+.row:hover {
+  background: var(--color-surface-muted);
+  text-decoration: underline;
+}
+
+.row:active {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  margin-left: auto;
+  padding: 0 8px;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: var(--type-label-size);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.theme {
+  margin-top: 8px;
+  padding: 16px 16px 0;
+  border-top: 1px solid var(--color-rule-light);
+}
+
+.lbl {
+  margin-bottom: 8px;
+}
+
+.note {
+  margin-top: 8px;
+}

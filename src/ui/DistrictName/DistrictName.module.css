@@ -1,0 +1,29 @@
+/* DistrictName (DESIGN-SPEC §10.4): base.css `.district-name` sets the face, display-xl and
+   the per-range font-stretch from --fit-*; this adds the name-fit size overrides (--fs-*,
+   only for names that still overflow at wdth 75; set inline by DistrictName). Element +
+   class outranks base.css's single class, whatever the stylesheet order. */
+h1.name,
+h2.name {
+  font-size: var(--fs-c, var(--type-display-xl-size));
+}
+
+@media (min-width: 360px) {
+  h1.name,
+  h2.name {
+    font-size: var(--fs-m, var(--type-display-xl-size));
+  }
+}
+
+@media (min-width: 600px) {
+  h1.name,
+  h2.name {
+    font-size: var(--fs-t, var(--type-display-xl-size));
+  }
+}
+
+@media (min-width: 1024px) {
+  h1.name,
+  h2.name {
+    font-size: var(--fs-d, var(--type-display-xl-size));
+  }
+}

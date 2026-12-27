@@ -1,0 +1,112 @@
+/* RichText (blog body, biography; StoryDetail board): body 18/1.6 in the display face as the
+   board's prose, measure 32em; blocks 16 apart, h3 40 / h4 24 above and 8 below; lists
+   indented 24 with real markers; the blockquote in the lead role, indented, no stripe;
+   figures full width, the caption in the meta role 8px below. Links take the base style
+   (underlined, 4px offset). Min-height keeps a pending block from collapsing to 0. */
+.rich {
+  max-width: 32em;
+  font-family: var(--font-display);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-lh);
+  font-weight: var(--type-body-wt);
+  font-stretch: var(--type-body-wdth);
+  overflow-wrap: break-word;
+}
+
+.rich[aria-busy='true'] {
+  min-height: calc(var(--type-body-size) * var(--type-body-lh));
+}
+
+.rich > * + * {
+  margin-top: var(--space-2);
+}
+
+.rich h3 {
+  font-size: var(--type-subheading-size);
+  line-height: var(--type-subheading-lh);
+  font-weight: var(--type-subheading-wt);
+  font-stretch: var(--type-subheading-wdth);
+}
+
+.rich h4 {
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+  font-stretch: var(--type-body-strong-wdth);
+}
+
+.rich > * + h3 {
+  margin-top: var(--space-4);
+}
+
+.rich > * + h4 {
+  margin-top: var(--space-3);
+}
+
+.rich > h3 + *,
+.rich > h4 + * {
+  margin-top: var(--space-1);
+}
+
+.rich strong {
+  font-weight: 700;
+}
+
+.rich ul,
+.rich ol {
+  padding-left: var(--space-3);
+}
+
+.rich ul {
+  list-style: square;
+}
+
+.rich ol {
+  list-style: decimal;
+}
+
+/* Bangla numerals for numbered lists in Bangla text (১. ২. ৩.). */
+.rich:lang(bn) ol {
+  list-style-type: bengali;
+}
+
+.rich li + li {
+  margin-top: var(--space-1);
+}
+
+.rich li > ul,
+.rich li > ol {
+  margin-top: var(--space-1);
+}
+
+.rich blockquote {
+  padding-left: var(--space-3);
+  font-size: var(--type-lead-size);
+  line-height: var(--type-lead-lh);
+  font-weight: var(--type-lead-wt);
+}
+
+.rich blockquote > * + * {
+  margin-top: var(--space-1);
+}
+
+.rich figure {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.rich img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-surface-muted);
+}
+
+.rich figcaption {
+  margin-top: var(--space-1);
+  font-family: var(--font-text);
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-lh);
+  font-weight: var(--type-meta-wt);
+  color: var(--color-ink-muted);
+}

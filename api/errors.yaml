@@ -1,0 +1,209 @@
+# Error codes: code → HTTP status → when → UI behaviour → LText message.
+# Source of truth for the server's `Problem.code` and for the client's error mapping.
+# `pnpm api:gen` turns this into src/api/generated/errors.ts; a contract test keeps the enum
+# and the x-errors table in step. Messages marked "proposed" are app copy for Mir to confirm;
+# the rest come from ARCHITECTURE §3 and 04 §2A.
+#
+# UI behaviours (x-errors[code].ui):
+#   session_expired          One silent renew, then replay once; if still 401, SessionExpiredSheet. Drafts kept.
+#   forbidden                Route: 403 page. Section: hidden or LockedFeature. Action: toast. Refetch /me.
+#   sign_in_error            Sign-in error state with a contact line (no retry loop).
+#   not_found                District: alias table, then NotFound with search. Section: counts as empty.
+#   toast_refetch            Toast with the message, then refetch the item.
+#   upload_row               That upload row shows the message; the user removes or replaces the file.
+#   upload_retry             Ask for a new upload slot and upload again (once), then upload_row.
+#   field_errors             errors[] → setError per field path; summary above the submit button, focused.
+#   retry_then_section_error Retries with backoff (retry: true), then SectionError, or PageError when the
+#                            route's core data fails. Offline: cached data + OfflineBanner.
+#   page_error               No retry. SectionError or PageError (a bug or a server fault worth reporting).
+#   silent                   Nothing shown (the caller cancelled).
+
+ErrorCode:
+  description: >-
+    Machine-readable error code the server sends in Problem.code. Clients fall back to the
+    HTTP status when they see a code they don't know or get no problem body (a proxy's HTML
+    502): 400 bad_request, 401 unauthenticated, 403 forbidden, 404 not_found, 409
+    invalid_state, 410 upload_expired, 413 payload_too_large, 415 unsupported_media_type, 422
+    validation_failed, 429 rate_limited, 502 and 504 upstream_unavailable, 503
+    service_unavailable, any other 4xx bad_request, any other 5xx internal_error.
+  type: string
+  enum:
+    - bad_request
+    - unknown_parameter
+    - unauthenticated
+    - forbidden
+    - account_not_permitted
+    - not_found
+    - already_decided
+    - version_conflict
+    - claimed_by_other
+    - invalid_state
+    - upload_expired
+    - payload_too_large
+    - unsupported_media_type
+    - validation_failed
+    - upload_rejected
+    - idempotency_key_reused
+    - rate_limited
+    - internal_error
+    - upstream_unavailable
+    - service_unavailable
+  x-errors:
+    bad_request:
+      http: 400
+      when: Malformed JSON, a wrong type in a parameter, or a body that fails the schema outside field rules.
+      ui: page_error
+      retry: false
+      message: { bn: 'অনুরোধটি ঠিক নেই', en: 'Something was wrong with that request' } # proposed
+    unknown_parameter:
+      http: 400
+      when: A query parameter the operation does not define (ARCHITECTURE §3, unknown params → 400).
+      ui: page_error
+      retry: false
+      message: { bn: 'অনুরোধটি ঠিক নেই', en: 'Something was wrong with that request' } # proposed
+    unauthenticated:
+      http: 401
+      when: No token or session, or it is invalid or expired.
+      ui: session_expired
+      retry: false
+      message: { bn: 'আপনার সেশন শেষ হয়েছে', en: 'Your session has ended' }
+    forbidden:
+      http: 403
+      when: The user lacks the capability for this resource or action (capabilities.yaml).
+      ui: forbidden
+      retry: false
+      message: { bn: 'অনুমতি নেই', en: "You don't have permission" }
+    account_not_permitted:
+      http: 403
+      when: The SSO account is valid but has no access to the directory at all (sent by GET /me).
+      ui: sign_in_error
+      retry: false
+      message:
+        bn: 'এই অ্যাকাউন্টে ডিরেক্টরি ব্যবহারের অনুমতি নেই'
+        en: "This account doesn't have access to the directory"
+    not_found:
+      http: 404
+      when: The resource does not exist or is not published to this user.
+      ui: not_found
+      retry: false
+      message: { bn: 'কিছু পাওয়া যায়নি', en: 'Nothing was found' }
+    already_decided:
+      http: 409
+      when: A review decision on an item another reviewer has already decided.
+      ui: toast_refetch
+      retry: false
+      message: { bn: 'ইতিমধ্যে যাচাই করা হয়েছে', en: 'Already reviewed' }
+    version_conflict:
+      http: 409
+      when: The `version` sent with a resubmit, withdraw or decision is stale (someone else changed it).
+      ui: toast_refetch
+      retry: false
+      message: { bn: 'অন্য কেউ বদলেছে', en: 'Someone else changed this' }
+    claimed_by_other:
+      http: 409
+      when: Claiming a review item another reviewer holds.
+      ui: toast_refetch
+      retry: false
+      message: { bn: 'অন্য একজন যাচাইকারী এটি নিয়েছেন', en: 'Another reviewer has taken this' } # proposed
+    invalid_state:
+      http: 409
+      when: The action does not apply in the item's current status (withdraw an approved item, resubmit one not returned).
+      ui: toast_refetch
+      retry: false
+      message: { bn: 'এই অবস্থায় এটি করা যায় না', en: "This can't be done right now" } # proposed
+    upload_expired:
+      http: 410
+      when: POST /uploads/{file_id}/complete after the slot's expires_at.
+      ui: upload_retry
+      retry: false
+      message: { bn: 'আপলোডের সময় শেষ হয়েছে', en: 'The upload timed out' } # proposed
+    payload_too_large:
+      http: 413
+      when: A file over 10 MB, or a request body over the server's limit.
+      ui: upload_row
+      retry: false
+      message: { bn: 'ফাইল খুব বড় (সর্বোচ্চ ১০ MB)', en: 'File too large (10 MB maximum)' }
+    unsupported_media_type:
+      http: 415
+      when: A file type outside JPG, PNG, WebP and PDF (checked by magic bytes), or a request that is not JSON.
+      ui: upload_row
+      retry: false
+      message: { bn: 'এই ধরনের ফাইল নেওয়া যায় না', en: "This file type isn't accepted" }
+    validation_failed:
+      http: 422
+      when: One or more fields break a rule; `errors[]` lists them.
+      ui: field_errors
+      retry: false
+      message: { bn: 'কিছু তথ্য ঠিক করতে হবে', en: 'Some details need fixing' } # proposed
+    upload_rejected:
+      http: 422
+      when: The uploaded file failed the scan, or its content does not match the declared type or size.
+      ui: upload_row
+      retry: false
+      message: { bn: 'ফাইলটি নেওয়া যায়নি', en: "The file couldn't be accepted" } # proposed
+    idempotency_key_reused:
+      http: 422
+      when: An Idempotency-Key is reused with a different request body.
+      ui: page_error
+      retry: false
+      message: { bn: 'এই অনুরোধটি আগেই পাঠানো হয়েছে', en: 'This request was already sent' } # proposed
+    rate_limited:
+      http: 429
+      when: Too many requests; Retry-After says when to try again.
+      ui: retry_then_section_error
+      retry: true
+      message: { bn: 'এই অংশটি লোড করা যায়নি', en: "This section couldn't be loaded" }
+    internal_error:
+      http: 500
+      when: An unexpected server fault. Not retried (ARCHITECTURE §3 retries 502/503/504 only).
+      ui: page_error
+      retry: false
+      message: { bn: 'এই অংশটি লোড করা যায়নি', en: "This section couldn't be loaded" }
+    upstream_unavailable:
+      http: 502
+      when: A gateway or upstream failure (502 or 504).
+      ui: retry_then_section_error
+      retry: true
+      message: { bn: 'এই অংশটি লোড করা যায়নি', en: "This section couldn't be loaded" }
+    service_unavailable:
+      http: 503
+      when: Maintenance or overload; Retry-After when known.
+      ui: retry_then_section_error
+      retry: true
+      message: { bn: 'এই অংশটি লোড করা যায়নি', en: "This section couldn't be loaded" }
+
+ClientErrorCode:
+  description: >-
+    Codes the client assigns itself when no problem body exists. Never sent by the server;
+    listed here so the UI mapping lives in one table.
+  type: string
+  enum:
+    - network_error
+    - timeout
+    - aborted
+    - invalid_response
+  x-errors:
+    network_error:
+      http: 0
+      when: fetch rejected (offline, DNS, TLS, CORS).
+      ui: retry_then_section_error
+      retry: true
+      message: { bn: 'এই অংশটি লোড করা যায়নি', en: "This section couldn't be loaded" }
+    timeout:
+      http: 0
+      when: No response within the client timeout (15 s reads, 60 s writes).
+      ui: retry_then_section_error
+      retry: true
+      message: { bn: 'এই অংশটি লোড করা যায়নি', en: "This section couldn't be loaded" }
+    aborted:
+      http: 0
+      when: The caller aborted (navigation away, query cancelled).
+      ui: silent
+      retry: false
+      message: { bn: 'বাতিল করা হয়েছে', en: 'Cancelled' } # proposed
+    invalid_response:
+      http: 0
+      when: A 2xx response whose body is not the JSON the contract promises.
+      ui: page_error
+      retry: false
+      message: { bn: 'এই অংশটি লোড করা যায়নি', en: "This section couldn't be loaded" }

@@ -1,0 +1,169 @@
+# Admin areas (the content manifest) and home.
+
+AdminAreas:
+  description: >-
+    Divisions, districts and upazilas with names, slugs, aliases, BBS order (D16) and counts.
+    Also the content manifest: each district's `updated_at` tells the client which cached
+    districts to refresh (ARCHITECTURE §5). Bounded, returned whole, cached for a long time.
+  type: object
+  additionalProperties: false
+  required: [updated_at, divisions, districts, upazilas, programme_glossary]
+  properties:
+    updated_at: { $ref: './common.yaml#/DateTime' }
+    divisions:
+      type: array
+      minItems: 1
+      maxItems: 8
+      items: { $ref: '#/Division' }
+    districts:
+      type: array
+      minItems: 1
+      maxItems: 64
+      items: { $ref: '#/DistrictIndexEntry' }
+    upazilas:
+      description: All upazilas, so any upazila_id in another payload can be named offline.
+      type: array
+      maxItems: 700
+      items: { $ref: '#/Upazila' }
+    programme_glossary:
+      description: >-
+        Labels for the programme codes on offices (Dabi, Progoti, BCUP, SCDP…). Expansions
+        are null until BRAC supplies them (00 §E).
+      type: array
+      maxItems: 100
+      items: { $ref: '#/ProgrammeGlossaryEntry' }
+Division:
+  type: object
+  additionalProperties: false
+  required: [id, name, order]
+  properties:
+    id: { $ref: './common.yaml#/DivisionId' }
+    name: { $ref: './common.yaml#/LText16' }
+    order: { type: integer, minimum: 1 }
+DistrictIndexEntry:
+  type: object
+  additionalProperties: false
+  required: [id, slug, aliases, name, division_id, order, branch_count, upazila_count, updated_at]
+  properties:
+    id: { $ref: './common.yaml#/DistrictId' }
+    slug: { $ref: './common.yaml#/Slug' }
+    aliases:
+      description: Old or alternative slugs that redirect here ("comilla" → cumilla).
+      type: array
+      uniqueItems: true
+      maxItems: 8
+      items: { $ref: './common.yaml#/Slug' }
+    name: { $ref: './common.yaml#/LText16' }
+    division_id: { $ref: './common.yaml#/DivisionId' }
+    order: { type: integer, minimum: 1, description: 'BBS order within the division (D16).' }
+    branch_count: { type: integer, minimum: 0 }
+    upazila_count: { type: integer, minimum: 0 }
+    updated_at:
+      description: Latest change to any content of this district (core, chapters or offices).
+      allOf: [{ $ref: './common.yaml#/DateTime' }]
+Upazila:
+  type: object
+  additionalProperties: false
+  required: [id, district_id, slug, name, order]
+  properties:
+    id: { $ref: './common.yaml#/UpazilaId' }
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    slug:
+      description: >-
+        Lower-case ASCII slug from the English name, unique across the country, for upazila
+        URLs and search (CR-4). A name used in several districts adds the district
+        ("kaliganj-gazipur"); one used twice in a district adds the last four GeoCode digits
+        ("dhanmondi-2016").
+        Null when the backend has none yet; the client then links by `id`.
+      anyOf: [{ $ref: './common.yaml#/Slug' }, { type: 'null' }]
+    name:
+      description: >-
+        English from upazila.json; Bangla mined from the KML addresses, null where the pipeline
+        could not settle a spelling (CR-1; ~70 of 595, listed for BRAC in the pipeline's
+        bangla-names report).
+      allOf: [{ $ref: './common.yaml#/LTextPending40' }]
+    order: { type: integer, minimum: 1 }
+ProgrammeGlossaryEntry:
+  type: object
+  additionalProperties: false
+  required: [code, label, expansion]
+  properties:
+    code: { $ref: '#/ProgrammeCode' }
+    label: { $ref: './common.yaml#/LText20' }
+    expansion:
+      anyOf: [{ $ref: './common.yaml#/LText80' }, { type: 'null' }]
+ProgrammeCode:
+  description: Lower-case programme code parsed from the KML "Programs" field ("dabi", "bcup").
+  type: string
+  pattern: '^[a-z][a-z0-9_]{1,23}$'
+
+# ---- Home ----------------------------------------------------------------------------------
+Home:
+  type: object
+  additionalProperties: false
+  required:
+    [national, divisions, featured_district, featured_award, latest_stories, data_updated_at]
+  properties:
+    national:
+      type: object
+      additionalProperties: false
+      required: [branches, upazilas_with_branches, divisions]
+      properties:
+        branches: { type: integer, minimum: 0 }
+        upazilas_with_branches:
+          description: Must be sourced (AR-16); the board's 563 has no source yet.
+          allOf: [{ $ref: './common.yaml#/Metric' }]
+        divisions: { type: integer, minimum: 1, maximum: 8 }
+    divisions:
+      type: array
+      maxItems: 8
+      items: { $ref: '#/HomeDivision' }
+    featured_district:
+      description: District of the week (D13). Null when none is set.
+      anyOf: [{ $ref: '#/FeaturedDistrict' }, { type: 'null' }]
+    featured_award:
+      description: >-
+        The featured award winner, embedded so home needs one request (04 §2D had an id).
+      anyOf: [{ $ref: './content.yaml#/AwardSummary' }, { type: 'null' }]
+    latest_stories:
+      type: array
+      maxItems: 6
+      items: { $ref: './content.yaml#/StoryCard' }
+    data_updated_at:
+      description: The global "তথ্য হালনাগাদ" date.
+      allOf: [{ $ref: './common.yaml#/DateTime' }]
+HomeDivision:
+  type: object
+  additionalProperties: false
+  required: [id, name, order, district_count, branch_count, districts]
+  properties:
+    id: { $ref: './common.yaml#/DivisionId' }
+    name: { $ref: './common.yaml#/LText16' }
+    order: { type: integer, minimum: 1 }
+    district_count: { type: integer, minimum: 0 }
+    branch_count: { type: integer, minimum: 0 }
+    districts:
+      type: array
+      maxItems: 64
+      items:
+        type: object
+        additionalProperties: false
+        required: [id, slug, name, branch_count, order]
+        properties:
+          id: { $ref: './common.yaml#/DistrictId' }
+          slug: { $ref: './common.yaml#/Slug' }
+          name: { $ref: './common.yaml#/LText16' }
+          branch_count: { type: integer, minimum: 0 }
+          order: { type: integer, minimum: 1 }
+FeaturedDistrict:
+  type: object
+  additionalProperties: false
+  required: [district_id, image, caption, from, to]
+  properties:
+    district_id: { $ref: './common.yaml#/DistrictId' }
+    image:
+      description: 4:5 crop from focal.
+      allOf: [{ $ref: './common.yaml#/Image' }]
+    caption: { $ref: './common.yaml#/LText80' }
+    from: { $ref: './common.yaml#/Date' }
+    to: { $ref: './common.yaml#/Date' }

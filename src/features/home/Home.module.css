@@ -1,0 +1,294 @@
+/* What index.html has already drawn stays put; only what comes with the data fades in. */
+div.home {
+  animation: none;
+}
+
+.pair {
+  animation: arrive 0.26s var(--out);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.home > section,
+.pair > section {
+  margin-top: 36px;
+}
+
+.home h2 + ul,
+.home h2 + div {
+  margin-top: 12px;
+}
+
+/* ---- Over the sea ---- */
+.hero {
+  position: absolute;
+  bottom: 100%;
+  left: var(--side);
+  padding-bottom: 26px;
+  pointer-events: none;
+}
+
+.hero h1 {
+  line-height: 38px;
+}
+
+.hero p {
+  margin-top: 8px;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.search {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  height: 52px;
+  padding: 0 14px;
+  color: var(--soft);
+  font-size: 17px;
+  background: var(--inset);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+}
+
+.search:active {
+  background: var(--tint);
+}
+
+/* ---- Today's game ---- */
+.home > .today {
+  margin-top: 24px;
+}
+
+.today h2 + p {
+  margin: 6px 0 14px;
+}
+
+.today > :global(.small) {
+  margin-top: 8px;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.more > * {
+  flex: 1 0 auto;
+  padding: 10px 14px;
+  font-size: 16px;
+}
+
+/* ---- My district ---- */
+.mine {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  grid-gap: 0 16px;
+  align-items: center;
+}
+
+/* As high as the picture and the buttons that will stand here. */
+.waiting {
+  min-height: 190px;
+}
+
+.minePicture {
+  margin-left: -8px;
+}
+
+.mine p {
+  margin-top: 4px;
+}
+
+.mineLinks {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 8px;
+  margin-top: 14px;
+}
+
+.mineLinks a {
+  min-height: 48px;
+  padding: 8px;
+  background: var(--inset);
+  border-color: var(--line);
+}
+
+/* ---- Somewhere new ---- */
+.shuffle {
+  position: relative;
+  min-height: 176px;
+  margin: 0 calc(var(--side) * -1);
+  padding: 22px 156px 22px var(--side);
+  background: var(--inset);
+  border: solid var(--line);
+  border-width: 1px 0;
+}
+
+.shuffleText p {
+  margin-top: 6px;
+}
+
+.shuffleActs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 14px;
+}
+
+.dealing,
+.dealt {
+  position: absolute;
+  top: 22px;
+  right: 12px;
+}
+
+.dealing path {
+  stroke: var(--edge);
+}
+
+.dealt svg {
+  animation: dealt 0.42s var(--out);
+}
+
+@keyframes dealt {
+  from {
+    transform: scale(1.18) rotate(-3deg);
+  }
+}
+
+/* ---- Ways into a district ---- */
+.photos {
+  display: flex;
+  gap: 18px;
+  margin: 0 calc(var(--side) * -1);
+  padding: 0 var(--side) 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.photos::-webkit-scrollbar {
+  display: none;
+}
+
+.photos a {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  text-align: center;
+}
+
+.photos svg {
+  margin-bottom: 6px;
+}
+
+.lands {
+  margin-top: 8px;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 0 12px;
+  margin-top: 8px;
+}
+
+.names a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-stretch: 88%;
+  line-height: 20px;
+}
+
+.names a:active {
+  color: var(--sel);
+}
+
+.names + :global(.small) {
+  margin-top: 6px;
+}
+
+.onMap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  margin-top: 6px;
+  color: var(--text);
+  font-weight: 600;
+  border: solid var(--line);
+  border-width: 1px 0;
+}
+
+.onMap svg {
+  color: var(--soft);
+}
+
+.osm {
+  margin-top: 28px;
+}
+
+@media (max-width: 340px) {
+  .hero h1 {
+    font-size: 27px;
+    line-height: 35px;
+  }
+
+  .names {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .shuffle {
+    padding-right: 140px;
+  }
+
+  .shuffleActs > * {
+    padding-right: 10px;
+    padding-left: 10px;
+    white-space: nowrap;
+  }
+
+  .dealing,
+  .dealt {
+    right: 2px;
+  }
+
+  .mineLinks a {
+    gap: 5px;
+    padding: 8px 4px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    position: static;
+    padding: 0 0 20px;
+  }
+
+  .hero br {
+    display: none;
+  }
+
+  .hero h1 {
+    line-height: 47px;
+  }
+
+  .shuffle {
+    margin-right: 0;
+    margin-left: 0;
+    padding-left: 20px;
+    border-width: 1px;
+    border-radius: var(--r-panel);
+  }
+}

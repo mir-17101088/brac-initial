@@ -1,0 +1,26 @@
+/* Sits on the map, just above the panel (the page is the containing block). */
+.credit {
+  position: absolute;
+  right: 12px;
+  bottom: 100%;
+  margin-bottom: 7px;
+  padding: 1px 6px;
+  color: var(--body);
+  font-size: 13px;
+  line-height: 19px;
+  background: var(--map-halo);
+  border-radius: 4px;
+}
+
+.credit a {
+  border-bottom: 1px solid var(--edge);
+}
+
+@media (min-width: 1024px) {
+  .credit {
+    position: fixed;
+    right: 88px;
+    bottom: 24px;
+    margin: 0;
+  }
+}

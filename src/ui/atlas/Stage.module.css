@@ -1,0 +1,41 @@
+.stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: calc(var(--vh, 1vh) * 100);
+  overflow: hidden;
+  background: var(--map-sea);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+:global([data-stage='off']) .stage,
+:global([data-stage='off']) .tools {
+  visibility: hidden;
+}
+
+.tools {
+  position: fixed;
+  top: calc(var(--head) + 8px); /* north-east of the country is empty, so nothing is covered */
+  right: 8px;
+  z-index: 0;
+}
+
+@media (min-width: 1024px) {
+  .tools {
+    top: auto;
+    right: 24px;
+    bottom: 24px;
+  }
+}

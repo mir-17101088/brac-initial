@@ -1,0 +1,187 @@
+items:
+  get:
+    tags: [review]
+    operationId: listReviewItems
+    summary: The review queue
+    description: >-
+      Needs review.read for the district (or *). Without district_id the server returns the
+      districts the user may review. Cursors stay stable while new items arrive. Never cached.
+    parameters:
+      - name: status
+        in: query
+        style: form
+        explode: true
+        required: false
+        description: Default submitted + in_review. Repeat for several.
+        schema:
+          type: array
+          maxItems: 6
+          items: { $ref: '../schemas/content.yaml#/ReviewStatus' }
+      - $ref: '../openapi.yaml#/components/parameters/DistrictIdFilter'
+      - name: subject_type
+        in: query
+        style: form
+        explode: true
+        required: false
+        schema:
+          type: array
+          maxItems: 3
+          items: { $ref: '../schemas/review.yaml#/ReviewSubjectType' }
+      - name: kind
+        in: query
+        style: form
+        explode: true
+        required: false
+        schema:
+          type: array
+          maxItems: 4
+          items: { $ref: '../schemas/submissions.yaml#/SubmissionKind' }
+      - name: section
+        in: query
+        style: form
+        explode: true
+        required: false
+        schema:
+          type: array
+          maxItems: 16
+          items: { $ref: '../schemas/submissions.yaml#/Section' }
+      - name: older_than_days
+        in: query
+        required: false
+        description: The "age" filter.
+        schema: { type: integer, minimum: 1, maximum: 365 }
+      - name: sort
+        in: query
+        required: false
+        description: Oldest first by default.
+        schema: { type: string, enum: [created_at, -created_at], default: created_at }
+      - $ref: '../openapi.yaml#/components/parameters/Limit'
+      - $ref: '../openapi.yaml#/components/parameters/Cursor'
+    responses:
+      '200':
+        description: OK
+        headers:
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/review.yaml#/ReviewItemPage' }
+            examples:
+              pending: { $ref: '../examples/review.yaml#/review-page' }
+      '400': { $ref: '../openapi.yaml#/components/responses/BadRequest' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+item:
+  parameters:
+    - name: item_id
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.yaml#/Id' }
+  get:
+    tags: [review]
+    operationId: getReviewItem
+    summary: Review item detail with history
+    responses:
+      '200':
+        description: OK
+        headers:
+          Cache-Control: { $ref: '../openapi.yaml#/components/headers/CacheControl' }
+        content:
+          application/json:
+            schema: { $ref: '../schemas/review.yaml#/ReviewItem' }
+            examples:
+              submission: { $ref: '../examples/review.yaml#/review-item-submission' }
+              learning-post: { $ref: '../examples/review.yaml#/review-item-learning' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+decision:
+  parameters:
+    - name: item_id
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.yaml#/Id' }
+  post:
+    tags: [review]
+    operationId: decideReviewItem
+    summary: Approve, return or reject
+    description: >-
+      Needs review.decide for the item's district. 409 already_decided if another reviewer
+      decided first, 409 version_conflict if the item changed (e.g. withdrawn).
+    parameters:
+      - $ref: '../openapi.yaml#/components/parameters/IdempotencyKey'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/review.yaml#/ReviewDecision' }
+          examples:
+            approve: { $ref: '../examples/review.yaml#/decision-approve' }
+            return: { $ref: '../examples/review.yaml#/decision-return' }
+            reject: { $ref: '../examples/review.yaml#/decision-reject' }
+    responses:
+      '200':
+        description: Decided; the updated item.
+        content:
+          application/json:
+            schema: { $ref: '../schemas/review.yaml#/ReviewItem' }
+            examples:
+              returned: { $ref: '../examples/review.yaml#/review-item-returned' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '409': { $ref: '../openapi.yaml#/components/responses/Conflict' }
+      '422': { $ref: '../openapi.yaml#/components/responses/ValidationFailed' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+
+claim:
+  parameters:
+    - name: item_id
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.yaml#/Id' }
+  post:
+    tags: [review]
+    operationId: claimReviewItem
+    summary: Assign the item to me ("আমাকে দিন")
+    description: Idempotent for the same reviewer; 409 claimed_by_other if someone else holds it.
+    parameters:
+      - $ref: '../openapi.yaml#/components/parameters/IdempotencyKey'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/review.yaml#/ReviewClaim' }
+          examples:
+            claim: { $ref: '../examples/review.yaml#/claim' }
+    responses:
+      '200':
+        description: Claimed; the updated item.
+        content:
+          application/json:
+            schema: { $ref: '../schemas/review.yaml#/ReviewItem' }
+            examples:
+              claimed: { $ref: '../examples/review.yaml#/review-item-submission' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '409': { $ref: '../openapi.yaml#/components/responses/Conflict' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }
+  delete:
+    tags: [review]
+    operationId: releaseReviewItem
+    summary: Give the item back to the queue
+    responses:
+      '204': { description: Released (or was not claimed by me). }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+      '403': { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+      '429': { $ref: '../openapi.yaml#/components/responses/TooManyRequests' }
+      default: { $ref: '../openapi.yaml#/components/responses/ServerError' }

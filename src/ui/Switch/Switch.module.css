@@ -1,0 +1,90 @@
+/* Switch (DESIGN-SPEC §4.45, Jatra §10.6). Off: transparent track + 1.5px ink edge, ink knob.
+   On: ink track, on-ink knob, translateX(20px). Hover: 2px track edge. Disabled: dashed
+   ink-muted track. Only the knob's transform animates. */
+.row {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 8px 0;
+  color: var(--color-ink);
+  text-align: left;
+}
+
+.text {
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  font-size: var(--type-body-strong-size);
+  line-height: var(--type-body-strong-lh);
+  font-weight: var(--type-body-strong-wt);
+}
+
+.meta {
+  display: block;
+}
+
+.track {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 32px;
+  background: transparent;
+  border: 1.5px solid var(--color-ink);
+}
+
+.knob {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: var(--color-ink);
+  transition: transform var(--dur-switch) var(--ease-standard);
+}
+
+.on .track {
+  background: var(--color-ink);
+}
+
+.on .knob {
+  background: var(--color-on-ink);
+  transform: translateX(20px);
+}
+
+@media (hover: hover) {
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- single-selector :not() is CSS3 */
+  .row:not([aria-disabled='true']):hover .track {
+    border-width: 2px;
+  }
+}
+
+.row[aria-disabled='true'] {
+  color: var(--color-ink-muted);
+  cursor: default;
+}
+
+.row[aria-disabled='true'] .track {
+  background: transparent;
+  border: 1.5px dashed var(--color-ink-muted);
+}
+
+.row[aria-disabled='true'] .knob {
+  background: var(--color-ink-muted);
+}
+
+:global(html.rm) .knob,
+:global(html.lite) .knob {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob {
+    transition: none;
+  }
+}

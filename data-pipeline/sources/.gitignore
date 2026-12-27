@@ -1,0 +1,7 @@
+# Large raw sources: never committed. See README.md for where they come from.
+BRAC Microfinance Branch Map.kml
+upazila.json
+# BRAC's photos and report PDFs (docs/handoff/BRAC-INTAKE.md): originals are large; the
+# images step turns them into out/media/ (also git-ignored) and the committed out/media.json.
+photos/
+reports/

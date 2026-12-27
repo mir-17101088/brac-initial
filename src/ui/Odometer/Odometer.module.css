@@ -1,0 +1,40 @@
+/* Odometer (DESIGN-SPEC §10.5, §10.4 digits; G8 odo_fit). Each digit window is 1.1em tall
+   with overflow hidden (Bengali digit ink clears it by ~0.2em), as wide as its final digit
+   (the hidden copy), and holds a centred ০-৯ column. The figure's own type role sets the
+   size; nothing here depends on tnum (Anek's Bengali digits are proportional). */
+.odo {
+  white-space: nowrap;
+}
+
+.window {
+  position: relative;
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.final {
+  display: block;
+  line-height: 1.1em;
+  visibility: hidden;
+}
+
+.column {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.digit {
+  display: block;
+  height: 1.1em;
+  line-height: 1.1em;
+}
+
+/* Below the fold until it arrives: the columns wait at ০ (set by JS only). */
+.odo[data-armed] .column {
+  transform: translateY(0) !important;
+}
